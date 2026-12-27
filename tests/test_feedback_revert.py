@@ -33,6 +33,7 @@ from services.common.graph import (
     unlink_cypher,
 )
 from services.inference.scoring import apply_feedback_policy, fetch_prior_verdicts
+from services.soc_api import privacy
 from services.soc_api.rbac import CurrentUser
 from services.soc_api.routers import feedback
 
@@ -82,6 +83,7 @@ class FakePg:
         self.locks = 0
         self.en_transaccion = 0
         self.conservados: list[str] = []
+        self.alias: dict[str, str] = {}
         self.falla_en: str | None = None  # prefijo de la sentencia que falla
         self._rid = 0
         self._reloj = 0
@@ -272,6 +274,9 @@ class FakePg:
             assert "FOR UPDATE" in s and self.en_transaccion
         elif s.startswith("INSERT INTO asset_metadata"):
             self.conservados.append(args[0])
+        elif s.startswith("INSERT INTO privacy_aliases"):
+            assert not self.en_transaccion, "la respuesta se enmascara después de confirmar"
+            self.alias.update(zip(args[0], args[1], strict=True))
         elif self.falla_en is not None and s.startswith(self.falla_en):
             raise ConnectionError("PostgreSQL cortó la conexión")
         elif s.startswith("UPDATE alert_resolutions SET reverted_at = now()") and "ANY(" in s:
@@ -484,6 +489,66 @@ def test_conservar_un_activo_ajeno_a_la_alerta_es_422() -> None:
     pg.alerta(1, [(A, B)])
     assert _status_de(_conservar, pg, grafo, C) == 422
     assert pg.conservados == [] and pg.resolutions == [] and grafo.consultas == []
+
+
+# --- Privacidad de las respuestas (ADR-25) ---
+_USUARIO, _PC = "usuario::jperez", "host::WS-CONTA-014"
+
+
+def _masker_analista() -> privacy.Masker:
+    return privacy.Masker(
+        niveles={"usuario": "seudonimo", "host_usuario": "seudonimo", "personal_soc": "oculto"},
+        clave=b"k" * 32,
+    )
+
+
+@pytest.mark.parametrize("veredicto,campo", [
+    ("false_positive", "graduated_edges"), ("true_positive", "confirmed_edges"),
+])
+def test_el_veredicto_y_su_reversion_responden_con_seudonimos(veredicto: str, campo: str) -> None:
+    """La respuesta va enmascarada; el grafo, la resolución y la auditoría, con ids reales."""
+    pg, grafo = FakePg(), FakeGrafo()
+    pg.alerta(1, [(_USUARIO, _PC)])
+    cuerpo = feedback.FeedbackIn(
+        verdict=veredicto, retain=[{"asset_id": _PC, "reason": "la usa jperez"}]
+    )
+    out = asyncio.run(feedback.submit_feedback(
+        1, cuerpo, conn=pg, neo4j=grafo, user=MTORRES, masker=_masker_analista()))
+    rev = asyncio.run(feedback.revert_feedback(
+        1, feedback.RevertIn(reason=_MOTIVO), conn=pg, neo4j=grafo, user=MTORRES,
+        masker=_masker_analista()))
+
+    assert len(out[campo]) == len(out["retained_assets"]) == len(rev["removed_edges"]) == 1
+    for respuesta in (out, rev):
+        texto = json.dumps(respuesta)
+        assert "jperez" not in texto and "WS-CONTA-014" not in texto
+    par = out[campo][0]
+    assert {pg.alias[par["src"]], pg.alias[par["dst"]]} == {_USUARIO, _PC}
+    assert pg.resolutions[0][campo] == [{"src": _USUARIO, "dst": _PC}]
+    assert pg.conservados == [_PC]
+    assert pg.audit[0]["payload"]["retained_assets"][0]["asset_id"] == _PC
+
+
+def test_las_aristas_que_la_reversion_conserva_tambien_van_enmascaradas() -> None:
+    pg, grafo = FakePg(), FakeGrafo()
+    for aid in (1, 2):
+        pg.alerta(aid, [(_USUARIO, _PC)])
+        _veredicto(pg, grafo, aid, "false_positive", MTORRES)
+    out = asyncio.run(feedback.revert_feedback(
+        1, feedback.RevertIn(reason=_MOTIVO), conn=pg, neo4j=grafo, user=MTORRES,
+        masker=_masker_analista()))
+    assert len(out["kept_edges"]) == 1 and "jperez" not in json.dumps(out)
+
+
+def test_el_422_por_falta_de_razon_no_cita_el_activo() -> None:
+    """El id pudo llegar como seudónimo y resolverse al real."""
+    cuerpo = feedback.FeedbackIn(
+        verdict="false_positive", retain=[{"asset_id": _PC, "reason": " "}]
+    )
+    with pytest.raises(HTTPException) as exc:
+        asyncio.run(feedback.submit_feedback(
+            1, cuerpo, conn=FakePg(), neo4j=FakeGrafo(), user=MTORRES))
+    assert exc.value.status_code == 422 and "WS-CONTA-014" not in exc.value.detail
 
 
 # --- 3) El flujo, contra dobles con estado ---

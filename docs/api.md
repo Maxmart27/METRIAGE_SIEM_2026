@@ -392,6 +392,7 @@ curl -s -XPOST localhost:8001/alerts/1/feedback -H 'X-User: analyst' \
   -H 'content-type: application/json' \
   -d '{"verdict":"false_positive","notes":"tráfico de backup legítimo"}'
 # → {"graduated_edges":[{"src":"…","dst":"…"}], "confirmed_edges":[]}
+# (veredicto, aprobación y reversión responden con las identidades según el rol, ADR-25)
 
 # feedback: amenaza confirmada → marca el par [:CONFIRMADO_MALICIOSO]
 curl -s -XPOST localhost:8001/alerts/2/feedback -H 'X-User: analyst' \

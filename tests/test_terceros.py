@@ -369,6 +369,11 @@ class _PgFeedback:
         return "OK"
 
 
+class _PgDecision(_PgFeedback):
+    async def fetch(self, sql: str, *args):
+        return []
+
+
 class _SinGrafo:
     def session(self):
         raise AssertionError("una propuesta no toca el grafo")
@@ -428,6 +433,17 @@ def test_una_propuesta_ya_decidida_no_se_decide_otra_vez(estado: str) -> None:
             5, 77, None, conn=_PgFeedback(propuesta=_propuesta(state=estado)),
             neo4j=_SinGrafo(), user=_APRUEBA))
     assert exc.value.status_code == 409
+
+
+def test_decidir_una_propuesta_no_muestra_al_personal_en_claro() -> None:
+    masker = privacy.Masker(niveles={"personal_soc": "oculto"}, clave=b"k" * 32)
+    aprobada = asyncio.run(feedback.approve_proposal(
+        5, 77, None, conn=_PgDecision(propuesta=_propuesta()), neo4j=_SinGrafo(),
+        user=_APRUEBA, masker=masker))
+    rechazada = asyncio.run(feedback.reject_proposal(
+        5, 77, feedback.DecisionIn(reason="falta evidencia"),
+        conn=_PgDecision(propuesta=_propuesta()), user=_APRUEBA, masker=masker))
+    assert aprobada["proposed_by"] == rechazada["proposed_by"] == "t."
 
 
 def test_rechazar_exige_motivo() -> None:

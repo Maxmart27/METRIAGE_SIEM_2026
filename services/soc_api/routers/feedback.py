@@ -126,6 +126,10 @@ _ALERTA_SQL = (
 _ALERTA_BLOQUEADA_SQL = _ALERTA_SQL + " FOR UPDATE"
 
 
+#: Campos de las respuestas que listan aristas.
+_CAMPOS_DE_PARES = ("graduated_edges", "confirmed_edges", "removed_edges", "kept_edges")
+
+
 def _exigir_no_fusionada(alert) -> None:
     """409 si la alerta está absorbida (la cubre el veredicto de su principal) o retenida.
 
@@ -165,8 +169,8 @@ async def _validar(conn: asyncpg.Connection, body: FeedbackIn, masker: Masker) -
         if not r["reason"]:
             raise HTTPException(
                 status_code=422,
-                detail=f"falta la razón para conservar {r['asset_id']}: "
-                "sin razón el activo no se conserva",
+                # Sin citar el id: puede venir resuelto desde un seudónimo.
+                detail="falta la razón para conservar el activo: sin razón no se conserva",
             )
     return retener
 
@@ -184,6 +188,35 @@ def _exigir_activos_de_la_alerta(alert, retener: list[dict]) -> None:
         raise HTTPException(
             status_code=422, detail="sólo se conservan activos que la alerta cita"
         )
+
+
+async def _enmascarar_efecto(conn: asyncpg.Connection, masker: Masker, out: dict) -> dict:
+    """La respuesta de un veredicto o de su reversión, con las identidades según el rol.
+
+    Va después de confirmar la transacción: enmascara la respuesta, nunca lo que se guarda.
+    """
+    if masker.ve_todo:
+        return out
+    out = dict(out)
+    pares = [e for campo in _CAMPOS_DE_PARES for e in out.get(campo) or []]
+    conocidas = [n for e in pares for n in (e["src"], e["dst"])]
+    conocidas += [r["asset_id"] for r in out.get("retained_assets") or []]
+    for campo in _CAMPOS_DE_PARES:
+        if campo in out:
+            out[campo] = [
+                {**e, "src": masker.entidad(e["src"]), "dst": masker.entidad(e["dst"])}
+                for e in out[campo]
+            ]
+    if "retained_assets" in out:
+        out["retained_assets"] = [
+            {
+                "asset_id": masker.entidad(r["asset_id"]),
+                "reason": masker.nota(masker.texto(r["reason"], conocidas)),
+            }
+            for r in out["retained_assets"]
+        ]
+    await registrar_alias(conn, masker)
+    return out
 
 
 async def _aplicar_veredicto(
@@ -369,7 +402,8 @@ async def submit_feedback(
     (202) hasta que lo apruebe personal interno. `retain` conserva activos, cada uno con su
     razón y citado por la alerta (422 si no), y acepta seudónimos.
     """
-    retener = await _validar(conn, body, efectivo(masker))
+    masker = efectivo(masker)
+    retener = await _validar(conn, body, masker)
 
     async with conn.transaction():
         alert = await conn.fetchrow(_ALERTA_BLOQUEADA_SQL, alert_id)
@@ -382,7 +416,7 @@ async def submit_feedback(
         if not user.can("feedback:write"):
             return await _proponer(conn, user, alert_id, body, retener)
 
-        return await _aplicar_veredicto(
+        out = await _aplicar_veredicto(
             conn,
             neo4j,
             alert_id=alert_id,
@@ -393,6 +427,7 @@ async def submit_feedback(
             autor_id=user.id,
             actor=user.username,
         )
+    return await _enmascarar_efecto(conn, masker, out)
 
 
 # Cuatro ojos: aprobar o rechazar una propuesta (ADR-27)
@@ -449,6 +484,7 @@ async def approve_proposal(
     conn: asyncpg.Connection = Depends(get_pg),
     neo4j=Depends(get_neo4j),
     user: CurrentUser = Depends(require_permission("feedback:approve")),
+    masker: Masker = Depends(masker_del_usuario),
 ) -> dict:
     """Aprueba una propuesta y aplica el veredicto, con su autor y su aprobador.
 
@@ -481,8 +517,10 @@ async def approve_proposal(
             aprobado_por=user.id,
             propuesta={"id": proposal_id, "proposed_by": prop["proposer"]},
         )
-    return {**out, "proposal_id": proposal_id, "proposed_by": prop["proposer"],
-            "approved_by": user.username}
+    masker = efectivo(masker)
+    out = await _enmascarar_efecto(conn, masker, out)
+    return {**out, "proposal_id": proposal_id,
+            "proposed_by": masker.persona_soc(prop["proposer"]), "approved_by": user.username}
 
 
 @router.post("/{alert_id}/feedback/proposals/{proposal_id}/reject")
@@ -492,6 +530,7 @@ async def reject_proposal(
     body: DecisionIn,
     conn: asyncpg.Connection = Depends(get_pg),
     user: CurrentUser = Depends(require_permission("feedback:approve")),
+    masker: Masker = Depends(masker_del_usuario),
 ) -> dict:
     """Rechaza una propuesta. El motivo es obligatorio: lo lee quien la hizo."""
     motivo = (body.reason or "").strip()
@@ -527,7 +566,7 @@ async def reject_proposal(
         "status": "rejected",
         "alert_id": alert_id,
         "proposal_id": proposal_id,
-        "proposed_by": prop["proposer"],
+        "proposed_by": efectivo(masker).persona_soc(prop["proposer"]),
         "reason": motivo,
     }
 
@@ -714,6 +753,7 @@ async def revert_feedback(
     conn: asyncpg.Connection = Depends(get_pg),
     neo4j=Depends(get_neo4j),
     user: CurrentUser = Depends(require_permission("feedback:write")),
+    masker: Masker = Depends(masker_del_usuario),
 ) -> dict:
     """Revierte el último veredicto humano vigente de la alerta y deshace su efecto.
 
@@ -835,7 +875,7 @@ async def revert_feedback(
             },
         )
 
-    return {
+    return await _enmascarar_efecto(conn, efectivo(masker), {
         "status": "ok",
         "alert_id": alert_id,
         "resolution_id": res["id"],
@@ -846,4 +886,4 @@ async def revert_feedback(
         "reopened": reabierta,
         "alert_status": estado,
         "unsuppressed_alerts": devueltas,
-    }
+    })
