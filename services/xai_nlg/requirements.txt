@@ -1,0 +1,2 @@
+# Sin dependencias propias: torch se instala en el Dockerfile (versión para CPU) y los
+# clientes de bases vienen de services/common/requirements.txt.

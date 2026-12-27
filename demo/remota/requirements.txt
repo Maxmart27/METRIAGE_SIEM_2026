@@ -1,0 +1,3 @@
+# Demo remota (demo/remota/demo_remota.py): lo único que necesita además de la
+# biblioteca estándar de Python 3.11.
+httpx>=0.27

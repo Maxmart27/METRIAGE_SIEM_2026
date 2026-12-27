@@ -1,0 +1,52 @@
+# El contexto de build es la raíz del repo. A diferencia de .gitignore, un patrón sin `**/`
+# sólo alcanza la raíz.
+.git
+.gitignore
+
+# entornos y cachés de Python
+.venv
+venv
+env
+ENV
+**/__pycache__
+**/*.py[cod]
+**/*.egg-info
+build
+dist
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+
+# secretos y config local
+**/.env
+**/.env.*
+!**/.env.example
+secrets
+**/*.pem
+**/*.key
+deploy/snmp/inventario.toml
+
+# datos y pesos (no van a las imágenes)
+# Ningún Dockerfile copia las carpetas de desarrollo.
+entrenamiento
+demo
+herramientas_dev
+data/raw
+data/processed
+data/interim
+data/external
+**/*.csv
+**/*.parquet
+models/**/*.pt
+models/**/*.pth
+models/**/*.safetensors
+
+# docs, tests, IDE, misceláneo
+docs
+tests
+claude-code
+**/*.zip
+.idea
+.vscode
+scratch
+tmp

@@ -1,0 +1,9 @@
+# Carga de datasets (entrenamiento/datos/). Requiere además services/common/requirements.txt;
+# entrenar y evaluar usan torch (services/inference/requirements.txt).
+httpx>=0.27
+# Lee los YAML del dataset AIT-LDS v2: servers.yaml, dataset.yaml y rules/*.yaml.
+PyYAML>=6.0
+# Métricas de validación y evaluación (ROC-AUC, PR-AUC).
+scikit-learn>=1.4
+# Lee los datasets NF-* en Parquet (nfdata.py).
+pyarrow>=15.0

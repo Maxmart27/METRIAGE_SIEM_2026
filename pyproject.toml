@@ -1,0 +1,66 @@
+# Metadatos del paquete, linter y tests. Las dependencias de ejecución están en el
+# requirements.txt de cada servicio.
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "siem-cognitivo"
+version = "0.1.0"
+description = "SIEM Cognitivo on-premise — triaje de alertas con IA explicable"
+requires-python = ">=3.11"
+readme = "README.md"
+
+# Lista explícita, sin autodescubrimiento, para no empaquetar datos.
+[tool.setuptools]
+packages = [
+    "services",
+    "services.common",
+    "services.evidence_sealer",
+    "services.ingest_gateway",
+    "services.workers",
+    "services.inference",
+    "services.xai_nlg",
+    "services.soc_api",
+    "services.soc_api.routers",
+    "services.maintenance",
+    "services.snmp_collector",
+    "models",
+]
+# `entrenamiento/`, `demo/` y `herramientas_dev/` no se listan: se pueden borrar para
+# entregar el sistema, y un paquete listado que no existe hace fallar `pip install -e .`.
+# Se corren desde la raíz con `python -m`.
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["services", "models", "entrenamiento", "demo", "herramientas_dev", "tests"]
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, pyupgrade, bugbear y simplify
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = [
+    "E501",  # el largo de línea lo maneja el formatter
+    "B008",  # Depends()/Query()/Header() en defaults: es el idiom de FastAPI
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.pytest.ini_options]
+# Las suites de las carpetas de desarrollo viven con su código.
+testpaths = ["tests", "entrenamiento/tests", "demo/tests", "herramientas_dev/tests"]
+# `import services.common` resuelve aunque no se haya corrido `pip install -e .`.
+pythonpath = ["."]
+addopts = "-ra -q"
+markers = [
+    "integration: requiere las bases levantadas vía docker-compose",
+    "model: requiere un checkpoint que no está en el repositorio",
+]
+
+[tool.pyright]
+# Pylance resuelve los imports desde la raíz del repo.
+extraPaths = ["."]
+pythonVersion = "3.11"

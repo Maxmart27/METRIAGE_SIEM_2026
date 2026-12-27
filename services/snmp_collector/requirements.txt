@@ -1,0 +1,11 @@
+# Colector SNMPv3. Los paquetes comunes vienen de services/common/requirements.txt.
+#
+# pysnmp (ADR-21): motor SNMPv3 (USM, TRAP/INFORM, GET y GETBULK). Sólo habla con los equipos
+# del inventario. Versión fijada: el receptor implementa `process_pdu` sobre la API interna de
+# su despachador.
+pysnmp==7.1.30
+# cryptography (ADR-21): AES-128 de USM. pysnmp la importa pero no la declara como dependencia:
+# sin esta línea, authPriv falla al ejecutar.
+cryptography>=42
+# httpx (ADR-21): cliente HTTP async hacia el gateway de ingesta.
+httpx>=0.27

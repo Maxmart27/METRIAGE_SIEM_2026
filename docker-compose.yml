@@ -1,0 +1,479 @@
+# METRIAGE, SIEM cognitivo on-premise: el despliegue completo.
+#
+#   python3 deploy/generar_env.py          # crea el .env con secretos nuevos
+#   docker compose --profile web up -d --build
+#
+# Perfiles opcionales: `web` (consola), `custodia` (sellador) y `snmp` (colector).
+# Guía completa: docs/despliegue.md
+
+name: siem-cognitivo
+
+services:
+  # Las bases llevan `restart: unless-stopped` y `start_period` largos para volver solas
+  # tras un reinicio del host (docs/architecture.md §3).
+
+  # ----- Capa 3: ClickHouse (disco forense columnar) -----
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    ports:
+      - "127.0.0.1:8123:8123"   # HTTP
+      - "127.0.0.1:9000:9000"   # native TCP
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - ./db/clickhouse:/docker-entrypoint-initdb.d:ro
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test: ["CMD-SHELL", "clickhouse-client --user $$CLICKHOUSE_USER --password $$CLICKHOUSE_PASSWORD --query 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  # one-shot: aplica las migraciones pendientes, también sobre un volumen existente.
+  clickhouse-init:
+    image: clickhouse/clickhouse-server:24.8
+    env_file: .env
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    volumes:
+      - ./db/clickhouse:/migrations:ro
+    entrypoint: ["/bin/bash", "/migrations/aplicador/apply_migrations.sh"]
+    restart: "no"
+
+  # ----- Capa 3: Neo4j (grafo: backbone + actividad) -----
+  # NO usar `env_file: .env` acá: Neo4j lee toda variable NEO4J_* como configuración propia
+  # y aborta con las que no conoce (NEO4J_URI, NEO4J_USER…).
+  neo4j:
+    image: neo4j:5-community
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: ${NEO4J_AUTH}
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_dbms_security_procedures_unrestricted: "apoc.*"
+      # Sin `apoc.import.file.enabled`: le daría a una inyección de Cypher acceso a los
+      # archivos del contenedor.
+    ports:
+      - "127.0.0.1:7474:7474"   # HTTP browser
+      - "127.0.0.1:7687:7687"   # Bolt
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    # ${NEO4J_PASSWORD} la interpola compose: el contenedor no recibe la variable.
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p ${NEO4J_PASSWORD} 'RETURN 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 120s
+
+  # one-shot: constraints, índices, baja de los jobs de poda de APOC (la poda la hace
+  # graph-maintenance) y etiquetas. Corre entero en cada `up`: todo es idempotente.
+  neo4j-init:
+    image: neo4j:5-community
+    env_file: .env
+    depends_on:
+      neo4j:
+        condition: service_healthy
+    volumes:
+      - ./db/neo4j:/cypher:ro
+    entrypoint:
+      - /bin/bash
+      - -c
+      - >
+        for f in /cypher/01_constraints.cypher /cypher/02_indexes.cypher /cypher/03_apoc_jobs.cypher /cypher/04_labels.cypher; do
+          echo "Aplicando $$f";
+          cypher-shell -a bolt://neo4j:7687 -u neo4j -p $${NEO4J_PASSWORD} -f $$f || exit 1;
+        done
+    restart: "no"
+
+  # ----- Capa 1/2: Redis (cola de ingesta, Streams) -----
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # REDIS_PASSWORD vacía = sin autenticación: cualquier proceso del host puede escribir
+    # en la cola salteando la clave de ingesta.
+    # REDIS_APPENDFSYNC: con `everysec`, una caída del host puede perder 1–2 s de eventos ya
+    # respondidos con 202. `always` lo cierra y cuesta un fsync por request.
+    # `maxmemory` + `noeviction`: lleno, Redis rechaza eventos nuevos en vez de desalojar.
+    # El gateway responde 503 y el agente reintenta mientras los workers liberan memoria.
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      REDIS_APPENDFSYNC: ${REDIS_APPENDFSYNC:-everysec}
+      REDIS_MAXMEMORY: ${REDIS_MAXMEMORY:-1gb}
+    command:
+      - sh
+      - -c
+      - >
+        set -- --appendonly yes --appendfsync "$$REDIS_APPENDFSYNC"
+        --maxmemory "$$REDIS_MAXMEMORY" --maxmemory-policy noeviction;
+        if [ -n "$$REDIS_PASSWORD" ]; then
+        exec redis-server "$$@" --requirepass "$$REDIS_PASSWORD";
+        else exec redis-server "$$@"; fi
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "if [ -n \"$$REDIS_PASSWORD\" ]; then REDISCLI_AUTH=\"$$REDIS_PASSWORD\" redis-cli ping; else redis-cli ping; fi | grep -q PONG"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  # ----- Capa 3: PostgreSQL (plano de control / RBAC) -----
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Las migraciones no van en /docker-entrypoint-initdb.d, que sólo corre al crear el
+      # volumen: las aplica `postgres-init`.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 180s
+
+  # one-shot: aplica las migraciones pendientes (registro en `schema_migrations`).
+  postgres-init:
+    image: postgres:16
+    env_file: .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./db/postgres/migrations:/migrations:ro
+      - ./db/postgres/apply_migrations.sh:/apply_migrations.sh:ro
+    entrypoint: ["/bin/bash", "/apply_migrations.sh"]
+    restart: "no"
+
+  # ----- Capa 1: Gateway de ingesta (FastAPI #1) -----
+  ingest-gateway:
+    build:
+      context: .
+      dockerfile: services/ingest_gateway/Dockerfile
+    env_file: .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    # `/health` responde 200 aun con Redis caído («degraded»): reiniciar el gateway no lo
+    # arregla. La imagen slim no trae curl, por eso la sonda es Python.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+      start_interval: 5s
+
+  # ----- Capa 0: Colector SNMPv3 (perfil `snmp`) -----
+  # Traduce TRAP/INFORM y polling de equipos de red a `Event` y entra por el gateway como un
+  # agente más. No arranca sin su clave de agente, las dos frases USM (secrets/snmp/) y el
+  # inventario: puesta en marcha en docs/colector-snmp.md §4.
+  snmp-collector:
+    profiles: ["snmp"]
+    build:
+      context: .
+      dockerfile: services/snmp_collector/Dockerfile
+    env_file: .env
+    environment:
+      # Vacía a propósito: el colector usa SNMP_INGEST_KEY, no la clave compartida.
+      INGEST_API_KEY: ""
+      SNMP_USM_AUTH_KEY_FILE: /run/secrets/snmp/auth_key
+      SNMP_USM_PRIV_KEY_FILE: /run/secrets/snmp/priv_key
+      SNMP_INVENTORY_FILE: /etc/snmp-collector/inventario.toml
+      SNMP_TRAP_LISTEN_PORT: "1162"
+    ports:
+      - "${SNMP_TRAP_PORT:-162}:1162/udp"
+    volumes:
+      - ./secrets/snmp:/run/secrets/snmp:ro
+      - ./deploy/snmp/inventario.toml:/etc/snmp-collector/inventario.toml:ro
+    depends_on:
+      ingest-gateway:
+        condition: service_healthy
+    restart: unless-stopped
+    # Delata un bucle trabado. Si muere una tarea, el proceso termina y `restart` lo relanza.
+    healthcheck:
+      test: ["CMD-SHELL", "test $$(( $$(date +%s) - $$(stat -c %Y /tmp/latido) )) -lt 180"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+  # ----- Capa 6: API del SOC (FastAPI #2) -----
+  soc-api:
+    build:
+      context: .
+      dockerfile: services/soc_api/Dockerfile
+    env_file: .env
+    environment:
+      # elige su cuenta de ClickHouse y se registra en la auditoría de PostgreSQL
+      SIEM_SERVICIO: soc-api
+    ports:
+      - "8001:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      postgres-init:
+        condition: service_completed_successfully
+      neo4j:
+        condition: service_healthy
+      neo4j-init:
+        condition: service_completed_successfully
+      # crea su cuenta de ClickHouse
+      clickhouse-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    # `start_period` cubre la espera a las bases (STARTUP_WAIT_SEC, 180 s), durante la cual
+    # uvicorn todavía no atiende.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 180s
+      start_interval: 5s
+
+  # ----- Capa 2: Workers de normalización -----
+  workers:
+    build:
+      context: .
+      dockerfile: services/workers/Dockerfile
+    env_file: .env
+    environment:
+      SIEM_SERVICIO: workers
+    depends_on:
+      redis:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      # sin el esquema al día, el INSERT falla
+      clickhouse-init:
+        condition: service_completed_successfully
+      neo4j:
+        condition: service_healthy
+      # sin la constraint de unicidad, dos MERGE simultáneos duplican un nodo
+      neo4j-init:
+        condition: service_completed_successfully
+    volumes:
+      # plantillas aprendidas por Drain3
+      - drain3_state:/opt/drain3
+    restart: unless-stopped
+    # La sonda mira la antigüedad del latido del bucle. Docker no reinicia un contenedor
+    # unhealthy: el worker se vigila solo y, sin latido en WORKER_WATCHDOG_SEC (300 s),
+    # termina para que `restart` lo relance.
+    healthcheck:
+      test: ["CMD-SHELL", "test $$(( $$(date +%s) - $$(stat -c %Y /tmp/latido) )) -lt 180"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 240s
+      start_interval: 10s
+    # tiempo para confirmar el lote en curso ante un `stop`
+    stop_grace_period: 30s
+
+  # ----- Capa 4: Inferencia STGCN (batch cada INFERENCE_INTERVAL_SEC) -----
+  # Corrida puntual, para depurar:
+  #   docker compose run --rm inference python -m services.inference.runner --once
+  inference:
+    build:
+      context: .
+      dockerfile: services/inference/Dockerfile
+    env_file: .env
+    environment:
+      SIEM_SERVICIO: inference
+    depends_on:
+      neo4j:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      clickhouse-init:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
+      postgres-init:
+        condition: service_completed_successfully
+    volumes:
+      # checkpoints del host: `model_registry` guarda rutas relativas (models/checkpoints/*.pt)
+      - ./models:/app/models
+    restart: unless-stopped
+    # Sólo informa, no reinicia. El margen es amplio porque una pasada puede durar minutos.
+    healthcheck:
+      test: ["CMD-SHELL", "test $$(( $$(date +%s) - $$(stat -c %Y /tmp/latido) )) -lt 600"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+      start_interval: 10s
+
+  # ----- Capa 5: XAI + NLG determinista (poll de alertas) -----
+  xai-nlg:
+    build:
+      context: .
+      dockerfile: services/xai_nlg/Dockerfile
+    env_file: .env
+    environment:
+      SIEM_SERVICIO: xai-nlg
+    depends_on:
+      postgres:
+        condition: service_healthy
+      postgres-init:
+        condition: service_completed_successfully
+      neo4j:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      clickhouse-init:
+        condition: service_completed_successfully
+    volumes:
+      # el explainer carga el mismo checkpoint que la inferencia
+      - ./models:/app/models
+    restart: unless-stopped
+    # Latido por alerta explicada y por vuelta del poll.
+    healthcheck:
+      test: ["CMD-SHELL", "test $$(( $$(date +%s) - $$(stat -c %Y /tmp/latido) )) -lt 600"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+      start_interval: 10s
+
+  # ----- Promoción del checkpoint al arrancar (one-shot) -----
+  # Registra y promueve STGCN_PROMOVER_AL_ARRANCAR si pasa sus gates. Si alguno falla, queda
+  # el modelo que estaba (en una base nueva, el detector de arranque en frío).
+  # En cada `up` se impone sobre el promovido: para servir otro, cambiar la variable. Definida
+  # y vacía, no promueve nada.
+  # inference y xai-nlg no lo esperan: releen `model_registry` en cada pasada.
+  model-init:
+    build:
+      context: .
+      dockerfile: services/inference/Dockerfile
+    env_file: .env
+    environment:
+      # `-` y no `:-`: vacía tiene que apagar la promoción
+      STGCN_PROMOVER_AL_ARRANCAR: ${STGCN_PROMOVER_AL_ARRANCAR-models/checkpoints/stgcn-t37s-s11.pt}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      postgres-init:
+        condition: service_completed_successfully
+    volumes:
+      - ./models:/app/models
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        if [ -z "$$STGCN_PROMOVER_AL_ARRANCAR" ]; then
+        echo "STGCN_PROMOVER_AL_ARRANCAR vacía: no se promueve ningún checkpoint al arrancar";
+        exit 0; fi;
+        exec python -m models.registry --register "$$STGCN_PROMOVER_AL_ARRANCAR" --promote
+    restart: "no"
+
+  # ----- Capa 3: Mantenimiento -----
+  # Poda con los plazos de `soc_settings`, SLA vencidos, período de observación y directorio.
+  # Qué podaría, sin borrar nada:
+  #   docker compose run --rm graph-maintenance \
+  #     python -m services.maintenance.retention --once --dry-run
+  graph-maintenance:
+    build:
+      context: .
+      dockerfile: services/maintenance/Dockerfile
+    env_file: .env
+    environment:
+      SIEM_SERVICIO: graph-maintenance
+    depends_on:
+      postgres:
+        condition: service_healthy
+      postgres-init:
+        condition: service_completed_successfully
+      neo4j:
+        condition: service_healthy
+      neo4j-init:
+        condition: service_completed_successfully
+      # la propuesta de un período de observación sale de `siem.events`: la actividad de
+      # Neo4j vence antes de que termine el período
+      clickhouse:
+        condition: service_healthy
+      clickhouse-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    # Un latido por bucle. El margen cubre una poda larga.
+    healthcheck:
+      test: ["CMD-SHELL", "for b in poda sla observacion; do test $$(( $$(date +%s) - $$(stat -c %Y /tmp/latido-$$b) )) -lt 1800 || exit 1; done"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+  # ----- Cadena de custodia: sellador de épocas (ADR-26) -----
+  # Firma cada minuto la cabeza de audit_log y las raíces de los lotes. Sin su clave Ed25519
+  # no arranca, y esa clave se monta SÓLO acá. Ceremonia de claves, TSA interna y WORM:
+  # docs/custodia.md
+  evidence-sealer:
+    profiles: ["custodia"]
+    build:
+      context: .
+      dockerfile: services/evidence_sealer/Dockerfile
+    env_file: .env
+    environment:
+      SIEM_SERVICIO: evidence-sealer
+      EVIDENCE_SIGNING_KEY_FILE: /run/secrets/sellador/sellador_ed25519.pem
+      EVIDENCE_WORM_DIR: /worm
+    volumes:
+      - ./secrets/sellador:/run/secrets/sellador:ro
+      - evidence_worm:/worm
+    depends_on:
+      postgres:
+        condition: service_healthy
+      postgres-init:
+        condition: service_completed_successfully
+      clickhouse:
+        condition: service_healthy
+      clickhouse-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  # ----- Capa 7: Frontend METRIAGE (React SPA servida por nginx) -----
+  # nginx sirve la SPA y reenvía /api a soc-api. Para desarrollo, frontend/README.md.
+  frontend:
+    profiles: ["web"]
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      soc-api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  # copia diaria de la cabeza de los sellos; en producción, un montaje WORM
+  evidence_worm:
+  clickhouse_data:
+  neo4j_data:
+  neo4j_logs:
+  redis_data:
+  postgres_data:
+  drain3_state:

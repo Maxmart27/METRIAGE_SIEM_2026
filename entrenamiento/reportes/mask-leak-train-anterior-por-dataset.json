@@ -1,0 +1,54 @@
+{
+  "titulo": "por dataset · train anterior a split-v1",
+  "por_config": {
+    "identity": {
+      "nodos": 111913,
+      "positivos": 18,
+      "tasa": 0.0001608392233252616
+    },
+    "host": {
+      "nodos": 39683,
+      "positivos": 0,
+      "tasa": 0.0
+    },
+    "network": {
+      "nodos": 80617,
+      "positivos": 2106,
+      "tasa": 0.026123522333999033
+    },
+    "appdb": {
+      "nodos": 16,
+      "positivos": 2,
+      "tasa": 0.125
+    }
+  },
+  "auc_mascaras_en_el_tramo": 0.8259970077042965,
+  "nodos_ventana": 232229,
+  "positivos": 2126,
+  "por_familia": {
+    "csic": {
+      "nodos_ventana": 16,
+      "positivos": 2,
+      "configs": [
+        "appdb"
+      ]
+    },
+    "lanl": {
+      "nodos_ventana": 213138,
+      "positivos": 18,
+      "configs": [
+        "host",
+        "identity",
+        "network"
+      ]
+    },
+    "nf": {
+      "nodos_ventana": 19075,
+      "positivos": 2106,
+      "configs": [
+        "network"
+      ]
+    }
+  },
+  "auc_mascaras_ajustado_en_train_medido_en_val": 0.554380875962559
+}

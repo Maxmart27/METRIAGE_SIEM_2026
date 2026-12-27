@@ -1,0 +1,1382 @@
+{
+  "version": "split-v3",
+  "fecha": "2026-10-20",
+  "adr": "ADR-22 (protocolo) + ADR-28 (corpus: AIT-LDS v2 reemplaza a CSIC 2010)",
+  "descripcion": "Partición cronológica train / val / test por dataset, en tiempo nativo (baseline < train < val < test, con hueco >= 1 ventana), aislada por etiqueta de procedencia (siem.events.dataset). Train: gradiente. Val: toda decisión. Test: una sola vez, con el modelo congelado, por entrenamiento.evaluate (cada lectura queda en entrenamiento/splits/test-usage.jsonl). split-v3 (ronda AIT-LDS v2, ADR-28): CSIC sale del corpus (sintético) y entra AIT-LDS v2 en los cuatro pilares, un testbed por tramo (russellmitchell train, santos val, fox test-3); train suma los 45 eventos de red team de LANL anteriores a val que nunca se cargaron; test-2 se leyó el 4-oct-2026 y queda retirado. test-3 (ait-fox y lanl-test3) no está cargado al escribir este manifiesto: fox no se abre hasta su única lectura. El criterio de adopción y la regla de las máscaras están escritos acá, antes de entrenar.",
+  "ventana_eval": "5m",
+  "paso_eval": "5m",
+  "criterio_de_corte": {
+    "regla": "La del ADR-22, sin cambios: cada tramo de val y de test con al menos 10 nodos-ventana positivos (sólo sujetos, ventanas de 5 min disjuntas) y las dos clases, contados por unidad de ventana (grupo de ventanas conjuntas). Fijado mirando sólo etiquetas, antes de entrenar o evaluar ningún modelo con este protocolo. Por pilar se cuenta además por celda (criterio_de_adopcion.pilar_de_un_nodo_ventana): una celda con menos de 10 positivos no tiene ROC propia, sólo detección por testbed.",
+    "train": "El de split-v2 sin CSIC, más (1) los 45 eventos de red team de LANL anteriores a val que nunca se cargaron (segundos [150.000, 1.060.000) fuera de lo ya cargado), en cuatro sub-tramos con hueco >= 1 ventana entre sí y con [150.000, 170.000) y [720.000, 780.000), y (2) ait-russellmitchell, las seis fuentes.",
+    "val": "El de split-v2 sin csic-val, más ait-santos (las seis fuentes). NF-* y LANL, sin cambios.",
+    "ait": "Por testbed, mirando sólo dataset.yaml y attacks.log: baseline = [inicio de dataset.yaml, 00:00 del día anterior al primer paso de attacks.log), sólo líneas sin etiqueta, sembrado como backbone ([:VALIDADO], sin eventos en ClickHouse); tramo = el resto del período. Si el baseline queda de menos de un día, el testbed se declara «no cumple» (no se deja caer). Sólo fuentes con regla de etiquetado en ese testbed, más los netflows; una fuente sin regla en un testbed no se carga ahí y se declara. Fijado antes de abrir santos y fox; en fox se aplica recién en S6.",
+    "test-3": "ait-fox (las fuentes con regla en fox) + lanl-test3a…d: los 32 eventos de red team sin cargar entre el test de split-v1 (< 1.260.000) y test-2 (>= 2.260.000), en cuatro sub-tramos con el mismo --benign-sample 20 que test-2. lanl-test3 es un tramo FLACO: 32 eventos de dos hosts de origen; se informa aparte, con su IC, y no alcanza solo para decidir sobre P1. NF-* queda sin test en split-v3.",
+    "anclas": "Un --rebase-end por sub-tramo de LANL y por testbed de AIT, sin pisar lo cargado: split-v2 <= 2026-10-03T11:00; ait-russellmitchell [10-04, 10-08) (carga [10-06, 10-08)); ait-santos [10-09, 10-13) (carga [10-11, 10-13)); lanl-t3…t6 [10-13 02:16, 10-14 23:30); lanl-test3a…d [10-15 00:06, 10-15 23:00); ait-fox con --rebase-end 2026-10-20T00:00 (su período termina ahí). Fijadas el 20-oct-2026, antes de abrir fox.",
+    "no_cumple": "Un dataset sin tramo posterior que cumpla se declara 'solo train' (no se deja caer en silencio).",
+    "sin_etiquetas": "LANL proc y flows no traen etiquetas propias: sus tramos de val/test entran sólo como negativos (falsas alarmas) y no cuentan para ROC/PR de su pilar."
+  },
+  "criterio_de_adopcion": {
+    "fijado": "20-oct-2026 (S3), antes de entrenar ningún modelo con split-v3. Decisiones 3, 4 y 8 del 20-oct (propuesta S1, §5.1) y la del 20-oct en S3: el candidato tiene que superar también a t37s-s11. No se edita: los resultados van aparte.",
+    "brazos": "Los de S4, tres semillas cada uno y --no-promote: el CONTROL (la receta de t37s-s11 sobre el corpus de split-v3, con la selección de época de abajo y la pérdida de la decisión 6) y el brazo 0/0 (lo mismo sin inyección sintética: --inject-lateral 0 --inject-pillar-novelty 0, decisión 7). Si S4 centra las máscaras (regla_mascaras), el centrado entra en los dos brazos.",
+    "evaluadores": "Los checkpoints de S4, el baseline de cold-start (entrenamiento.evaluate --checkpoint baseline) y t37s-s11 (el servido), sobre las mismas ventanas del val de split-v3. test-3 no entra al criterio.",
+    "poblacion": "Sujetos, ventanas disjuntas de 5 min (paso = ventana), unidades de ventana del manifiesto.",
+    "pilar_de_un_nodo_ventana": "Un nodo-ventana pertenece al pilar p si tiene al menos un evento de p en la ventana (su máscara de p está prendida), y es positivo de p si al menos uno de esos eventos tiene label = 1. Un nodo puede estar en varios pilares. Separa los pilares dentro de una ventana conjunta de AIT; en una unidad de un solo pilar coincide con el pilar de la unidad. En el grupo de LANL, sólo identity tiene positivos (proc y flows no traen etiquetas).",
+    "celda": "La métrica se calcula por celda (unidad de ventana, pilar): ROC-AUC sobre los nodos-ventana sujetos de ese pilar en esa unidad. Nunca se juntan unidades distintas en una misma ROC: la global mezcla redes que nunca coexisten (T-37, training.md §8.5). Una celda es elegible con >= 10 positivos y las dos clases; un pilar es elegible si tiene al menos una celda elegible.",
+    "celdas_de_val": {
+      "medido": "entrenamiento.herramientas.celdas --partition val (split-v3@43b13a4f1df5, borrador)",
+      "celdas": {
+        "cse-cic-val · network": {
+          "positivos": 14,
+          "nodos_ventana": 18285,
+          "activos": 7618,
+          "elegible": true
+        },
+        "ton-iot-val · network": {
+          "positivos": 18,
+          "nodos_ventana": 137,
+          "activos": 102,
+          "elegible": true
+        },
+        "lanl-val · identity": {
+          "positivos": 269,
+          "nodos_ventana": 387419,
+          "activos": 33593,
+          "elegible": true
+        },
+        "lanl-val · host": {
+          "positivos": 0,
+          "nodos_ventana": 167500,
+          "activos": 7900,
+          "elegible": false
+        },
+        "lanl-val · network": {
+          "positivos": 0,
+          "nodos_ventana": 155304,
+          "activos": 7206,
+          "elegible": false
+        },
+        "ait-santos · identity": {
+          "positivos": 5,
+          "nodos_ventana": 510,
+          "activos": 7,
+          "elegible": false
+        },
+        "ait-santos · host": {
+          "positivos": 2,
+          "nodos_ventana": 230,
+          "activos": 2,
+          "elegible": false
+        },
+        "ait-santos · network": {
+          "positivos": 222,
+          "nodos_ventana": 17544,
+          "activos": 2236,
+          "elegible": true
+        },
+        "ait-santos · appdb": {
+          "positivos": 92,
+          "nodos_ventana": 2023,
+          "activos": 19,
+          "elegible": true
+        }
+      },
+      "pilares_elegibles": {
+        "identity": [
+          "lanl-val"
+        ],
+        "network": [
+          "cse-cic-val",
+          "ton-iot-val",
+          "ait-santos"
+        ],
+        "appdb": [
+          "ait-santos"
+        ]
+      }
+    },
+    "seleccion_de_epoca": "Decisión 4. Ventaja de un pilar = promedio, sobre sus celdas elegibles, de ROC-AUC(modelo) − ROC-AUC(baseline). Puntaje = promedio de las ventajas de los pilares elegibles. Veto: una época en la que algún pilar elegible tiene ventaja < 0 no es elegible. La elegibilidad que ya existe (el gate de red chica de _clave_de_seleccion) sigue primero. Se elige la época elegible de mayor puntaje; si ninguna lo es, la de mayor puntaje, y la corrida queda marcada «sin época elegible» (no puede adoptarse). El historial por época (puntaje, ventaja por pilar y por celda, veto) se guarda en el checkpoint.",
+    "criterio": {
+      "a": "Gates bloqueantes: python -m models.gates --checkpoint … en 9/9.",
+      "b": "Le gana al baseline sin depender de la semilla: las tres semillas del brazo con puntaje > 0 y sin veto en su época elegida (python -m entrenamiento.evaluate --partition val).",
+      "c": "No pierde estructura: LOPO sin red (--train-pillars identity,host,appdb --val-pillars network) y sin identidad (--train-pillars network,host,appdb --val-pillars identity), con los argumentos de la corrida. Métrica: el promedio, sobre las celdas elegibles del pilar dejado afuera, de la ROC-AUC de val en la época elegida. No cae más de 0,02 respecto de la referencia: la mediana de las tres semillas del brazo de control en la misma configuración LOPO (el LOPO de referencia con más de una semilla que T-37 dejó pendiente).",
+      "d": "La demo: STGCN_CHECKPOINT=… python -m demo.demo_defensa --escena ciclo en 86/86, exit 0.",
+      "e": "Las máscaras: python -m entrenamiento.mask_ablation después de su demo; el criterio del ADR-23 no dispara.",
+      "f": "Supera a t37s-s11: puntaje del candidato > puntaje de t37s-s11 en el mismo val (la misma cuenta, sin veto por pilar). Si no, sigue t37s-s11."
+    },
+    "orden_y_eleccion": [
+      "1. Un brazo es elegible si sus tres semillas cumplen (b).",
+      "2. De cada brazo elegible, el candidato es la semilla MEDIANA por puntaje (decisión 8: no la mejor). Los pesos de las semillas no se promedian.",
+      "3. Los candidatos se recorren por puntaje, de mayor a menor; se adopta el primero que cumple (a), (c), (d), (e) y (f). Un candidato que falla cede el lugar al del brazo siguiente, no a otra semilla de su brazo (sería elegir la mejor).",
+      "4. Si los dos brazos son elegibles, decide el puntaje, sin preferencia. Si gana el control, sacar la inyección no se adopta, y se escribe así; si gana el 0/0, el modelo adoptado no usa datos sintéticos.",
+      "5. Si ninguno cumple, no se promueve: sigue servido t37s-s11 y test-3 NO se lee (queda sin mirar para la ronda siguiente).",
+      "6. El veredicto sale de val. test-3 se lee una sola vez después del veredicto (S6), con el adoptado, el baseline y t37s-s11; su resultado se informa y no cambia el veredicto (ADR-22, decisión 3)."
+    ],
+    "umbral_de_operacion": "Decisión 3. Meta: 25 FALSAS alertas por día cada 1000 activos por pilar (<= 100 en total). Se cuentan los nodos-ventana negativos sobre el umbral, no todas las alertas: en AIT la exfiltración pone positivos en casi todas las ventanas, y contando los verdaderos la meta obligaría a esconder el ataque (es el «tramo benigno conocido» del ADR-17). Exposición del pilar p = activos sujetos con eventos de p × días con actividad de la unidad. Calibración en S5, después del veredicto, para el adoptado y para el baseline: θ_p = el menor umbral con el que las falsas alertas/día/1000 de p no pasan de 25; identidad sobre lanl-val, y red, host y appdb sobre ait-santos. En val la meta se cumple por construcción: se informa el recall de cada celda a θ_p, contra el baseline calibrado igual. La verificación es test-3 (S6), a θ_p y sin recalibrar. No es criterio de adopción. Los activos son los sujetos, como los cuenta entrenamiento.evaluate (incluye IPs externas). Presupuesto de falsas alertas que da la meta en val (25 × activos × días / 1000, con los activos de celdas_de_val): identidad en lanl-val ~390 (33.593 activos, 0,47 días); red en santos ~111 (2.236 activos, casi todos IPs externas, 2 días); host y appdb en santos, NINGUNA (2 y 19 activos: una sola falsa alerta ya pasa de 25).",
+    "celdas_que_no_llegan": "Las celdas con < 10 positivos no tienen ROC propia. Se informa la detección por testbed: cuántos de sus nodos-ventana positivos quedan sobre θ_p y el percentil del score de cada uno entre los negativos de su celda, para el adoptado, el baseline y t37s-s11. No entra al criterio.",
+    "p4_por_familia_y_fuente": "En santos (val) y en fox (test-3), P4 se informa separado en http y dns. dns: por familia (las etiquetas de AIT sin las de fase), detección del nodo-ventana (θ_appdb y percentil) y clase de evidencia (estructural / volumétrica / sólo payload, la de ait --mode mapping). http: las familias comparten ventana y sujeto (host:vpn), así que se informa la composición de la evidencia del nodo-ventana positivo más su detección. No entra al criterio.",
+    "ademas": "Sin ser criterio: alertas/día/1000 totales al umbral 0,80 (ADR-17, como hasta ahora) y el puntaje de cada celda para las tres semillas de cada brazo (la varianza que miden las semillas, decisión 8)."
+  },
+  "regla_mascaras": {
+    "decision": "5 (20-oct-2026): decidir después del mask_leak de S3; si las máscaras todavía identifican el corpus, centrarlas (ADR-23 (a)); si no, nada.",
+    "medicion": "python -m entrenamiento.mask_leak --unidades-del-manifiesto, sobre los nodos-ventana sujetos del train de split-v3 armado con las unidades de ventana del manifiesto (las mismas que usa entrenamiento.train), sin modelo.",
+    "regla": "Las máscaras identifican el corpus si se cumplen las dos: (1) la ROC-AUC de las máscaras solas en train es >= 0,70, y (2) ajustada en train y medida en val cae >= 0,10. Es la definición operativa del ADR-23 («lo que las máscaras saben de la etiqueta no transfiere»): en split-v1 daba 0,830 → 0,611. Si se cumplen las dos, S4 centra las máscaras en los dos brazos; si no, nada.",
+    "fijada": "20-oct-2026, antes de correr la medición."
+  },
+  "particiones": {
+    "train": [
+      "unsw",
+      "cse-cic",
+      "ton-iot",
+      "lanl-auth",
+      "lanl-proc",
+      "lanl-flows",
+      "lanl-auth-t2",
+      "lanl-proc-t2",
+      "lanl-flows-t2",
+      "lanl-auth-t3",
+      "lanl-proc-t3",
+      "lanl-flows-t3",
+      "lanl-auth-t4",
+      "lanl-proc-t4",
+      "lanl-flows-t4",
+      "lanl-auth-t5",
+      "lanl-proc-t5",
+      "lanl-flows-t5",
+      "lanl-auth-t6",
+      "lanl-proc-t6",
+      "lanl-flows-t6",
+      "ait-russellmitchell-auth",
+      "ait-russellmitchell-vpn",
+      "ait-russellmitchell-audit",
+      "ait-russellmitchell-flows",
+      "ait-russellmitchell-http",
+      "ait-russellmitchell-dns"
+    ],
+    "val": [
+      "cse-cic-val",
+      "ton-iot-val",
+      "lanl-auth-val",
+      "lanl-proc-val",
+      "lanl-flows-val",
+      "ait-santos-auth",
+      "ait-santos-vpn",
+      "ait-santos-audit",
+      "ait-santos-flows",
+      "ait-santos-http",
+      "ait-santos-dns"
+    ],
+    "test": [
+      "ait-fox-auth",
+      "ait-fox-vpn",
+      "ait-fox-audit",
+      "ait-fox-flows",
+      "ait-fox-http",
+      "ait-fox-dns",
+      "lanl-auth-test3a",
+      "lanl-proc-test3a",
+      "lanl-flows-test3a",
+      "lanl-auth-test3b",
+      "lanl-proc-test3b",
+      "lanl-flows-test3b",
+      "lanl-auth-test3c",
+      "lanl-proc-test3c",
+      "lanl-flows-test3c",
+      "lanl-auth-test3d",
+      "lanl-proc-test3d",
+      "lanl-flows-test3d"
+    ]
+  },
+  "ventanas_conjuntas": {
+    "adr": "ADR-23 (c), aceptado el 2026-10-03",
+    "regla": "Los datasets que son la misma organización vista por varios sensores (mismas identidades, mismo ancla temporal) se arman en la MISMA ventana, en train, val y test. Es como se ve el despliegue. El resto: una ventana = un dataset (cada uno tiene su propio rebase).",
+    "verificado": "2026-10-03: las tres fuentes de cada tramo de LANL de split-v2 tienen el mismo [min, max] de event_time. 2026-10-20: lo mismo para lanl-t3…t6 (cargadas con un --rebase-end por sub-tramo), y las seis fuentes de cada testbed de AIT comparten --rebase-end (S2).",
+    "grupos": {
+      "lanl": {
+        "datasets": [
+          "lanl-auth",
+          "lanl-proc",
+          "lanl-flows"
+        ],
+        "pilar": "identity",
+        "nota": "Sólo auth trae etiquetas (redteam.txt): el grupo se reporta como pilar identity; proc y flows aportan contexto (features y aristas de host y red de las mismas identidades) y sus nodos entran como negativos."
+      },
+      "lanl-t2": {
+        "datasets": [
+          "lanl-auth-t2",
+          "lanl-proc-t2",
+          "lanl-flows-t2"
+        ],
+        "pilar": "identity"
+      },
+      "lanl-t3": {
+        "datasets": [
+          "lanl-auth-t3",
+          "lanl-proc-t3",
+          "lanl-flows-t3"
+        ],
+        "pilar": "identity"
+      },
+      "lanl-t4": {
+        "datasets": [
+          "lanl-auth-t4",
+          "lanl-proc-t4",
+          "lanl-flows-t4"
+        ],
+        "pilar": "identity"
+      },
+      "lanl-t5": {
+        "datasets": [
+          "lanl-auth-t5",
+          "lanl-proc-t5",
+          "lanl-flows-t5"
+        ],
+        "pilar": "identity"
+      },
+      "lanl-t6": {
+        "datasets": [
+          "lanl-auth-t6",
+          "lanl-proc-t6",
+          "lanl-flows-t6"
+        ],
+        "pilar": "identity"
+      },
+      "lanl-val": {
+        "datasets": [
+          "lanl-auth-val",
+          "lanl-proc-val",
+          "lanl-flows-val"
+        ],
+        "pilar": "identity"
+      },
+      "ait-russellmitchell": {
+        "datasets": [
+          "ait-russellmitchell-auth",
+          "ait-russellmitchell-vpn",
+          "ait-russellmitchell-audit",
+          "ait-russellmitchell-flows",
+          "ait-russellmitchell-http",
+          "ait-russellmitchell-dns"
+        ],
+        "pilar": "multipilar",
+        "nota": "Una organización vista por seis sensores, con las mismas identidades y el mismo --rebase-end. Cada fuente empieza con su primer evento (auth a las 00:09, flows a las 00:00): la ventana del grupo cubre la unión de los rangos. El pilar de cada nodo-ventana sale de sus eventos (criterio_de_adopcion.pilar_de_un_nodo_ventana)."
+      },
+      "ait-santos": {
+        "datasets": [
+          "ait-santos-auth",
+          "ait-santos-vpn",
+          "ait-santos-audit",
+          "ait-santos-flows",
+          "ait-santos-http",
+          "ait-santos-dns"
+        ],
+        "pilar": "multipilar",
+        "nota": "Una organización vista por seis sensores, con las mismas identidades y el mismo --rebase-end. Cada fuente empieza con su primer evento (auth a las 00:09, flows a las 00:00): la ventana del grupo cubre la unión de los rangos. El pilar de cada nodo-ventana sale de sus eventos (criterio_de_adopcion.pilar_de_un_nodo_ventana)."
+      },
+      "ait-fox": {
+        "datasets": [
+          "ait-fox-auth",
+          "ait-fox-vpn",
+          "ait-fox-audit",
+          "ait-fox-flows",
+          "ait-fox-http",
+          "ait-fox-dns"
+        ],
+        "pilar": "multipilar",
+        "nota": "Una organización vista por seis sensores, con las mismas identidades y el mismo --rebase-end. Cada fuente empieza con su primer evento (auth a las 00:09, flows a las 00:00): la ventana del grupo cubre la unión de los rangos. El pilar de cada nodo-ventana sale de sus eventos (criterio_de_adopcion.pilar_de_un_nodo_ventana)."
+      },
+      "lanl-test3a": {
+        "datasets": [
+          "lanl-auth-test3a",
+          "lanl-proc-test3a",
+          "lanl-flows-test3a"
+        ],
+        "pilar": "identity",
+        "nota": "Tramo flaco: 26 evento(s) de red team. Sin cargar hasta S6."
+      },
+      "lanl-test3b": {
+        "datasets": [
+          "lanl-auth-test3b",
+          "lanl-proc-test3b",
+          "lanl-flows-test3b"
+        ],
+        "pilar": "identity",
+        "nota": "Tramo flaco: 1 evento(s) de red team. Sin cargar hasta S6."
+      },
+      "lanl-test3c": {
+        "datasets": [
+          "lanl-auth-test3c",
+          "lanl-proc-test3c",
+          "lanl-flows-test3c"
+        ],
+        "pilar": "identity",
+        "nota": "Tramo flaco: 4 evento(s) de red team. Sin cargar hasta S6."
+      },
+      "lanl-test3d": {
+        "datasets": [
+          "lanl-auth-test3d",
+          "lanl-proc-test3d",
+          "lanl-flows-test3d"
+        ],
+        "pilar": "identity",
+        "nota": "Tramo flaco: 1 evento(s) de red team. Sin cargar hasta S6."
+      }
+    },
+    "hash_anterior": "split-v2@e1b95b9ddc6c"
+  },
+  "datasets": {
+    "unsw": {
+      "tramo": "train",
+      "pilar": "network",
+      "fuente": "NF-UNSW-NB15-v3.csv",
+      "corte_nativo": "filas [0, 300000) con t >= corte 30 % (2015-02-18 00:23 .. 12:29 UTC)",
+      "nota": "Solo train: el archivo trae dos días (2015-01-22 y 2015-02-18); el primero es el baseline y el train cubre el segundo entero. No hay tramo posterior.",
+      "medido": {
+        "eventos": 300000,
+        "eventos_ataque": 27368,
+        "ventanas_5m": 127,
+        "nodos_ventana_positivos": 1627,
+        "rango_cargado_utc": [
+          "2026-10-01T18:29:43.941000",
+          "2026-10-02T06:34:15.510000"
+        ]
+      }
+    },
+    "cse-cic": {
+      "tramo": "train",
+      "pilar": "network",
+      "fuente": "NF-CICIDS2018-v3.csv",
+      "corte_nativo": "[2018-02-14T14:53:27, 2018-02-14T15:35:05] UTC (FTP-BruteForce)",
+      "carga": "--since-baseline-frac 0.3 --limit 840000 --rebase-time (carga del 2-oct-2026)",
+      "medido": {
+        "eventos": 301872,
+        "eventos_ataque": 165859,
+        "ventanas_5m": 9,
+        "nodos_ventana_positivos": 18,
+        "rango_cargado_utc": [
+          "2026-10-02T00:59:46.999000",
+          "2026-10-02T01:41:25.261000"
+        ]
+      }
+    },
+    "cse-cic-val": {
+      "tramo": "val",
+      "pilar": "network",
+      "fuente": "NF-CICIDS2018-v3.csv",
+      "corte_nativo": "[2018-02-14T15:40:00, 2018-02-14T16:40:00) UTC (FTP-BruteForce)",
+      "carga": "--namespace cse-cic --offset 850000 --limit 500000 --since 2018-02-14T15:40:00 --until 2018-02-14T16:40:00 --rebase-time --rebase-end 2026-10-03T09:00:00+00:00",
+      "medido": {
+        "eventos": 289569,
+        "eventos_ataque": 121620,
+        "ventanas_5m": 12,
+        "nodos_ventana_positivos": 14,
+        "rango_cargado_utc": [
+          "2026-10-03T08:00:00.082000",
+          "2026-10-03T08:59:59.846000"
+        ]
+      }
+    },
+    "ton-iot": {
+      "tramo": "train",
+      "pilar": "network",
+      "fuente": "NF-ToN-IoT-v3.csv",
+      "corte_nativo": "[2019-04-23T14:19:29, 2019-04-23T14:27:11] UTC (scanning)",
+      "carga": "--since-baseline-frac 0.3 --limit 900000 --rebase-time (carga del 2-oct-2026)",
+      "medido": {
+        "eventos": 477851,
+        "eventos_ataque": 88907,
+        "ventanas_5m": 2,
+        "nodos_ventana_positivos": 461,
+        "rango_cargado_utc": [
+          "2026-10-02T06:15:55.549000",
+          "2026-10-02T06:23:37.147000"
+        ]
+      }
+    },
+    "ton-iot-val": {
+      "tramo": "val",
+      "pilar": "network",
+      "fuente": "NF-ToN-IoT-v3.csv",
+      "corte_nativo": "[2019-04-23T14:35:00, 2019-04-23T14:45:00) UTC (scanning)",
+      "carga": "--namespace ton-iot --offset 1600000 --limit 700000 --since 2019-04-23T14:35:00 --until 2019-04-23T14:45:00 --rebase-time --rebase-end 2026-10-03T09:00:00+00:00",
+      "medido": {
+        "eventos": 484434,
+        "eventos_ataque": 1079,
+        "ventanas_5m": 2,
+        "nodos_ventana_positivos": 18,
+        "rango_cargado_utc": [
+          "2026-10-03T08:50:00.001000",
+          "2026-10-03T08:59:59.997000"
+        ]
+      }
+    },
+    "lanl-auth": {
+      "tramo": "train",
+      "pilar": "identity",
+      "fuente": "auth.txt.gz",
+      "corte_nativo": "segundos [150000, 170000) — 10 eventos de red team",
+      "carga": "--benign-sample 20 (carga del 2-oct-2026)",
+      "medido": {
+        "eventos": 169869,
+        "eventos_ataque": 10,
+        "ventanas_5m": 67,
+        "nodos_ventana_positivos": 18,
+        "rango_cargado_utc": [
+          "2026-10-01T22:59:55",
+          "2026-10-02T04:33:14"
+        ]
+      }
+    },
+    "lanl-proc": {
+      "tramo": "train",
+      "pilar": "host",
+      "fuente": "proc.txt.gz",
+      "corte_nativo": "segundos [150000, 170000)",
+      "carga": "--benign-sample 20 (carga del 2-oct-2026)",
+      "medido": {
+        "eventos": 58592,
+        "eventos_ataque": 0,
+        "ventanas_5m": 67,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-10-01T22:59:55",
+          "2026-10-02T04:33:14"
+        ]
+      }
+    },
+    "lanl-flows": {
+      "tramo": "train",
+      "pilar": "network",
+      "fuente": "flows.txt.gz",
+      "corte_nativo": "segundos [150000, 170000)",
+      "carga": "--benign-sample 20 (carga del 2-oct-2026)",
+      "medido": {
+        "eventos": 85551,
+        "eventos_ataque": 0,
+        "ventanas_5m": 67,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-10-01T22:59:55",
+          "2026-10-02T04:33:14"
+        ]
+      }
+    },
+    "lanl-auth-t2": {
+      "tramo": "train",
+      "pilar": "identity",
+      "fuente": "auth.txt.gz",
+      "corte_nativo": "segundos [720000, 780000) — 273 eventos de red team",
+      "carga": "--since-seconds 720000 --until-seconds 780000 --benign-sample 20 --rebase-end 2026-10-03T08:00:00+00:00",
+      "medido": {
+        "eventos": 705821,
+        "eventos_ataque": 261,
+        "ventanas_5m": 200,
+        "nodos_ventana_positivos": 401,
+        "rango_cargado_utc": [
+          "2026-10-02T15:20:00",
+          "2026-10-03T07:59:59"
+        ]
+      }
+    },
+    "lanl-proc-t2": {
+      "tramo": "train",
+      "pilar": "host",
+      "fuente": "proc.txt.gz",
+      "corte_nativo": "segundos [720000, 780000)",
+      "carga": "--since-seconds 720000 --until-seconds 780000 --benign-sample 20 --rebase-end 2026-10-03T08:00:00+00:00",
+      "medido": {
+        "eventos": 280010,
+        "eventos_ataque": 0,
+        "ventanas_5m": 200,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-10-02T15:20:00",
+          "2026-10-03T07:59:59"
+        ]
+      }
+    },
+    "lanl-flows-t2": {
+      "tramo": "train",
+      "pilar": "network",
+      "fuente": "flows.txt.gz",
+      "corte_nativo": "segundos [720000, 780000)",
+      "carga": "--since-seconds 720000 --until-seconds 780000 --benign-sample 20 --rebase-end 2026-10-03T08:00:00+00:00",
+      "medido": {
+        "eventos": 281912,
+        "eventos_ataque": 0,
+        "ventanas_5m": 200,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-10-02T15:20:00",
+          "2026-10-03T07:59:59"
+        ]
+      }
+    },
+    "lanl-auth-val": {
+      "tramo": "val",
+      "pilar": "identity",
+      "fuente": "auth.txt.gz",
+      "corte_nativo": "segundos [1060000, 1100000) — 203 eventos de red team",
+      "carga": "--since-seconds 1060000 --until-seconds 1100000 --benign-sample 20 --rebase-end 2026-10-03T09:00:00+00:00",
+      "medido": {
+        "eventos": 578758,
+        "eventos_ataque": 201,
+        "ventanas_5m": 134,
+        "nodos_ventana_positivos": 269,
+        "rango_cargado_utc": [
+          "2026-10-02T21:53:20",
+          "2026-10-03T08:59:59"
+        ]
+      }
+    },
+    "lanl-proc-val": {
+      "tramo": "val",
+      "pilar": "host",
+      "fuente": "proc.txt.gz",
+      "corte_nativo": "segundos [1060000, 1100000)",
+      "carga": "--since-seconds 1060000 --until-seconds 1100000 --benign-sample 20 --rebase-end 2026-10-03T09:00:00+00:00",
+      "medido": {
+        "eventos": 286450,
+        "eventos_ataque": 0,
+        "ventanas_5m": 134,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-10-02T21:53:20",
+          "2026-10-03T08:59:59"
+        ]
+      },
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "lanl-flows-val": {
+      "tramo": "val",
+      "pilar": "network",
+      "fuente": "flows.txt.gz",
+      "corte_nativo": "segundos [1060000, 1100000)",
+      "carga": "--since-seconds 1060000 --until-seconds 1100000 --benign-sample 20 --rebase-end 2026-10-03T09:00:00+00:00",
+      "medido": {
+        "eventos": 231506,
+        "eventos_ataque": 0,
+        "ventanas_5m": 134,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-10-02T21:53:20",
+          "2026-10-03T08:59:59"
+        ]
+      },
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "lanl-auth-t3": {
+      "tramo": "train",
+      "pilar": "identity",
+      "fuente": "auth.txt.gz",
+      "corte_nativo": "segundos [205000, 240000) — 15 eventos de red team distintos (origen: C18025, C17693)",
+      "carga": "--since-seconds 205000 --until-seconds 240000 --benign-sample 20 --rebase-end 2026-10-13T12:00:00+00:00 (entrenamiento/herramientas/cargas_split_v3.sh)",
+      "medido": {
+        "eventos": 353983,
+        "eventos_ataque": 15,
+        "ventanas_5m": 117,
+        "nodos_ventana_positivos": 24,
+        "rango_cargado_utc": [
+          "2026-10-13T02:16:40",
+          "2026-10-13T11:59:59"
+        ]
+      }
+    },
+    "lanl-proc-t3": {
+      "tramo": "train",
+      "pilar": "host",
+      "fuente": "proc.txt.gz",
+      "corte_nativo": "segundos [205000, 240000)",
+      "carga": "--since-seconds 205000 --until-seconds 240000 --benign-sample 20 --rebase-end 2026-10-13T12:00:00+00:00 (entrenamiento/herramientas/cargas_split_v3.sh)",
+      "medido": {
+        "eventos": 140993,
+        "eventos_ataque": 0,
+        "ventanas_5m": 117,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-10-13T02:16:40",
+          "2026-10-13T11:59:59"
+        ]
+      },
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "lanl-flows-t3": {
+      "tramo": "train",
+      "pilar": "network",
+      "fuente": "flows.txt.gz",
+      "corte_nativo": "segundos [205000, 240000)",
+      "carga": "--since-seconds 205000 --until-seconds 240000 --benign-sample 20 --rebase-end 2026-10-13T12:00:00+00:00 (entrenamiento/herramientas/cargas_split_v3.sh)",
+      "medido": {
+        "eventos": 201412,
+        "eventos_ataque": 0,
+        "ventanas_5m": 117,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-10-13T02:16:40",
+          "2026-10-13T11:59:59"
+        ]
+      },
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "lanl-auth-t4": {
+      "tramo": "train",
+      "pilar": "identity",
+      "fuente": "auth.txt.gz",
+      "corte_nativo": "segundos [455000, 495000) — 21 eventos de red team distintos (origen: C17693, C19932)",
+      "carga": "--since-seconds 455000 --until-seconds 495000 --benign-sample 20 --rebase-end 2026-10-14T00:00:00+00:00 (entrenamiento/herramientas/cargas_split_v3.sh)",
+      "medido": {
+        "eventos": 535465,
+        "eventos_ataque": 21,
+        "ventanas_5m": 134,
+        "nodos_ventana_positivos": 34,
+        "rango_cargado_utc": [
+          "2026-10-13T12:53:20",
+          "2026-10-13T23:59:59"
+        ]
+      }
+    },
+    "lanl-proc-t4": {
+      "tramo": "train",
+      "pilar": "host",
+      "fuente": "proc.txt.gz",
+      "corte_nativo": "segundos [455000, 495000)",
+      "carga": "--since-seconds 455000 --until-seconds 495000 --benign-sample 20 --rebase-end 2026-10-14T00:00:00+00:00 (entrenamiento/herramientas/cargas_split_v3.sh)",
+      "medido": {
+        "eventos": 241570,
+        "eventos_ataque": 0,
+        "ventanas_5m": 134,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-10-13T12:53:20",
+          "2026-10-13T23:59:59"
+        ]
+      },
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "lanl-flows-t4": {
+      "tramo": "train",
+      "pilar": "network",
+      "fuente": "flows.txt.gz",
+      "corte_nativo": "segundos [455000, 495000)",
+      "carga": "--since-seconds 455000 --until-seconds 495000 --benign-sample 20 --rebase-end 2026-10-14T00:00:00+00:00 (entrenamiento/herramientas/cargas_split_v3.sh)",
+      "medido": {
+        "eventos": 343016,
+        "eventos_ataque": 0,
+        "ventanas_5m": 134,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-10-13T12:53:20",
+          "2026-10-13T23:59:59"
+        ]
+      },
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "lanl-auth-t5": {
+      "tramo": "train",
+      "pilar": "identity",
+      "fuente": "auth.txt.gz",
+      "corte_nativo": "segundos [575000, 640000) — 4 eventos de red team distintos (origen: C19932, C17693)",
+      "carga": "--since-seconds 575000 --until-seconds 640000 --benign-sample 20 --rebase-end 2026-10-14T20:00:00+00:00 (entrenamiento/herramientas/cargas_split_v3.sh)",
+      "medido": {
+        "eventos": 661351,
+        "eventos_ataque": 4,
+        "ventanas_5m": 217,
+        "nodos_ventana_positivos": 8,
+        "rango_cargado_utc": [
+          "2026-10-14T01:56:40",
+          "2026-10-14T19:59:59"
+        ]
+      }
+    },
+    "lanl-proc-t5": {
+      "tramo": "train",
+      "pilar": "host",
+      "fuente": "proc.txt.gz",
+      "corte_nativo": "segundos [575000, 640000)",
+      "carga": "--since-seconds 575000 --until-seconds 640000 --benign-sample 20 --rebase-end 2026-10-14T20:00:00+00:00 (entrenamiento/herramientas/cargas_split_v3.sh)",
+      "medido": {
+        "eventos": 249247,
+        "eventos_ataque": 0,
+        "ventanas_5m": 217,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-10-14T01:56:40",
+          "2026-10-14T19:59:59"
+        ]
+      },
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "lanl-flows-t5": {
+      "tramo": "train",
+      "pilar": "network",
+      "fuente": "flows.txt.gz",
+      "corte_nativo": "segundos [575000, 640000)",
+      "carga": "--since-seconds 575000 --until-seconds 640000 --benign-sample 20 --rebase-end 2026-10-14T20:00:00+00:00 (entrenamiento/herramientas/cargas_split_v3.sh)",
+      "medido": {
+        "eventos": 272294,
+        "eventos_ataque": 0,
+        "ventanas_5m": 217,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-10-14T01:56:40",
+          "2026-10-14T19:59:59"
+        ]
+      },
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "lanl-auth-t6": {
+      "tramo": "train",
+      "pilar": "identity",
+      "fuente": "auth.txt.gz",
+      "corte_nativo": "segundos [825000, 835000) — 5 eventos de red team distintos (origen: C22409, un origen que train no vio)",
+      "carga": "--since-seconds 825000 --until-seconds 835000 --benign-sample 20 --rebase-end 2026-10-14T23:30:00+00:00 (entrenamiento/herramientas/cargas_split_v3.sh)",
+      "medido": {
+        "eventos": 119058,
+        "eventos_ataque": 5,
+        "ventanas_5m": 34,
+        "nodos_ventana_positivos": 4,
+        "rango_cargado_utc": [
+          "2026-10-14T20:43:20",
+          "2026-10-14T23:29:59"
+        ]
+      }
+    },
+    "lanl-proc-t6": {
+      "tramo": "train",
+      "pilar": "host",
+      "fuente": "proc.txt.gz",
+      "corte_nativo": "segundos [825000, 835000)",
+      "carga": "--since-seconds 825000 --until-seconds 835000 --benign-sample 20 --rebase-end 2026-10-14T23:30:00+00:00 (entrenamiento/herramientas/cargas_split_v3.sh)",
+      "medido": {
+        "eventos": 52709,
+        "eventos_ataque": 0,
+        "ventanas_5m": 34,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-10-14T20:43:20",
+          "2026-10-14T23:29:59"
+        ]
+      },
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "lanl-flows-t6": {
+      "tramo": "train",
+      "pilar": "network",
+      "fuente": "flows.txt.gz",
+      "corte_nativo": "segundos [825000, 835000)",
+      "carga": "--since-seconds 825000 --until-seconds 835000 --benign-sample 20 --rebase-end 2026-10-14T23:30:00+00:00 (entrenamiento/herramientas/cargas_split_v3.sh)",
+      "medido": {
+        "eventos": 43993,
+        "eventos_ataque": 0,
+        "ventanas_5m": 34,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-10-14T20:43:20",
+          "2026-10-14T23:29:58"
+        ]
+      },
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "ait-russellmitchell-auth": {
+      "tramo": "train",
+      "pilar": "identity",
+      "fuente": "ait-lds-v2/russellmitchell.zip",
+      "corte_nativo": "[2022-01-23, 2022-01-25) UTC: el tramo del período de dataset.yaml [2022-01-21, 2022-01-25); baseline [2022-01-21, 2022-01-23) sembrado como backbone (primer paso de attacks.log: vpn_connect 2022-01-24 03:01:00)",
+      "carga": "ait --testbed russellmitchell --mode seed --reset-namespace; ait --testbed russellmitchell --mode load --rebase-end 2026-10-08T00:00:00+00:00 (las seis fuentes juntas, desde el host; S2, 20-oct-2026)",
+      "medido": {
+        "eventos": 154,
+        "eventos_ataque": 3,
+        "ventanas_5m": 152,
+        "nodos_ventana_positivos": 3,
+        "rango_cargado_utc": [
+          "2026-10-06T00:09:01",
+          "2026-10-07T23:39:01"
+        ]
+      }
+    },
+    "ait-russellmitchell-vpn": {
+      "tramo": "train",
+      "pilar": "identity",
+      "fuente": "ait-lds-v2/russellmitchell.zip",
+      "corte_nativo": "[2022-01-23, 2022-01-25) UTC: el tramo del período de dataset.yaml [2022-01-21, 2022-01-25); baseline [2022-01-21, 2022-01-23) sembrado como backbone (primer paso de attacks.log: vpn_connect 2022-01-24 03:01:00)",
+      "carga": "ait --testbed russellmitchell --mode seed --reset-namespace; ait --testbed russellmitchell --mode load --rebase-end 2026-10-08T00:00:00+00:00 (las seis fuentes juntas, desde el host; S2, 20-oct-2026)",
+      "medido": {
+        "eventos": 120,
+        "eventos_ataque": 1,
+        "ventanas_5m": 104,
+        "nodos_ventana_positivos": 2,
+        "rango_cargado_utc": [
+          "2026-10-06T00:27:46",
+          "2026-10-07T23:12:27"
+        ]
+      }
+    },
+    "ait-russellmitchell-audit": {
+      "tramo": "train",
+      "pilar": "host",
+      "fuente": "ait-lds-v2/russellmitchell.zip",
+      "corte_nativo": "[2022-01-23, 2022-01-25) UTC: el tramo del período de dataset.yaml [2022-01-21, 2022-01-25); baseline [2022-01-21, 2022-01-23) sembrado como backbone (primer paso de attacks.log: vpn_connect 2022-01-24 03:01:00)",
+      "carga": "ait --testbed russellmitchell --mode seed --reset-namespace; ait --testbed russellmitchell --mode load --rebase-end 2026-10-08T00:00:00+00:00 (las seis fuentes juntas, desde el host; S2, 20-oct-2026)",
+      "medido": {
+        "eventos": 1289,
+        "eventos_ataque": 11,
+        "ventanas_5m": 170,
+        "nodos_ventana_positivos": 2,
+        "rango_cargado_utc": [
+          "2026-10-06T00:09:01.879000",
+          "2026-10-07T23:39:13.266000"
+        ]
+      }
+    },
+    "ait-russellmitchell-flows": {
+      "tramo": "train",
+      "pilar": "network",
+      "fuente": "ait-lds-v2/russellmitchell_netflows.zip",
+      "corte_nativo": "[2022-01-23, 2022-01-25) UTC: el tramo del período de dataset.yaml [2022-01-21, 2022-01-25); baseline [2022-01-21, 2022-01-23) sembrado como backbone (primer paso de attacks.log: vpn_connect 2022-01-24 03:01:00)",
+      "carga": "ait --testbed russellmitchell --mode seed --reset-namespace; ait --testbed russellmitchell --mode load --rebase-end 2026-10-08T00:00:00+00:00 (las seis fuentes juntas, desde el host; S2, 20-oct-2026)",
+      "medido": {
+        "eventos": 258894,
+        "eventos_ataque": 161119,
+        "ventanas_5m": 576,
+        "nodos_ventana_positivos": 720,
+        "rango_cargado_utc": [
+          "2026-10-06T00:00:00.067000",
+          "2026-10-07T23:59:57.389000"
+        ]
+      }
+    },
+    "ait-russellmitchell-http": {
+      "tramo": "train",
+      "pilar": "appdb",
+      "fuente": "ait-lds-v2/russellmitchell.zip",
+      "corte_nativo": "[2022-01-23, 2022-01-25) UTC: el tramo del período de dataset.yaml [2022-01-21, 2022-01-25); baseline [2022-01-21, 2022-01-23) sembrado como backbone (primer paso de attacks.log: vpn_connect 2022-01-24 03:01:00)",
+      "carga": "ait --testbed russellmitchell --mode seed --reset-namespace; ait --testbed russellmitchell --mode load --rebase-end 2026-10-08T00:00:00+00:00 (las seis fuentes juntas, desde el host; S2, 20-oct-2026)",
+      "medido": {
+        "eventos": 9131,
+        "eventos_ataque": 7695,
+        "ventanas_5m": 146,
+        "nodos_ventana_positivos": 1,
+        "rango_cargado_utc": [
+          "2026-10-06T06:36:13",
+          "2026-10-07T20:59:10"
+        ]
+      }
+    },
+    "ait-russellmitchell-dns": {
+      "tramo": "train",
+      "pilar": "appdb",
+      "fuente": "ait-lds-v2/russellmitchell.zip",
+      "corte_nativo": "[2022-01-23, 2022-01-25) UTC: el tramo del período de dataset.yaml [2022-01-21, 2022-01-25); baseline [2022-01-21, 2022-01-23) sembrado como backbone (primer paso de attacks.log: vpn_connect 2022-01-24 03:01:00)",
+      "carga": "ait --testbed russellmitchell --mode seed --reset-namespace; ait --testbed russellmitchell --mode load --rebase-end 2026-10-08T00:00:00+00:00 (las seis fuentes juntas, desde el host; S2, 20-oct-2026)",
+      "medido": {
+        "eventos": 39742,
+        "eventos_ataque": 8068,
+        "ventanas_5m": 569,
+        "nodos_ventana_positivos": 460,
+        "rango_cargado_utc": [
+          "2026-10-06T00:00:00",
+          "2026-10-07T23:58:27"
+        ]
+      }
+    },
+    "ait-santos-auth": {
+      "tramo": "val",
+      "pilar": "identity",
+      "fuente": "ait-lds-v2/santos.zip",
+      "corte_nativo": "[2022-01-16, 2022-01-18) UTC: el tramo del período de dataset.yaml [2022-01-14, 2022-01-18); baseline [2022-01-14, 2022-01-16) sembrado como backbone (primer paso de attacks.log: dnsteal_stop 2022-01-17 09:48 (antes que vpn_connect, 11:15; el mismo día))",
+      "carga": "ait --testbed santos --mode seed --reset-namespace; ait --testbed santos --mode load --rebase-end 2026-10-13T00:00:00+00:00 (las seis fuentes juntas, desde el host; S2, 20-oct-2026)",
+      "medido": {
+        "eventos": 154,
+        "eventos_ataque": 4,
+        "ventanas_5m": 151,
+        "nodos_ventana_positivos": 3,
+        "rango_cargado_utc": [
+          "2026-10-11T00:09:01",
+          "2026-10-12T23:39:01"
+        ]
+      }
+    },
+    "ait-santos-vpn": {
+      "tramo": "val",
+      "pilar": "identity",
+      "fuente": "ait-lds-v2/santos.zip",
+      "corte_nativo": "[2022-01-16, 2022-01-18) UTC: el tramo del período de dataset.yaml [2022-01-14, 2022-01-18); baseline [2022-01-14, 2022-01-16) sembrado como backbone (primer paso de attacks.log: dnsteal_stop 2022-01-17 09:48 (antes que vpn_connect, 11:15; el mismo día))",
+      "carga": "ait --testbed santos --mode seed --reset-namespace; ait --testbed santos --mode load --rebase-end 2026-10-13T00:00:00+00:00 (las seis fuentes juntas, desde el host; S2, 20-oct-2026)",
+      "medido": {
+        "eventos": 117,
+        "eventos_ataque": 1,
+        "ventanas_5m": 103,
+        "nodos_ventana_positivos": 2,
+        "rango_cargado_utc": [
+          "2026-10-11T00:40:20",
+          "2026-10-12T23:41:29"
+        ]
+      }
+    },
+    "ait-santos-audit": {
+      "tramo": "val",
+      "pilar": "host",
+      "fuente": "ait-lds-v2/santos.zip",
+      "corte_nativo": "[2022-01-16, 2022-01-18) UTC: el tramo del período de dataset.yaml [2022-01-14, 2022-01-18); baseline [2022-01-14, 2022-01-16) sembrado como backbone (primer paso de attacks.log: dnsteal_stop 2022-01-17 09:48 (antes que vpn_connect, 11:15; el mismo día))",
+      "carga": "ait --testbed santos --mode seed --reset-namespace; ait --testbed santos --mode load --rebase-end 2026-10-13T00:00:00+00:00 (las seis fuentes juntas, desde el host; S2, 20-oct-2026)",
+      "medido": {
+        "eventos": 1290,
+        "eventos_ataque": 20,
+        "ventanas_5m": 176,
+        "nodos_ventana_positivos": 2,
+        "rango_cargado_utc": [
+          "2026-10-11T00:09:01.788000",
+          "2026-10-12T23:39:13.889000"
+        ]
+      }
+    },
+    "ait-santos-flows": {
+      "tramo": "val",
+      "pilar": "network",
+      "fuente": "ait-lds-v2/santos_netflows.zip",
+      "corte_nativo": "[2022-01-16, 2022-01-18) UTC: el tramo del período de dataset.yaml [2022-01-14, 2022-01-18); baseline [2022-01-14, 2022-01-16) sembrado como backbone (primer paso de attacks.log: dnsteal_stop 2022-01-17 09:48 (antes que vpn_connect, 11:15; el mismo día))",
+      "carga": "ait --testbed santos --mode seed --reset-namespace; ait --testbed santos --mode load --rebase-end 2026-10-13T00:00:00+00:00 (las seis fuentes juntas, desde el host; S2, 20-oct-2026)",
+      "medido": {
+        "eventos": 134231,
+        "eventos_ataque": 7638,
+        "ventanas_5m": 576,
+        "nodos_ventana_positivos": 222,
+        "rango_cargado_utc": [
+          "2026-10-11T00:00:02.128000",
+          "2026-10-12T23:59:53.819000"
+        ]
+      }
+    },
+    "ait-santos-http": {
+      "tramo": "val",
+      "pilar": "appdb",
+      "fuente": "ait-lds-v2/santos.zip",
+      "corte_nativo": "[2022-01-16, 2022-01-18) UTC: el tramo del período de dataset.yaml [2022-01-14, 2022-01-18); baseline [2022-01-14, 2022-01-16) sembrado como backbone (primer paso de attacks.log: dnsteal_stop 2022-01-17 09:48 (antes que vpn_connect, 11:15; el mismo día))",
+      "carga": "ait --testbed santos --mode seed --reset-namespace; ait --testbed santos --mode load --rebase-end 2026-10-13T00:00:00+00:00 (las seis fuentes juntas, desde el host; S2, 20-oct-2026)",
+      "medido": {
+        "eventos": 11718,
+        "eventos_ataque": 7794,
+        "ventanas_5m": 234,
+        "nodos_ventana_positivos": 2,
+        "rango_cargado_utc": [
+          "2026-10-11T05:21:59",
+          "2026-10-12T20:26:40"
+        ]
+      }
+    },
+    "ait-santos-dns": {
+      "tramo": "val",
+      "pilar": "appdb",
+      "fuente": "ait-lds-v2/santos.zip",
+      "corte_nativo": "[2022-01-16, 2022-01-18) UTC: el tramo del período de dataset.yaml [2022-01-14, 2022-01-18); baseline [2022-01-14, 2022-01-16) sembrado como backbone (primer paso de attacks.log: dnsteal_stop 2022-01-17 09:48 (antes que vpn_connect, 11:15; el mismo día))",
+      "carga": "ait --testbed santos --mode seed --reset-namespace; ait --testbed santos --mode load --rebase-end 2026-10-13T00:00:00+00:00 (las seis fuentes juntas, desde el host; S2, 20-oct-2026)",
+      "medido": {
+        "eventos": 31578,
+        "eventos_ataque": 1945,
+        "ventanas_5m": 511,
+        "nodos_ventana_positivos": 92,
+        "rango_cargado_utc": [
+          "2026-10-11T00:00:03",
+          "2026-10-12T23:58:37"
+        ]
+      }
+    },
+    "ait-fox-auth": {
+      "tramo": "test",
+      "pilar": "identity",
+      "fuente": "ait-lds-v2/fox.zip",
+      "corte_nativo": "La regla de criterio_de_corte.ait, aplicada recién en S6: fox no se abrió al escribir este manifiesto.",
+      "carga": "ait --testbed fox --abrir-test --mode seed --reset-namespace; ait --testbed fox --abrir-test --mode load --rebase-end 2026-10-20T00:00:00+00:00 (las fuentes con regla en fox)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte."
+    },
+    "ait-fox-vpn": {
+      "tramo": "test",
+      "pilar": "identity",
+      "fuente": "ait-lds-v2/fox.zip",
+      "corte_nativo": "La regla de criterio_de_corte.ait, aplicada recién en S6: fox no se abrió al escribir este manifiesto.",
+      "carga": "ait --testbed fox --abrir-test --mode seed --reset-namespace; ait --testbed fox --abrir-test --mode load --rebase-end 2026-10-20T00:00:00+00:00 (las fuentes con regla en fox)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte."
+    },
+    "ait-fox-audit": {
+      "tramo": "test",
+      "pilar": "host",
+      "fuente": "ait-lds-v2/fox.zip",
+      "corte_nativo": "La regla de criterio_de_corte.ait, aplicada recién en S6: fox no se abrió al escribir este manifiesto.",
+      "carga": "ait --testbed fox --abrir-test --mode seed --reset-namespace; ait --testbed fox --abrir-test --mode load --rebase-end 2026-10-20T00:00:00+00:00 (las fuentes con regla en fox)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte."
+    },
+    "ait-fox-flows": {
+      "tramo": "test",
+      "pilar": "network",
+      "fuente": "ait-lds-v2/fox_netflows.zip",
+      "corte_nativo": "La regla de criterio_de_corte.ait, aplicada recién en S6: fox no se abrió al escribir este manifiesto.",
+      "carga": "ait --testbed fox --abrir-test --mode seed --reset-namespace; ait --testbed fox --abrir-test --mode load --rebase-end 2026-10-20T00:00:00+00:00 (las fuentes con regla en fox)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte."
+    },
+    "ait-fox-http": {
+      "tramo": "test",
+      "pilar": "appdb",
+      "fuente": "ait-lds-v2/fox.zip",
+      "corte_nativo": "La regla de criterio_de_corte.ait, aplicada recién en S6: fox no se abrió al escribir este manifiesto.",
+      "carga": "ait --testbed fox --abrir-test --mode seed --reset-namespace; ait --testbed fox --abrir-test --mode load --rebase-end 2026-10-20T00:00:00+00:00 (las fuentes con regla en fox)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte."
+    },
+    "ait-fox-dns": {
+      "tramo": "test",
+      "pilar": "appdb",
+      "fuente": "ait-lds-v2/fox.zip",
+      "corte_nativo": "La regla de criterio_de_corte.ait, aplicada recién en S6: fox no se abrió al escribir este manifiesto.",
+      "carga": "ait --testbed fox --abrir-test --mode seed --reset-namespace; ait --testbed fox --abrir-test --mode load --rebase-end 2026-10-20T00:00:00+00:00 (las fuentes con regla en fox)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte."
+    },
+    "lanl-auth-test3a": {
+      "tramo": "test",
+      "pilar": "identity",
+      "fuente": "auth.txt.gz",
+      "corte_nativo": "segundos [1320000, 1370000) — 26 evento(s) de red team distintos (origen: C17693, C19932)",
+      "carga": "--since-seconds 1320000 --until-seconds 1370000 --benign-sample 20 --rebase-end 2026-10-15T14:00:00+00:00 (en S6)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte."
+    },
+    "lanl-proc-test3a": {
+      "tramo": "test",
+      "pilar": "host",
+      "fuente": "proc.txt.gz",
+      "corte_nativo": "segundos [1320000, 1370000)",
+      "carga": "--since-seconds 1320000 --until-seconds 1370000 --benign-sample 20 --rebase-end 2026-10-15T14:00:00+00:00 (en S6)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte.",
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "lanl-flows-test3a": {
+      "tramo": "test",
+      "pilar": "network",
+      "fuente": "flows.txt.gz",
+      "corte_nativo": "segundos [1320000, 1370000)",
+      "carga": "--since-seconds 1320000 --until-seconds 1370000 --benign-sample 20 --rebase-end 2026-10-15T14:00:00+00:00 (en S6)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte.",
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "lanl-auth-test3b": {
+      "tramo": "test",
+      "pilar": "identity",
+      "fuente": "auth.txt.gz",
+      "corte_nativo": "segundos [1756000, 1760000) — 1 evento(s) de red team distintos (origen: C19932)",
+      "carga": "--since-seconds 1756000 --until-seconds 1760000 --benign-sample 20 --rebase-end 2026-10-15T16:00:00+00:00 (en S6)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte."
+    },
+    "lanl-proc-test3b": {
+      "tramo": "test",
+      "pilar": "host",
+      "fuente": "proc.txt.gz",
+      "corte_nativo": "segundos [1756000, 1760000)",
+      "carga": "--since-seconds 1756000 --until-seconds 1760000 --benign-sample 20 --rebase-end 2026-10-15T16:00:00+00:00 (en S6)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte.",
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "lanl-flows-test3b": {
+      "tramo": "test",
+      "pilar": "network",
+      "fuente": "flows.txt.gz",
+      "corte_nativo": "segundos [1756000, 1760000)",
+      "carga": "--since-seconds 1756000 --until-seconds 1760000 --benign-sample 20 --rebase-end 2026-10-15T16:00:00+00:00 (en S6)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte.",
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "lanl-auth-test3c": {
+      "tramo": "test",
+      "pilar": "identity",
+      "fuente": "auth.txt.gz",
+      "corte_nativo": "segundos [1845000, 1855000) — 4 evento(s) de red team distintos (origen: C17693)",
+      "carga": "--since-seconds 1845000 --until-seconds 1855000 --benign-sample 20 --rebase-end 2026-10-15T20:00:00+00:00 (en S6)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte."
+    },
+    "lanl-proc-test3c": {
+      "tramo": "test",
+      "pilar": "host",
+      "fuente": "proc.txt.gz",
+      "corte_nativo": "segundos [1845000, 1855000)",
+      "carga": "--since-seconds 1845000 --until-seconds 1855000 --benign-sample 20 --rebase-end 2026-10-15T20:00:00+00:00 (en S6)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte.",
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "lanl-flows-test3c": {
+      "tramo": "test",
+      "pilar": "network",
+      "fuente": "flows.txt.gz",
+      "corte_nativo": "segundos [1845000, 1855000)",
+      "carga": "--since-seconds 1845000 --until-seconds 1855000 --benign-sample 20 --rebase-end 2026-10-15T20:00:00+00:00 (en S6)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte.",
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "lanl-auth-test3d": {
+      "tramo": "test",
+      "pilar": "identity",
+      "fuente": "auth.txt.gz",
+      "corte_nativo": "segundos [1930000, 1934000) — 1 evento(s) de red team distintos (origen: C19932)",
+      "carga": "--since-seconds 1930000 --until-seconds 1934000 --benign-sample 20 --rebase-end 2026-10-15T23:00:00+00:00 (en S6)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte."
+    },
+    "lanl-proc-test3d": {
+      "tramo": "test",
+      "pilar": "host",
+      "fuente": "proc.txt.gz",
+      "corte_nativo": "segundos [1930000, 1934000)",
+      "carga": "--since-seconds 1930000 --until-seconds 1934000 --benign-sample 20 --rebase-end 2026-10-15T23:00:00+00:00 (en S6)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte.",
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    },
+    "lanl-flows-test3d": {
+      "tramo": "test",
+      "pilar": "network",
+      "fuente": "flows.txt.gz",
+      "corte_nativo": "segundos [1930000, 1934000)",
+      "carga": "--since-seconds 1930000 --until-seconds 1934000 --benign-sample 20 --rebase-end 2026-10-15T23:00:00+00:00 (en S6)",
+      "medido": "Se mide en S6, tras la carga y antes de evaluar, y va en un archivo aparte.",
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas."
+    }
+  },
+  "medido_el": "2026-10-20 (ClickHouse, entrenamiento.herramientas.medir_tramos: ventanas disjuntas de 5 min desde min(event_time) de cada dataset, positivos = sujetos); los datasets de split-v2 conservan su medición del 3-oct. test-3 se mide en S6 y va aparte: este archivo no se edita después de S3, porque su sha256 viaja en los checkpoints de S4.",
+  "hash_anterior": "split-v2@e1b95b9ddc6c",
+  "retirados": {
+    "cse-cic-test": {
+      "pilar": "network",
+      "fuente": "NF-CICIDS2018-v3.csv",
+      "corte_nativo": "[2018-02-28T12:00:00, 2018-02-28T13:00:00) UTC (Infilteration)",
+      "carga": "--namespace cse-cic --offset 14100000 --limit 900000 --since 2018-02-28T12:00:00 --until 2018-02-28T13:00:00 --rebase-time --rebase-end 2026-10-03T10:00:00+00:00",
+      "medido": {
+        "eventos": 178339,
+        "eventos_ataque": 2701,
+        "ventanas_5m": 8,
+        "nodos_ventana_positivos": 122,
+        "rango_cargado_utc": [
+          "2026-10-03T09:20:50.535000",
+          "2026-10-03T09:59:59.995000"
+        ]
+      },
+      "motivo": "test de split-v1: leído el 3-oct-2026 por t23b-s9 y por t32c-s9 (models/splits/test-usage.jsonl); su resultado motivó T-37"
+    },
+    "ton-iot-test": {
+      "pilar": "network",
+      "fuente": "NF-ToN-IoT-v3.csv",
+      "corte_nativo": "[2019-04-28T13:00:00, 2019-04-28T14:00:00) UTC (Backdoor)",
+      "carga": "--namespace ton-iot --offset 25250000 --limit 200000 --since 2019-04-28T13:00:00 --until 2019-04-28T14:00:00 --rebase-time --rebase-end 2026-10-03T10:00:00+00:00",
+      "medido": {
+        "eventos": 15892,
+        "eventos_ataque": 6168,
+        "ventanas_5m": 12,
+        "nodos_ventana_positivos": 45,
+        "rango_cargado_utc": [
+          "2026-10-03T09:00:00.311000",
+          "2026-10-03T09:59:59.964000"
+        ]
+      },
+      "motivo": "test de split-v1: leído el 3-oct-2026 por t23b-s9 y por t32c-s9 (models/splits/test-usage.jsonl); su resultado motivó T-37"
+    },
+    "lanl-auth-test": {
+      "pilar": "identity",
+      "fuente": "auth.txt.gz",
+      "corte_nativo": "segundos [1160000, 1260000) — 94 eventos de red team distintos",
+      "carga": "--since-seconds 1160000 --until-seconds 1260000 --benign-sample 20 --rebase-end 2026-10-03T10:00:00+00:00",
+      "medido": {
+        "eventos": 1249915,
+        "eventos_ataque": 94,
+        "ventanas_5m": 334,
+        "nodos_ventana_positivos": 150,
+        "rango_cargado_utc": [
+          "2026-10-02T06:13:20",
+          "2026-10-03T09:59:59"
+        ]
+      },
+      "motivo": "test de split-v1: leído el 3-oct-2026 por t23b-s9 y por t32c-s9 (models/splits/test-usage.jsonl); su resultado motivó T-37"
+    },
+    "lanl-proc-test": {
+      "pilar": "host",
+      "fuente": "proc.txt.gz",
+      "corte_nativo": "segundos [1160000, 1260000)",
+      "carga": "--since-seconds 1160000 --until-seconds 1260000 --benign-sample 20 --rebase-end 2026-10-03T10:00:00+00:00",
+      "medido": {
+        "eventos": 860124,
+        "eventos_ataque": 0,
+        "ventanas_5m": 334,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-10-02T06:13:20",
+          "2026-10-03T09:59:59"
+        ]
+      },
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas.",
+      "motivo": "test de split-v1: leído el 3-oct-2026 por t23b-s9 y por t32c-s9 (models/splits/test-usage.jsonl); su resultado motivó T-37"
+    },
+    "lanl-flows-test": {
+      "pilar": "network",
+      "fuente": "flows.txt.gz",
+      "corte_nativo": "segundos [1160000, 1260000)",
+      "carga": "--since-seconds 1160000 --until-seconds 1260000 --benign-sample 20 --rebase-end 2026-10-03T10:00:00+00:00",
+      "medido": {
+        "eventos": 419196,
+        "eventos_ataque": 0,
+        "ventanas_5m": 334,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-10-02T06:13:20",
+          "2026-10-03T09:59:59"
+        ]
+      },
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas.",
+      "motivo": "test de split-v1: leído el 3-oct-2026 por t23b-s9 y por t32c-s9 (models/splits/test-usage.jsonl); su resultado motivó T-37"
+    },
+    "csic-test": {
+      "pilar": "appdb",
+      "fuente": "csic_database.csv",
+      "corte_nativo": "normales [29500, 34000) + anómalas [55000, 61065)",
+      "carga": "dos cargas con --dataset csic-test --minutes 30 --rebase-end 2026-10-03T10:00:00+00:00: --offset 29500 --rows 4500 y --offset 55000 --rows 6065",
+      "medido": {
+        "eventos": 10565,
+        "eventos_ataque": 6065,
+        "ventanas_5m": 6,
+        "nodos_ventana_positivos": 12,
+        "rango_cargado_utc": [
+          "2026-10-03T09:30:00.106000",
+          "2026-10-03T09:59:59.998000"
+        ]
+      },
+      "motivo": "test de split-v1: leído el 3-oct-2026 por t23b-s9 y por t32c-s9 (models/splits/test-usage.jsonl); su resultado motivó T-37"
+    },
+    "cse-cic-test2": {
+      "pilar": "network",
+      "fuente": "NF-CICIDS2018-v3.csv",
+      "corte_nativo": "[2018-03-01T12:00:00, 2018-03-01T13:00:00) UTC (Infilteration)",
+      "carga": "--namespace cse-cic --offset 16100000 --limit 300000 --since 2018-03-01T12:00:00 --until 2018-03-01T13:00:00 --rebase-time --rebase-end 2026-10-03T11:00:00+00:00",
+      "medido": {
+        "eventos": 193283,
+        "eventos_ataque": 3011,
+        "ventanas_5m": 9,
+        "nodos_ventana_positivos": 162,
+        "rango_cargado_utc": [
+          "2026-10-03T10:15:36.794000",
+          "2026-10-03T10:59:59.957000"
+        ]
+      },
+      "motivo": "test-2 de split-v2: leído el 4-oct-2026 por t37s-s11, t32c-s9 y el baseline (entrenamiento/splits/test-usage.jsonl); otra ronda necesita un test nuevo"
+    },
+    "ton-iot-test2": {
+      "pilar": "network",
+      "fuente": "NF-ToN-IoT-v3.csv",
+      "corte_nativo": "[2019-04-29T01:00:00, 2019-04-29T02:00:00) UTC (Backdoor)",
+      "carga": "--namespace ton-iot --offset 25470000 --limit 30000 --since 2019-04-29T01:00:00 --until 2019-04-29T02:00:00 --rebase-time --rebase-end 2026-10-03T11:00:00+00:00",
+      "medido": {
+        "eventos": 14804,
+        "eventos_ataque": 9642,
+        "ventanas_5m": 12,
+        "nodos_ventana_positivos": 35,
+        "rango_cargado_utc": [
+          "2026-10-03T10:00:00.092000",
+          "2026-10-03T10:59:59.636000"
+        ]
+      },
+      "motivo": "test-2 de split-v2: leído el 4-oct-2026 por t37s-s11, t32c-s9 y el baseline (entrenamiento/splits/test-usage.jsonl); otra ronda necesita un test nuevo"
+    },
+    "lanl-auth-test2": {
+      "pilar": "identity",
+      "fuente": "auth.txt.gz",
+      "corte_nativo": "segundos [2260000, 2560000) — 54 filas de redteam.txt, 47 eventos distintos (el archivo repite filas)",
+      "carga": "--since-seconds 2260000 --until-seconds 2560000 --benign-sample 20 --rebase-end 2026-10-03T11:00:00+00:00",
+      "medido": {
+        "eventos": 3385676,
+        "eventos_ataque": 47,
+        "ventanas_5m": 1000,
+        "nodos_ventana_positivos": 83,
+        "rango_cargado_utc": [
+          "2026-09-29T23:40:00",
+          "2026-10-03T10:59:59"
+        ]
+      },
+      "motivo": "test-2 de split-v2: leído el 4-oct-2026 por t37s-s11, t32c-s9 y el baseline (entrenamiento/splits/test-usage.jsonl); otra ronda necesita un test nuevo"
+    },
+    "lanl-proc-test2": {
+      "pilar": "host",
+      "fuente": "proc.txt.gz",
+      "corte_nativo": "segundos [2260000, 2560000)",
+      "carga": "--since-seconds 2260000 --until-seconds 2560000 --benign-sample 20 --rebase-end 2026-10-03T11:00:00+00:00",
+      "medido": {
+        "eventos": 1366886,
+        "eventos_ataque": 0,
+        "ventanas_5m": 1000,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-09-29T23:40:00",
+          "2026-10-03T10:59:59"
+        ]
+      },
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas.",
+      "motivo": "test-2 de split-v2: leído el 4-oct-2026 por t37s-s11, t32c-s9 y el baseline (entrenamiento/splits/test-usage.jsonl); otra ronda necesita un test nuevo"
+    },
+    "lanl-flows-test2": {
+      "pilar": "network",
+      "fuente": "flows.txt.gz",
+      "corte_nativo": "segundos [2260000, 2560000)",
+      "carga": "--since-seconds 2260000 --until-seconds 2560000 --benign-sample 20 --rebase-end 2026-10-03T11:00:00+00:00",
+      "medido": {
+        "eventos": 7187,
+        "eventos_ataque": 0,
+        "ventanas_5m": 819,
+        "nodos_ventana_positivos": 0,
+        "rango_cargado_utc": [
+          "2026-09-30T06:03:11",
+          "2026-10-03T09:38:56"
+        ]
+      },
+      "nota": "Sin etiquetas propias (redteam.txt etiqueta sólo auth): entra a val/test SÓLO como negativos, para medir falsas alarmas sobre telemetría de host/red. El criterio de >= 10 positivos se aplica a los datasets con etiquetas.",
+      "motivo": "test-2 de split-v2: leído el 4-oct-2026 por t37s-s11, t32c-s9 y el baseline (entrenamiento/splits/test-usage.jsonl); otra ronda necesita un test nuevo"
+    },
+    "csic": {
+      "pilar": "appdb",
+      "fuente": "csic_database.csv",
+      "corte_nativo": "filas [34000, 43000): normales [34000, 36000) + anómalas [36000, 43000)",
+      "carga": "--offset 34000 --limit 9000 --minutes 4 (carga del 2-oct-2026)",
+      "medido": {
+        "eventos": 9000,
+        "eventos_ataque": 7000,
+        "ventanas_5m": 1,
+        "nodos_ventana_positivos": 2,
+        "rango_cargado_utc": [
+          "2026-10-02T04:29:15.063000",
+          "2026-10-02T04:33:14.963000"
+        ]
+      },
+      "motivo": "ADR-28: CSIC 2010 es sintético (el loader le inventa los clientes y el tiempo, D1 y D7 de csic.py) y sale del corpus. Sigue cargado en ClickHouse con su etiqueta de procedencia."
+    },
+    "csic-t2": {
+      "pilar": "appdb",
+      "fuente": "csic_database.csv",
+      "corte_nativo": "normales [20000, 25000) + anómalas [43000, 49000)",
+      "carga": "dos cargas con --dataset csic-t2 --minutes 30 --rebase-end 2026-10-03T08:00:00+00:00: --offset 20000 --rows 5000 y --offset 43000 --rows 6000",
+      "medido": {
+        "eventos": 11000,
+        "eventos_ataque": 6000,
+        "ventanas_5m": 6,
+        "nodos_ventana_positivos": 12,
+        "rango_cargado_utc": [
+          "2026-10-03T07:30:00.173000",
+          "2026-10-03T07:59:59.946000"
+        ]
+      },
+      "motivo": "ADR-28: CSIC 2010 es sintético (el loader le inventa los clientes y el tiempo, D1 y D7 de csic.py) y sale del corpus. Sigue cargado en ClickHouse con su etiqueta de procedencia."
+    },
+    "csic-val": {
+      "pilar": "appdb",
+      "fuente": "csic_database.csv",
+      "corte_nativo": "normales [25000, 29500) + anómalas [49000, 55000)",
+      "carga": "dos cargas con --dataset csic-val --minutes 30 --rebase-end 2026-10-03T09:00:00+00:00: --offset 25000 --rows 4500 y --offset 49000 --rows 6000",
+      "medido": {
+        "eventos": 10500,
+        "eventos_ataque": 6000,
+        "ventanas_5m": 6,
+        "nodos_ventana_positivos": 12,
+        "rango_cargado_utc": [
+          "2026-10-03T08:30:00.064000",
+          "2026-10-03T08:59:59.814000"
+        ]
+      },
+      "motivo": "ADR-28: CSIC 2010 es sintético (el loader le inventa los clientes y el tiempo, D1 y D7 de csic.py) y sale del corpus. Sigue cargado en ClickHouse con su etiqueta de procedencia."
+    }
+  }
+}

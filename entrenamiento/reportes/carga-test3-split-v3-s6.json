@@ -1,0 +1,584 @@
+{
+ "que_es": "Lo medido de test-3 de split-v3 tras cargarlo (S6 de la ronda AIT-LDS v2, 21-oct-2026). Va aparte porque el sha256 de split-v3.json viaja en los checkpoints de S4. Sólo etiquetas y conteos: ningún modelo se evaluó sobre test-3 (decisión de S5: se carga sin leerlo) y test-usage.jsonl no tiene ninguna línea de split-v3.",
+ "manifiesto": "split-v3@347e92938f08",
+ "comandos": [
+  "python -m entrenamiento.datos.loaders.ait --testbed fox --abrir-test --mode mapping --dry-run",
+  "python -m entrenamiento.datos.loaders.ait --testbed fox --abrir-test --mode seed --reset-namespace",
+  "python -m entrenamiento.datos.loaders.ait --testbed fox --abrir-test --mode load --rebase-end 2026-10-20T00:00:00+00:00",
+  "bash entrenamiento/herramientas/cargas_test3_v3.sh --cargar <carpeta_de_logs>",
+  "python -m entrenamiento.datos.loaders.ait --testbed fox --abrir-test --mode report",
+  "python -m entrenamiento.herramientas.medir_tramos <los 18 datasets de test>",
+  "python -m entrenamiento.herramientas.celdas --partition test"
+ ],
+ "fox": {
+  "periodo_dataset_yaml": [
+   "2022-01-15T00:00:00+00:00",
+   "2022-01-20T00:00:00+00:00"
+  ],
+  "primer_paso_attacks_log": "2022-01-18T11:56:04 dnsteal_stop (vpn_connect a las 11:59:00)",
+  "baseline": [
+   "2022-01-15T00:00:00+00:00",
+   "2022-01-17T00:00:00+00:00"
+  ],
+  "baseline_cumple": "sí (2 días)",
+  "carga": [
+   "2022-01-17T00:00:00+00:00",
+   "2022-01-20T00:00:00+00:00"
+  ],
+  "rebase_end": "2026-10-20T00:00:00+00:00",
+  "carga_rebaseada": [
+   "2026-10-17T00:00:00+00:00",
+   "2026-10-20T00:00:00+00:00"
+  ],
+  "fuentes_con_regla": "las seis (auth, vpn, audit, flows, http, dns): no se excluye ninguna",
+  "archivos_sin_regla_no_cargados": {
+   "auth": [
+    "cloud_share",
+    "inet-firewall",
+    "internal_share",
+    "mail",
+    "monitoring",
+    "vpn",
+    "webserver"
+   ],
+   "audit": [
+    "cloud_share",
+    "inet-firewall",
+    "mail",
+    "monitoring",
+    "vpn",
+    "webserver"
+   ],
+   "http": [
+    "cloud_share",
+    "jonesmorgan_mail",
+    "mail",
+    "miller_mail",
+    "taylorcruz_mail",
+    "webserver",
+    "whittaker_mail"
+   ],
+   "dns": [
+    "inet-dns"
+   ]
+  },
+  "etiquetas_por_archivo": {
+   "dns": 44600,
+   "http": 410841,
+   "audit": "19 + 2",
+   "auth": 12,
+   "vpn": 28,
+   "no_cargadas": {
+    "intranet.price.fox.org-error.log.1": 1336,
+    "monitoring cpu 2022-01-18": 46
+   },
+   "fuera_de_rango": 0,
+   "netflows_sin_declarar": 0
+  },
+  "traducidas_periodo_entero": {
+   "auth": "4 de 12 (8 «no es un acto de autenticación»)",
+   "vpn": "1 de 28 (27 «no es un acto de autenticación»)",
+   "audit": "20 de 21 (1 «registro sin binario»)",
+   "flows": "71.173 de 71.173",
+   "http": "410.841 de 410.841",
+   "dns": "14.862 de 44.600 (forwarded 14.865, reply 14.840, otras 32, cached 1)"
+  },
+  "huecos": {
+   "vpn": "1 (2022-01-18 12:56:46, usuario:bpotter desde la IP del atacante)",
+   "http": "1 (2022-01-18 13:14:18, la webshell que abre la reverse shell)",
+   "flows": 8
+  },
+  "seed_validado": {
+   "auth": 3,
+   "vpn": 4,
+   "audit": 39,
+   "flows": 2817,
+   "http": 420,
+   "dns": 1200
+  },
+  "load_eventos": {
+   "auth": {
+    "eventos": 227,
+    "etiquetados": 4
+   },
+   "vpn": {
+    "eventos": 199,
+    "etiquetados": 1
+   },
+   "audit": {
+    "eventos": 1898,
+    "etiquetados": 20
+   },
+   "flows": {
+    "eventos": 216240,
+    "etiquetados": 58856
+   },
+   "http": {
+    "eventos": 418304,
+    "etiquetados": 410841
+   },
+   "dns": {
+    "eventos": 32871,
+    "etiquetados": 2543
+   }
+  },
+  "nodos_por_ventana_5m": {
+   "P3_periodo_entero_max": 176,
+   "grupo_carga_max": 294,
+   "grupo_carga_mediana": 27
+  },
+  "nodos_ventana_positivos_mapping": {
+   "identity": 5,
+   "host": 2,
+   "network": 285,
+   "appdb": 118,
+   "appdb_http": 5,
+   "appdb_dns": 114,
+   "grupo": 397
+  },
+  "report": {
+   "ventanas": 864,
+   "con_novedad_estructural": 506,
+   "pct_novedad": 58.6,
+   "nodos_por_ventana_media": 40.5,
+   "nodos_ventana_positivos": 397
+  },
+  "familias_p4_carga": {
+   "columnas": [
+    "líneas",
+    "estructural",
+    "volumétrica",
+    "sólo payload"
+   ],
+   "http": {
+    "dirb": [
+     406045,
+     279,
+     405763,
+     3
+    ],
+    "wpscan": [
+     4764,
+     31,
+     4731,
+     2
+    ],
+    "webshell_cmd": [
+     17,
+     17,
+     0,
+     0
+    ],
+    "service_scan": [
+     12,
+     0,
+     12,
+     0
+    ],
+    "webshell_upload": [
+     3,
+     0,
+     0,
+     3
+    ]
+   },
+   "dns": {
+    "dnsteal+dnsteal-received": [
+     2353,
+     2353,
+     0,
+     0
+    ],
+    "dns_scan": [
+     135,
+     1,
+     134,
+     0
+    ],
+    "service_scan": [
+     33,
+     11,
+     22,
+     0
+    ],
+    "network_scan": [
+     16,
+     16,
+     0,
+     0
+    ],
+    "traceroute": [
+     2,
+     2,
+     0,
+     0
+    ],
+    "wpscan": [
+     2,
+     2,
+     0,
+     0
+    ],
+    "webshell_cmd": [
+     2,
+     2,
+     0,
+     0
+    ]
+   }
+  },
+  "dominios_registrados": {
+   "total": 1223,
+   "sufijos_publicos": 13
+  }
+ },
+ "medido": {
+  "ait-fox-auth": {
+   "eventos": 227,
+   "eventos_ataque": 4,
+   "ventanas_5m": 223,
+   "nodos_ventana_positivos": 3,
+   "rango_cargado_utc": [
+    "2026-10-17T00:09:01",
+    "2026-10-19T23:39:01"
+   ]
+  },
+  "ait-fox-vpn": {
+   "eventos": 199,
+   "eventos_ataque": 1,
+   "ventanas_5m": 185,
+   "nodos_ventana_positivos": 2,
+   "rango_cargado_utc": [
+    "2026-10-17T00:07:04",
+    "2026-10-19T23:37:49"
+   ]
+  },
+  "ait-fox-audit": {
+   "eventos": 1898,
+   "eventos_ataque": 20,
+   "ventanas_5m": 253,
+   "nodos_ventana_positivos": 2,
+   "rango_cargado_utc": [
+    "2026-10-17T00:00:04.368000",
+    "2026-10-19T23:39:24.024000"
+   ]
+  },
+  "ait-fox-flows": {
+   "eventos": 216240,
+   "eventos_ataque": 58856,
+   "ventanas_5m": 864,
+   "nodos_ventana_positivos": 285,
+   "rango_cargado_utc": [
+    "2026-10-17T00:00:02.728000",
+    "2026-10-19T23:59:59.055000"
+   ]
+  },
+  "ait-fox-http": {
+   "eventos": 418304,
+   "eventos_ataque": 410841,
+   "ventanas_5m": 304,
+   "nodos_ventana_positivos": 5,
+   "rango_cargado_utc": [
+    "2026-10-17T06:45:37",
+    "2026-10-19T22:03:59"
+   ]
+  },
+  "ait-fox-dns": {
+   "eventos": 32871,
+   "eventos_ataque": 2543,
+   "ventanas_5m": 720,
+   "nodos_ventana_positivos": 114,
+   "rango_cargado_utc": [
+    "2026-10-17T00:00:04",
+    "2026-10-19T23:56:57"
+   ]
+  },
+  "lanl-auth-test3a": {
+   "eventos": 614860,
+   "eventos_ataque": 26,
+   "ventanas_5m": 167,
+   "nodos_ventana_positivos": 44,
+   "rango_cargado_utc": [
+    "2026-10-15T00:06:40",
+    "2026-10-15T13:59:59"
+   ]
+  },
+  "lanl-proc-test3a": {
+   "eventos": 283084,
+   "eventos_ataque": 0,
+   "ventanas_5m": 167,
+   "nodos_ventana_positivos": 0,
+   "rango_cargado_utc": [
+    "2026-10-15T00:06:40",
+    "2026-10-15T13:59:59"
+   ]
+  },
+  "lanl-flows-test3a": {
+   "eventos": 42692,
+   "eventos_ataque": 0,
+   "ventanas_5m": 167,
+   "nodos_ventana_positivos": 0,
+   "rango_cargado_utc": [
+    "2026-10-15T00:06:40",
+    "2026-10-15T13:59:59"
+   ]
+  },
+  "lanl-auth-test3b": {
+   "eventos": 56287,
+   "eventos_ataque": 1,
+   "ventanas_5m": 14,
+   "nodos_ventana_positivos": 2,
+   "rango_cargado_utc": [
+    "2026-10-15T14:53:20",
+    "2026-10-15T15:59:59"
+   ]
+  },
+  "lanl-proc-test3b": {
+   "eventos": 29836,
+   "eventos_ataque": 0,
+   "ventanas_5m": 14,
+   "nodos_ventana_positivos": 0,
+   "rango_cargado_utc": [
+    "2026-10-15T14:53:20",
+    "2026-10-15T15:59:59"
+   ]
+  },
+  "lanl-flows-test3b": {
+   "eventos": 3940,
+   "eventos_ataque": 0,
+   "ventanas_5m": 14,
+   "nodos_ventana_positivos": 0,
+   "rango_cargado_utc": [
+    "2026-10-15T14:53:21",
+    "2026-10-15T15:59:57"
+   ]
+  },
+  "lanl-auth-test3c": {
+   "eventos": 136023,
+   "eventos_ataque": 4,
+   "ventanas_5m": 34,
+   "nodos_ventana_positivos": 4,
+   "rango_cargado_utc": [
+    "2026-10-15T17:13:20",
+    "2026-10-15T19:59:59"
+   ]
+  },
+  "lanl-proc-test3c": {
+   "eventos": 65419,
+   "eventos_ataque": 0,
+   "ventanas_5m": 34,
+   "nodos_ventana_positivos": 0,
+   "rango_cargado_utc": [
+    "2026-10-15T17:13:20",
+    "2026-10-15T19:59:59"
+   ]
+  },
+  "lanl-flows-test3c": {
+   "eventos": 10476,
+   "eventos_ataque": 0,
+   "ventanas_5m": 34,
+   "nodos_ventana_positivos": 0,
+   "rango_cargado_utc": [
+    "2026-10-15T17:13:20",
+    "2026-10-15T19:59:59"
+   ]
+  },
+  "lanl-auth-test3d": {
+   "eventos": 52700,
+   "eventos_ataque": 1,
+   "ventanas_5m": 14,
+   "nodos_ventana_positivos": 2,
+   "rango_cargado_utc": [
+    "2026-10-15T21:53:20",
+    "2026-10-15T22:59:59"
+   ]
+  },
+  "lanl-proc-test3d": {
+   "eventos": 23819,
+   "eventos_ataque": 0,
+   "ventanas_5m": 14,
+   "nodos_ventana_positivos": 0,
+   "rango_cargado_utc": [
+    "2026-10-15T21:53:20",
+    "2026-10-15T22:59:59"
+   ]
+  },
+  "lanl-flows-test3d": {
+   "eventos": 3580,
+   "eventos_ataque": 0,
+   "ventanas_5m": 14,
+   "nodos_ventana_positivos": 0,
+   "rango_cargado_utc": [
+    "2026-10-15T21:53:22",
+    "2026-10-15T22:59:59"
+   ]
+  }
+ },
+ "celdas": {
+  "ait-fox": {
+   "datasets": [
+    "ait-fox-auth",
+    "ait-fox-vpn",
+    "ait-fox-audit",
+    "ait-fox-flows",
+    "ait-fox-http",
+    "ait-fox-dns"
+   ],
+   "ventanas_con_actividad": 864,
+   "dias": 3.0,
+   "celdas": {
+    "identity": {
+     "nodos_ventana": 825,
+     "positivos": 5,
+     "activos": 9,
+     "elegible": false
+    },
+    "host": {
+     "nodos_ventana": 336,
+     "positivos": 2,
+     "activos": 2,
+     "elegible": false
+    },
+    "network": {
+     "nodos_ventana": 21343,
+     "positivos": 285,
+     "activos": 2236,
+     "elegible": true
+    },
+    "appdb": {
+     "nodos_ventana": 2361,
+     "positivos": 118,
+     "activos": 15,
+     "elegible": true
+    }
+   }
+  },
+  "lanl-test3a": {
+   "datasets": [
+    "lanl-auth-test3a",
+    "lanl-proc-test3a",
+    "lanl-flows-test3a"
+   ],
+   "ventanas_con_actividad": 167,
+   "dias": 0.5799,
+   "celdas": {
+    "identity": {
+     "nodos_ventana": 428853,
+     "positivos": 44,
+     "activos": 33520,
+     "elegible": true
+    },
+    "host": {
+     "nodos_ventana": 180339,
+     "positivos": 0,
+     "activos": 7720,
+     "elegible": false
+    },
+    "network": {
+     "nodos_ventana": 29211,
+     "positivos": 0,
+     "activos": 927,
+     "elegible": false
+    }
+   }
+  },
+  "lanl-test3b": {
+   "datasets": [
+    "lanl-auth-test3b",
+    "lanl-proc-test3b",
+    "lanl-flows-test3b"
+   ],
+   "ventanas_con_actividad": 14,
+   "dias": 0.0486,
+   "celdas": {
+    "identity": {
+     "nodos_ventana": 38570,
+     "positivos": 2,
+     "activos": 18280,
+     "elegible": false
+    },
+    "host": {
+     "nodos_ventana": 17748,
+     "positivos": 0,
+     "activos": 5940,
+     "elegible": false
+    },
+    "network": {
+     "nodos_ventana": 2296,
+     "positivos": 0,
+     "activos": 596,
+     "elegible": false
+    }
+   }
+  },
+  "lanl-test3c": {
+   "datasets": [
+    "lanl-auth-test3c",
+    "lanl-proc-test3c",
+    "lanl-flows-test3c"
+   ],
+   "ventanas_con_actividad": 34,
+   "dias": 0.1181,
+   "celdas": {
+    "identity": {
+     "nodos_ventana": 96512,
+     "positivos": 4,
+     "activos": 25244,
+     "elegible": false
+    },
+    "host": {
+     "nodos_ventana": 43138,
+     "positivos": 0,
+     "activos": 7094,
+     "elegible": false
+    },
+    "network": {
+     "nodos_ventana": 6429,
+     "positivos": 0,
+     "activos": 755,
+     "elegible": false
+    }
+   }
+  },
+  "lanl-test3d": {
+   "datasets": [
+    "lanl-auth-test3d",
+    "lanl-proc-test3d",
+    "lanl-flows-test3d"
+   ],
+   "ventanas_con_actividad": 14,
+   "dias": 0.0486,
+   "celdas": {
+    "identity": {
+     "nodos_ventana": 38369,
+     "positivos": 2,
+     "activos": 18012,
+     "elegible": false
+    },
+    "host": {
+     "nodos_ventana": 15180,
+     "positivos": 0,
+     "activos": 5257,
+     "elegible": false
+    },
+    "network": {
+     "nodos_ventana": 2374,
+     "positivos": 0,
+     "activos": 621,
+     "elegible": false
+    }
+   }
+  }
+ },
+ "elegibles": {
+  "identity": [
+   "lanl-test3a"
+  ],
+  "network": [
+   "ait-fox"
+  ],
+  "appdb": [
+   "ait-fox"
+  ]
+ }
+}

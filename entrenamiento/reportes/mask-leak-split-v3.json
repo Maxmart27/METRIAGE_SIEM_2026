@@ -1,0 +1,115 @@
+{
+  "titulo": "unidades del manifiesto · train split-v3",
+  "por_config": {
+    "identity": {
+      "nodos": 1675602,
+      "positivos": 354,
+      "tasa": 0.00021126735346460555
+    },
+    "host": {
+      "nodos": 563006,
+      "positivos": 0,
+      "tasa": 0.0
+    },
+    "identity+host": {
+      "nodos": 45507,
+      "positivos": 86,
+      "tasa": 0.0018898191487023974
+    },
+    "network": {
+      "nodos": 744068,
+      "positivos": 2818,
+      "tasa": 0.0037872882586000205
+    },
+    "identity+network": {
+      "nodos": 32850,
+      "positivos": 33,
+      "tasa": 0.001004566210045662
+    },
+    "host+network": {
+      "nodos": 80822,
+      "positivos": 0,
+      "tasa": 0.0
+    },
+    "identity+host+network": {
+      "nodos": 6566,
+      "positivos": 21,
+      "tasa": 0.0031982942430703624
+    },
+    "appdb": {
+      "nodos": 356,
+      "positivos": 0,
+      "tasa": 0.0
+    },
+    "network+appdb": {
+      "nodos": 1548,
+      "positivos": 402,
+      "tasa": 0.2596899224806202
+    },
+    "identity+network+appdb": {
+      "nodos": 70,
+      "positivos": 2,
+      "tasa": 0.02857142857142857
+    },
+    "host+network+appdb": {
+      "nodos": 61,
+      "positivos": 56,
+      "tasa": 0.9180327868852459
+    },
+    "identity+host+network+appdb": {
+      "nodos": 20,
+      "positivos": 0,
+      "tasa": 0.0
+    }
+  },
+  "auc_mascaras_en_el_tramo": 0.8528780848882248,
+  "auc_familia_sola_en_el_tramo": 0.9306386109173604,
+  "nodos_ventana": 3150476,
+  "positivos": 3772,
+  "por_familia": {
+    "ait": {
+      "nodos_ventana": 15483,
+      "positivos": 1177,
+      "configs": [
+        "appdb",
+        "host+network",
+        "host+network+appdb",
+        "identity",
+        "identity+host+network",
+        "identity+host+network+appdb",
+        "identity+network",
+        "identity+network+appdb",
+        "network",
+        "network+appdb"
+      ],
+      "auc_mascaras_en_el_tramo": 0.6724674284521076,
+      "auc_mascaras_ajustado_en_train_medido_en_val": 0.6408353370497235
+    },
+    "lanl": {
+      "nodos_ventana": 3115918,
+      "positivos": 489,
+      "configs": [
+        "host",
+        "host+network",
+        "identity",
+        "identity+host",
+        "identity+host+network",
+        "identity+network",
+        "network"
+      ],
+      "auc_mascaras_en_el_tramo": 0.7843819749184595,
+      "auc_mascaras_ajustado_en_train_medido_en_val": 0.7662021421897904
+    },
+    "nf": {
+      "nodos_ventana": 19075,
+      "positivos": 2106,
+      "configs": [
+        "network"
+      ],
+      "auc_mascaras_en_el_tramo": 0.5,
+      "auc_mascaras_ajustado_en_train_medido_en_val": 0.5
+    }
+  },
+  "auc_mascaras_ajustado_en_train_medido_en_val": 0.7547632558056632,
+  "auc_familia_sola_ajustado_en_train_medido_en_val": 0.7499413444602387
+}

@@ -1,0 +1,7 @@
+# Mantenimiento del grafo. Los clientes de Neo4j, ClickHouse y PostgreSQL vienen de
+# services/common/requirements.txt.
+#
+# python-ldap (ADR-21, ADR-29): lee el directorio LDAP/AD de la organización, dentro de la
+# red. PyPI sólo ofrece el código fuente: se compila en una etapa del Dockerfile. En el host no
+# hace falta; los tests usan un doble del lector.
+python-ldap==3.4.8

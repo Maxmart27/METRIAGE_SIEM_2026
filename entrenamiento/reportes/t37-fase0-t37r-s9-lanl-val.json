@@ -1,0 +1,43 @@
+{
+  "unidad": "lanl-val",
+  "sujetos": 667274,
+  "positivos": 269,
+  "checkpoints": {
+    "viejo": "models/checkpoints/stgcn-t32c-s9.pt",
+    "nuevo": "models/checkpoints/stgcn-t37r-s9.pt"
+  },
+  "percentil_medio_positivos": {
+    "viejo": 0.8335,
+    "nuevo": 0.9241,
+    "base": 0.8209
+  },
+  "viejo": {
+    "perdidos": 43,
+    "ganados": 85,
+    "parejos": 141
+  },
+  "nuevo": {
+    "perdidos": 3,
+    "ganados": 143,
+    "parejos": 123
+  },
+  "perdidos_del_viejo": {
+    "n": 43,
+    "siguen_perdidos_con_el_nuevo": 3,
+    "recuperados": 40,
+    "percentil_medio": {
+      "viejo": 0.4073,
+      "nuevo": 0.8527,
+      "base": 0.8097
+    }
+  },
+  "perdidos_nuevos_que_el_viejo_no_perdia": 0,
+  "media_cruda_perdidos_del_nuevo": {
+    "novel_edges": 46.0,
+    "in_flows": 53.667,
+    "degree": 1439.333,
+    "validated_frac": 0.839,
+    "p1_novel_auth": 44.0,
+    "p1_auth_targets": 0.133
+  }
+}

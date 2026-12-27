@@ -1,0 +1,35 @@
+{
+  "descripcion": "T-37 Fase 0b (sólo val): ¿el prior del baseline, calculado sobre la entrada NORMALIZADA, ordena como el crudo?",
+  "roc_auc_sujetos": {
+    "GLOBAL": {
+      "crudo": 0.8266799834431209,
+      "norm_3t": 0.8261229535875445,
+      "norm_2t": 0.7906368843256627,
+      "norm_novel": 0.8062926772126747
+    },
+    "cse-cic-val": {
+      "crudo": 0.9572663940514633,
+      "norm_3t": 0.7266550427296965,
+      "norm_2t": 0.4209872006380134,
+      "norm_novel": 0.38041939998592617
+    },
+    "ton-iot-val": {
+      "crudo": 0.619281045751634,
+      "norm_3t": 0.6188141923436041,
+      "norm_2t": 0.5060690943043884,
+      "norm_novel": 0.5873015873015873
+    },
+    "lanl-val": {
+      "crudo": 0.8209896878820987,
+      "norm_3t": 0.828738666985241,
+      "norm_2t": 0.8034904906577756,
+      "norm_novel": 0.8214442750229909
+    },
+    "csic-val": {
+      "crudo": 1.0,
+      "norm_3t": 1.0,
+      "norm_2t": 1.0,
+      "norm_novel": 1.0
+    }
+  }
+}

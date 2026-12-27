@@ -1,0 +1,4 @@
+# Sellador de la cadena de custodia. Los paquetes comunes vienen de services/common/requirements.txt.
+#
+# cryptography (ADR-21): firma Ed25519 de los sellos.
+cryptography>=42

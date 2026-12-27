@@ -1,0 +1,104 @@
+# Tests de vector.toml: una línea de muestra por pilar → el `Event` que espera el gateway.
+#   docker run --rm -e INGEST_API_KEY=x -v <raíz>/deploy/vector:/etc/vector:ro \
+#       timberio/vector:0.46.1-alpine test /etc/vector/vector.toml /etc/vector/tests.toml
+
+[[tests]]
+name = "P1: login aceptado por sshd"
+[[tests.inputs]]
+insert_at = "p1_a_event"
+type = "log"
+log_fields.message = "Oct  3 09:15:02 srv-db01 sshd[2211]: Accepted publickey for jperez from 10.20.1.15 port 52114 ssh2"
+[[tests.outputs]]
+extract_from = "p1_a_event"
+[[tests.outputs.conditions]]
+type = "vrl"
+source = '''
+assert_eq!(.pillar, "identity")
+assert_eq!(.src_ip, "usuario::jperez")
+assert_eq!(.dst_ip, "host::srv-db01")
+assert_eq!(.src_entity.type, "usuario")
+assert_eq!(.action, "logon")
+assert_eq!(.outcome, "success")
+assert!(contains(string!(.raw_message), "Accepted publickey"))
+'''
+
+[[tests]]
+name = "P1: login fallido por sshd"
+[[tests.inputs]]
+insert_at = "p1_a_event"
+type = "log"
+log_fields.message = "Oct  3 09:15:09 srv-db01 sshd[2215]: Failed password for invalid user admin from 203.0.113.9 port 40022 ssh2"
+[[tests.outputs]]
+extract_from = "p1_a_event"
+[[tests.outputs.conditions]]
+type = "vrl"
+source = '''
+assert_eq!(.src_ip, "usuario::admin")
+assert_eq!(.outcome, "failure")
+'''
+
+[[tests]]
+name = "P2: Sysmon EventID 1"
+[[tests.inputs]]
+insert_at = "p2_a_event"
+type = "log"
+log_fields.message = '{"EventID": 1, "Computer": "WS-CORP-017", "Image": "C:\\Users\\Public\\x.exe", "User": "CORP\\ana", "UtcTime": "2026-10-03 09:20:00.123"}'
+[[tests.outputs]]
+extract_from = "p2_a_event"
+[[tests.outputs.conditions]]
+type = "vrl"
+source = '''
+assert_eq!(.pillar, "host")
+assert_eq!(.src_ip, "host::WS-CORP-017")
+assert_eq!(.dst_ip, "proceso::C:\\Users\\Public\\x.exe")
+assert_eq!(.dst_entity.type, "proceso")
+assert_eq!(.action, "process_create")
+assert!(starts_with(string!(.event_time), "2026-10-03T09:20:00"))
+'''
+
+[[tests]]
+name = "P3: conn.log de Zeek"
+[[tests.inputs]]
+insert_at = "p3_a_event"
+type = "log"
+log_fields.message = '{"ts": 1759483200.5, "id.orig_h": "10.20.1.14", "id.orig_p": 50123, "id.resp_h": "10.20.0.10", "id.resp_p": 445, "proto": "tcp", "orig_bytes": 1200, "resp_bytes": 300}'
+[[tests.outputs]]
+extract_from = "p3_a_event"
+[[tests.outputs.conditions]]
+type = "vrl"
+source = '''
+assert_eq!(.pillar, "network")
+assert_eq!(.src_ip, "10.20.1.14")
+assert_eq!(.dst_ip, "10.20.0.10")
+assert_eq!(.dst_port, 445)
+assert_eq!(.proto, "TCP")
+assert_eq!(.out_bytes, 1200)
+assert_eq!(.in_bytes, 300)
+'''
+
+[[tests]]
+name = "P4: access log de nginx"
+[[tests.inputs]]
+insert_at = "p4_a_event"
+type = "log"
+log_fields.message = '10.20.1.12 - - [03/Oct/2026:09:25:00 +0000] "GET /admin/config?x=1 HTTP/1.1" 403 512 "-" "curl/8.0"'
+[[tests.outputs]]
+extract_from = "p4_a_event"
+[[tests.outputs.conditions]]
+type = "vrl"
+source = '''
+assert_eq!(.pillar, "appdb")
+assert_eq!(.src_ip, "10.20.1.12")
+assert_eq!(.dst_ip, "url::/admin/config")
+assert_eq!(.dst_entity.type, "url")
+assert_eq!(.outcome, "failure")
+assert_eq!(.out_bytes, 512)
+'''
+
+[[tests]]
+name = "Una línea que no es de autenticación se descarta"
+no_outputs_from = ["p1_a_event"]
+[[tests.inputs]]
+insert_at = "p1_a_event"
+type = "log"
+log_fields.message = "Oct  3 09:15:02 srv-db01 CRON[2299]: pam_unix(cron:session): session opened for user root"

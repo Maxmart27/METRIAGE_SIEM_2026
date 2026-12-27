@@ -1,0 +1,5419 @@
+{
+  "nodos_ventana": [
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791676802,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8377537727355957,
+          "sobre_theta": false,
+          "percentil": 82.03003625064733
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9975680708885193,
+          "sobre_theta": false,
+          "percentil": 96.5820818228897
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999809265136719,
+          "sobre_theta": false,
+          "percentil": 99.27498705334024
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9994938373565674,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791677102,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8457488417625427,
+          "sobre_theta": false,
+          "percentil": 82.59968928016572
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9952471852302551,
+          "sobre_theta": false,
+          "percentil": 94.92490937338167
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999997615814209,
+          "sobre_theta": false,
+          "percentil": 99.63749352667011
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999806880950928,
+          "sobre_theta": false,
+          "percentil": 99.27498705334024
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9970978498458862,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791677402,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8481572866439819,
+          "sobre_theta": false,
+          "percentil": 82.70326255825996
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9929291605949402,
+          "sobre_theta": false,
+          "percentil": 92.33557742102538
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999992847442627,
+          "sobre_theta": false,
+          "percentil": 99.32677369238736
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999613761901855,
+          "sobre_theta": false,
+          "percentil": 98.91248058001035
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9981901049613953,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791677702,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8679595589637756,
+          "sobre_theta": false,
+          "percentil": 83.68720870015535
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9954828023910522,
+          "sobre_theta": false,
+          "percentil": 95.1838425686173
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999997615814209,
+          "sobre_theta": false,
+          "percentil": 99.63749352667011
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999692440032959,
+          "sobre_theta": false,
+          "percentil": 99.06784049715174
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9986808896064758,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791678002,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 18
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.7939389944076538,
+          "sobre_theta": false,
+          "percentil": 77.9388917659244
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9850001335144043,
+          "sobre_theta": false,
+          "percentil": 88.65872604867944
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 0.9999995231628418,
+          "sobre_theta": false,
+          "percentil": 94.79544277576385
+        },
+        "stgcn-aitc-s11": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 91.19627136198861
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999932050704956,
+          "sobre_theta": false,
+          "percentil": 97.51424132573796
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999432563781738,
+          "sobre_theta": false,
+          "percentil": 98.6017607457276
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9883834719657898,
+          "sobre_theta": false,
+          "percentil": 99.53392024857587
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791678302,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8504384756088257,
+          "sobre_theta": false,
+          "percentil": 82.7550491973071
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9967690706253052,
+          "sobre_theta": false,
+          "percentil": 95.90885551527705
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999997615814209,
+          "sobre_theta": false,
+          "percentil": 99.63749352667011
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.999972939491272,
+          "sobre_theta": false,
+          "percentil": 99.06784049715174
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9990654587745667,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791678602,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8709061145782471,
+          "sobre_theta": false,
+          "percentil": 83.89435525634387
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.993601381778717,
+          "sobre_theta": false,
+          "percentil": 93.2159502848265
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999781847000122,
+          "sobre_theta": false,
+          "percentil": 99.22320041429312
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9992921352386475,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791678902,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8761695027351379,
+          "sobre_theta": false,
+          "percentil": 84.20507509062661
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9979002475738525,
+          "sobre_theta": false,
+          "percentil": 96.89280165717244
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999915361404419,
+          "sobre_theta": false,
+          "percentil": 99.43034697048162
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997751116752625,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791679202,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8488155603408813,
+          "sobre_theta": false,
+          "percentil": 82.70326255825996
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9925933480262756,
+          "sobre_theta": false,
+          "percentil": 92.07664422578975
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999992847442627,
+          "sobre_theta": false,
+          "percentil": 99.32677369238736
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999327659606934,
+          "sobre_theta": false,
+          "percentil": 98.3946141895391
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9978991746902466,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791679502,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8363937735557556,
+          "sobre_theta": false,
+          "percentil": 81.92646297255308
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9947910308837891,
+          "sobre_theta": false,
+          "percentil": 94.40704298291041
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999908208847046,
+          "sobre_theta": false,
+          "percentil": 99.43034697048162
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997163414955139,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791679802,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8625361323356628,
+          "sobre_theta": false,
+          "percentil": 83.32470222682548
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9916917085647583,
+          "sobre_theta": false,
+          "percentil": 91.45520455722423
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999897480010986,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9993070363998413,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791680102,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.9070616960525513,
+          "sobre_theta": false,
+          "percentil": 85.5515277058519
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9980999827384949,
+          "sobre_theta": false,
+          "percentil": 97.04816157431382
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999735355377197,
+          "sobre_theta": false,
+          "percentil": 99.11962713619886
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997498393058777,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791680402,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8586536049842834,
+          "sobre_theta": false,
+          "percentil": 83.11755567063697
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.995093584060669,
+          "sobre_theta": false,
+          "percentil": 94.66597617814604
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999798536300659,
+          "sobre_theta": false,
+          "percentil": 99.22320041429312
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.999190628528595,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791680702,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8836864829063416,
+          "sobre_theta": false,
+          "percentil": 84.46400828586225
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9965960383415222,
+          "sobre_theta": false,
+          "percentil": 95.70170895908856
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999891519546509,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9996620416641235,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791681002,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.849393904209137,
+          "sobre_theta": false,
+          "percentil": 82.70326255825996
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9957261085510254,
+          "sobre_theta": false,
+          "percentil": 95.28741584671155
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999995231628418,
+          "sobre_theta": false,
+          "percentil": 99.40445365095806
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999698400497437,
+          "sobre_theta": false,
+          "percentil": 99.06784049715174
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9989702701568604,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791681302,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8595162034034729,
+          "sobre_theta": false,
+          "percentil": 83.1693423096841
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9950308799743652,
+          "sobre_theta": false,
+          "percentil": 94.66597617814604
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999996423721313,
+          "sobre_theta": false,
+          "percentil": 99.5080269290523
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999480247497559,
+          "sobre_theta": false,
+          "percentil": 98.65354738477473
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9978984594345093,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791681602,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 21
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8545718193054199,
+          "sobre_theta": false,
+          "percentil": 82.85862247540135
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9932432770729065,
+          "sobre_theta": false,
+          "percentil": 92.594510616261
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999995231628418,
+          "sobre_theta": false,
+          "percentil": 99.40445365095806
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999731779098511,
+          "sobre_theta": false,
+          "percentil": 99.06784049715174
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9986396431922913,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791681902,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8312508463859558,
+          "sobre_theta": false,
+          "percentil": 81.3568099430347
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9907358288764954,
+          "sobre_theta": false,
+          "percentil": 91.04091144484723
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 91.19627136198861
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999990463256836,
+          "sobre_theta": false,
+          "percentil": 99.24909373381668
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999809265136719,
+          "sobre_theta": false,
+          "percentil": 99.27498705334024
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9981574416160583,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791682202,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8254073262214661,
+          "sobre_theta": false,
+          "percentil": 81.04609010875194
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9930154085159302,
+          "sobre_theta": false,
+          "percentil": 92.43915069911964
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999994039535522,
+          "sobre_theta": false,
+          "percentil": 99.32677369238736
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999610185623169,
+          "sobre_theta": false,
+          "percentil": 98.91248058001035
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9968587160110474,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791682502,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8667325973510742,
+          "sobre_theta": false,
+          "percentil": 83.53184878301398
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9957354068756104,
+          "sobre_theta": false,
+          "percentil": 95.28741584671155
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999847412109375,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9993458390235901,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791682802,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8589673638343811,
+          "sobre_theta": false,
+          "percentil": 83.1693423096841
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.99504554271698,
+          "sobre_theta": false,
+          "percentil": 94.66597617814604
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999992847442627,
+          "sobre_theta": false,
+          "percentil": 99.32677369238736
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999639987945557,
+          "sobre_theta": false,
+          "percentil": 98.91248058001035
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9988973140716553,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791683102,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8283536434173584,
+          "sobre_theta": false,
+          "percentil": 81.20145002589332
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9956583976745605,
+          "sobre_theta": false,
+          "percentil": 95.23562920766442
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999773502349854,
+          "sobre_theta": false,
+          "percentil": 99.17141377524598
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.999647855758667,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791683402,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 21
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8452616930007935,
+          "sobre_theta": false,
+          "percentil": 82.59968928016572
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.982257068157196,
+          "sobre_theta": false,
+          "percentil": 88.29621957534955
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999997615814209,
+          "sobre_theta": false,
+          "percentil": 99.63749352667011
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.99997878074646,
+          "sobre_theta": false,
+          "percentil": 99.22320041429312
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9976285099983215,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791683702,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.9131492376327515,
+          "sobre_theta": false,
+          "percentil": 86.06939409632315
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.996793806552887,
+          "sobre_theta": false,
+          "percentil": 95.90885551527705
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999830722808838,
+          "sobre_theta": false,
+          "percentil": 99.32677369238736
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997071623802185,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791684002,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8546403050422668,
+          "sobre_theta": false,
+          "percentil": 82.85862247540135
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9909937977790833,
+          "sobre_theta": false,
+          "percentil": 91.14448472294147
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999996423721313,
+          "sobre_theta": false,
+          "percentil": 99.5080269290523
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.999976396560669,
+          "sobre_theta": false,
+          "percentil": 99.17141377524598
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9988056421279907,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791684302,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8824463486671448,
+          "sobre_theta": false,
+          "percentil": 84.46400828586225
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.996702253818512,
+          "sobre_theta": false,
+          "percentil": 95.75349559813569
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999902248382568,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9986318945884705,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791684602,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8340796828269958,
+          "sobre_theta": false,
+          "percentil": 81.61574313827032
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9955626726150513,
+          "sobre_theta": false,
+          "percentil": 95.1838425686173
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999996423721313,
+          "sobre_theta": false,
+          "percentil": 99.5080269290523
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999693632125854,
+          "sobre_theta": false,
+          "percentil": 99.06784049715174
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9981979727745056,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791684902,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8933224678039551,
+          "sobre_theta": false,
+          "percentil": 84.93008803728638
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9972641468048096,
+          "sobre_theta": false,
+          "percentil": 96.32314862765406
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.999981164932251,
+          "sobre_theta": false,
+          "percentil": 99.27498705334024
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9995859265327454,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791685202,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8722034692764282,
+          "sobre_theta": false,
+          "percentil": 83.99792853443812
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9966453909873962,
+          "sobre_theta": false,
+          "percentil": 95.70170895908856
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999876022338867,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.999640703201294,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791685502,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8085521459579468,
+          "sobre_theta": false,
+          "percentil": 79.07819782496117
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9818567633628845,
+          "sobre_theta": false,
+          "percentil": 88.19264629725531
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 95.93474883480062
+        },
+        "stgcn-aitc-s11": {
+          "score": 0.9999997615814209,
+          "sobre_theta": false,
+          "percentil": 90.05696530295184
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999957084655762,
+          "sobre_theta": false,
+          "percentil": 98.31693423096841
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999326467514038,
+          "sobre_theta": false,
+          "percentil": 98.3946141895391
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9922640323638916,
+          "sobre_theta": false,
+          "percentil": 99.68928016571724
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791685802,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8561154007911682,
+          "sobre_theta": false,
+          "percentil": 82.91040911444847
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9927235245704651,
+          "sobre_theta": false,
+          "percentil": 92.180217503884
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999996423721313,
+          "sobre_theta": false,
+          "percentil": 99.5080269290523
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999817609786987,
+          "sobre_theta": false,
+          "percentil": 99.27498705334024
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.998559296131134,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791686102,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8732150197029114,
+          "sobre_theta": false,
+          "percentil": 84.15328845157948
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9955281615257263,
+          "sobre_theta": false,
+          "percentil": 95.1838425686173
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999842643737793,
+          "sobre_theta": false,
+          "percentil": 99.35266701191092
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9993058443069458,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791686402,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.823908269405365,
+          "sobre_theta": false,
+          "percentil": 80.68358363542207
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9967654943466187,
+          "sobre_theta": false,
+          "percentil": 95.85706887622993
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999997615814209,
+          "sobre_theta": false,
+          "percentil": 99.63749352667011
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999743700027466,
+          "sobre_theta": false,
+          "percentil": 99.11962713619886
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9976474642753601,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791686702,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 21
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8310309052467346,
+          "sobre_theta": false,
+          "percentil": 81.3568099430347
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9912315011024475,
+          "sobre_theta": false,
+          "percentil": 91.19627136198861
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999997615814209,
+          "sobre_theta": false,
+          "percentil": 99.63749352667011
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999700784683228,
+          "sobre_theta": false,
+          "percentil": 99.06784049715174
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.998809814453125,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791687002,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.860034167766571,
+          "sobre_theta": false,
+          "percentil": 83.27291558777836
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.997637152671814,
+          "sobre_theta": false,
+          "percentil": 96.5820818228897
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.999988317489624,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997374415397644,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791687302,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.9101049304008484,
+          "sobre_theta": false,
+          "percentil": 85.75867426204039
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9965031147003174,
+          "sobre_theta": false,
+          "percentil": 95.70170895908856
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999997615814209,
+          "sobre_theta": false,
+          "percentil": 99.63749352667011
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999860525131226,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997918009757996,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791687602,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 18
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8550703525543213,
+          "sobre_theta": false,
+          "percentil": 82.85862247540135
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9716934561729431,
+          "sobre_theta": false,
+          "percentil": 86.84619368203003
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999986886978149,
+          "sobre_theta": false,
+          "percentil": 99.17141377524598
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999724626541138,
+          "sobre_theta": false,
+          "percentil": 99.06784049715174
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9975806474685669,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791687902,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8733927607536316,
+          "sobre_theta": false,
+          "percentil": 84.15328845157948
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9953064322471619,
+          "sobre_theta": false,
+          "percentil": 94.92490937338167
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999840259552002,
+          "sobre_theta": false,
+          "percentil": 99.32677369238736
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9993962049484253,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791688202,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8483611941337585,
+          "sobre_theta": false,
+          "percentil": 82.70326255825996
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9933081865310669,
+          "sobre_theta": false,
+          "percentil": 92.594510616261
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999995231628418,
+          "sobre_theta": false,
+          "percentil": 99.40445365095806
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999538660049438,
+          "sobre_theta": false,
+          "percentil": 98.70533402382186
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9967554211616516,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791688502,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8851433396339417,
+          "sobre_theta": false,
+          "percentil": 84.51579492490937
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.998195230960846,
+          "sobre_theta": false,
+          "percentil": 97.22941481097877
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999810457229614,
+          "sobre_theta": false,
+          "percentil": 99.27498705334024
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9996803998947144,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791688802,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8149957656860352,
+          "sobre_theta": false,
+          "percentil": 79.69963749352667
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9941800832748413,
+          "sobre_theta": false,
+          "percentil": 93.88917659243916
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 95.93474883480062
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999971389770508,
+          "sobre_theta": false,
+          "percentil": 98.6017607457276
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.999885082244873,
+          "sobre_theta": false,
+          "percentil": 97.82496116002072
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9944722056388855,
+          "sobre_theta": false,
+          "percentil": 99.84464008285863
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791689102,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8793806433677673,
+          "sobre_theta": false,
+          "percentil": 84.30864836872087
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.997538685798645,
+          "sobre_theta": false,
+          "percentil": 96.5820818228897
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.99998939037323,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997335076332092,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791689402,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8442047834396362,
+          "sobre_theta": false,
+          "percentil": 82.59968928016572
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9912142157554626,
+          "sobre_theta": false,
+          "percentil": 91.14448472294147
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 91.19627136198861
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999994039535522,
+          "sobre_theta": false,
+          "percentil": 99.32677369238736
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999791383743286,
+          "sobre_theta": false,
+          "percentil": 99.22320041429312
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9985234141349792,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791689702,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 21
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8535475134849548,
+          "sobre_theta": false,
+          "percentil": 82.85862247540135
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9571033716201782,
+          "sobre_theta": false,
+          "percentil": 85.49974106680477
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999992847442627,
+          "sobre_theta": false,
+          "percentil": 99.32677369238736
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999463558197021,
+          "sobre_theta": false,
+          "percentil": 98.6017607457276
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9945473670959473,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791690002,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8476306200027466,
+          "sobre_theta": false,
+          "percentil": 82.70326255825996
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9911836385726929,
+          "sobre_theta": false,
+          "percentil": 91.14448472294147
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 91.19627136198861
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999990463256836,
+          "sobre_theta": false,
+          "percentil": 99.24909373381668
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999594688415527,
+          "sobre_theta": false,
+          "percentil": 98.91248058001035
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9974126219749451,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791690302,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8596975207328796,
+          "sobre_theta": false,
+          "percentil": 83.1693423096841
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9916226267814636,
+          "sobre_theta": false,
+          "percentil": 91.40341791817711
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999996423721313,
+          "sobre_theta": false,
+          "percentil": 99.5080269290523
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999847412109375,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9986737966537476,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791690602,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 18
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8241824507713318,
+          "sobre_theta": false,
+          "percentil": 80.73537027446919
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9970793724060059,
+          "sobre_theta": false,
+          "percentil": 96.11600207146557
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999768733978271,
+          "sobre_theta": false,
+          "percentil": 99.17141377524598
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9995996356010437,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791690902,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.9105640053749084,
+          "sobre_theta": false,
+          "percentil": 85.75867426204039
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9970965385437012,
+          "sobre_theta": false,
+          "percentil": 96.11600207146557
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999850988388062,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997788071632385,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791691202,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8817872405052185,
+          "sobre_theta": false,
+          "percentil": 84.41222164681513
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9963591694831848,
+          "sobre_theta": false,
+          "percentil": 95.5981356809943
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999923706054688,
+          "sobre_theta": false,
+          "percentil": 99.43034697048162
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997705817222595,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791691502,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8900920748710632,
+          "sobre_theta": false,
+          "percentil": 84.72294148109788
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9979076385498047,
+          "sobre_theta": false,
+          "percentil": 96.89280165717244
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999485015869141,
+          "sobre_theta": false,
+          "percentil": 98.65354738477473
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9973903298377991,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791691802,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 18
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8186513185501099,
+          "sobre_theta": false,
+          "percentil": 80.21750388399794
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9099738001823425,
+          "sobre_theta": false,
+          "percentil": 83.946141895391
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 0.9999994039535522,
+          "sobre_theta": false,
+          "percentil": 94.58829621957535
+        },
+        "stgcn-aitc-s11": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 91.19627136198861
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999927282333374,
+          "sobre_theta": false,
+          "percentil": 97.46245468669083
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.99991774559021,
+          "sobre_theta": false,
+          "percentil": 98.1874676333506
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9833504557609558,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791692102,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8788799047470093,
+          "sobre_theta": false,
+          "percentil": 84.25686172967374
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9961258769035339,
+          "sobre_theta": false,
+          "percentil": 95.44277576385292
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.999972939491272,
+          "sobre_theta": false,
+          "percentil": 99.06784049715174
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9989966750144958,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791692402,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8642051815986633,
+          "sobre_theta": false,
+          "percentil": 83.3764888658726
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9953395128250122,
+          "sobre_theta": false,
+          "percentil": 95.08026929052305
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999829530715942,
+          "sobre_theta": false,
+          "percentil": 99.3008803728638
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9995051622390747,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791692702,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 21
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8364157676696777,
+          "sobre_theta": false,
+          "percentil": 81.92646297255308
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9949457049369812,
+          "sobre_theta": false,
+          "percentil": 94.5624029000518
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999995231628418,
+          "sobre_theta": false,
+          "percentil": 99.40445365095806
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999674558639526,
+          "sobre_theta": false,
+          "percentil": 99.01605385810461
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9983306527137756,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791693002,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 18
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8264728784561157,
+          "sobre_theta": false,
+          "percentil": 81.04609010875194
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9882235527038574,
+          "sobre_theta": false,
+          "percentil": 89.69445882962196
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999986886978149,
+          "sobre_theta": false,
+          "percentil": 99.17141377524598
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999464750289917,
+          "sobre_theta": false,
+          "percentil": 98.6017607457276
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9958513975143433,
+          "sobre_theta": false,
+          "percentil": 99.94821336095288
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791693302,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8992518782615662,
+          "sobre_theta": false,
+          "percentil": 85.18902123252201
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9968822002410889,
+          "sobre_theta": false,
+          "percentil": 95.90885551527705
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999921321868896,
+          "sobre_theta": false,
+          "percentil": 99.43034697048162
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997605681419373,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791693602,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8720138072967529,
+          "sobre_theta": false,
+          "percentil": 83.99792853443812
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9945845007896423,
+          "sobre_theta": false,
+          "percentil": 94.25168306576903
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999804496765137,
+          "sobre_theta": false,
+          "percentil": 99.27498705334024
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9990860223770142,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791693902,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8307308554649353,
+          "sobre_theta": false,
+          "percentil": 81.3568099430347
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9843413233757019,
+          "sobre_theta": false,
+          "percentil": 88.55515277058518
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 91.19627136198861
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999994039535522,
+          "sobre_theta": false,
+          "percentil": 99.32677369238736
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.999984622001648,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9961391091346741,
+          "sobre_theta": false,
+          "percentil": 99.94821336095288
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791694202,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.810418963432312,
+          "sobre_theta": false,
+          "percentil": 79.12998446400829
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9948193430900574,
+          "sobre_theta": false,
+          "percentil": 94.40704298291041
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999997615814209,
+          "sobre_theta": false,
+          "percentil": 99.63749352667011
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.999974250793457,
+          "sobre_theta": false,
+          "percentil": 99.11962713619886
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9994266033172607,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791694502,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 21
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.9234728217124939,
+          "sobre_theta": false,
+          "percentil": 87.05334023821854
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9977411031723022,
+          "sobre_theta": false,
+          "percentil": 96.68565510098395
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999855756759644,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997808337211609,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791694802,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8457066416740417,
+          "sobre_theta": false,
+          "percentil": 82.59968928016572
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9907177090644836,
+          "sobre_theta": false,
+          "percentil": 91.04091144484723
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999995231628418,
+          "sobre_theta": false,
+          "percentil": 99.40445365095806
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.999962329864502,
+          "sobre_theta": false,
+          "percentil": 98.91248058001035
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9979907274246216,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791695102,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 21
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8721606731414795,
+          "sobre_theta": false,
+          "percentil": 83.99792853443812
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9946191310882568,
+          "sobre_theta": false,
+          "percentil": 94.25168306576903
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999856948852539,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9993476271629333,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791695402,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8761698007583618,
+          "sobre_theta": false,
+          "percentil": 84.20507509062661
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9973992109298706,
+          "sobre_theta": false,
+          "percentil": 96.32314862765406
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.999990701675415,
+          "sobre_theta": false,
+          "percentil": 99.43034697048162
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997723698616028,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791695702,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.7756277918815613,
+          "sobre_theta": false,
+          "percentil": 76.43707923355775
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.09894438087940216,
+          "sobre_theta": false,
+          "percentil": 55.25634386328328
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999992847442627,
+          "sobre_theta": false,
+          "percentil": 99.32677369238736
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9998844861984253,
+          "sobre_theta": false,
+          "percentil": 97.82496116002072
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9748459458351135,
+          "sobre_theta": false,
+          "percentil": 99.06784049715174
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791696002,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8146592974662781,
+          "sobre_theta": false,
+          "percentil": 79.64785085447954
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.13340334594249725,
+          "sobre_theta": false,
+          "percentil": 58.777835318487824
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 0.9999995231628418,
+          "sobre_theta": false,
+          "percentil": 94.79544277576385
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999986886978149,
+          "sobre_theta": false,
+          "percentil": 99.17141377524598
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9998472929000854,
+          "sobre_theta": false,
+          "percentil": 97.46245468669083
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.980422854423523,
+          "sobre_theta": false,
+          "percentil": 99.32677369238736
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791696302,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.7646121382713318,
+          "sobre_theta": false,
+          "percentil": 75.50491973070947
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9943570494651794,
+          "sobre_theta": false,
+          "percentil": 94.04453650958052
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 0.9999997615814209,
+          "sobre_theta": false,
+          "percentil": 95.44277576385292
+        },
+        "stgcn-aitc-s11": {
+          "score": 0.9999996423721313,
+          "sobre_theta": false,
+          "percentil": 89.20248575867427
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.999998927116394,
+          "sobre_theta": false,
+          "percentil": 99.22320041429312
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999778270721436,
+          "sobre_theta": false,
+          "percentil": 99.17141377524598
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9994404911994934,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791696602,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8425447344779968,
+          "sobre_theta": false,
+          "percentil": 82.49611600207146
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9976098537445068,
+          "sobre_theta": false,
+          "percentil": 96.5820818228897
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999878406524658,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.999813973903656,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791696902,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8778506517410278,
+          "sobre_theta": false,
+          "percentil": 84.20507509062661
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9975244402885437,
+          "sobre_theta": false,
+          "percentil": 96.5820818228897
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999895095825195,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997332692146301,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791697202,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.777114987373352,
+          "sobre_theta": false,
+          "percentil": 76.48886587260488
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9969981908798218,
+          "sobre_theta": false,
+          "percentil": 96.11600207146557
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 91.19627136198861
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999992847442627,
+          "sobre_theta": false,
+          "percentil": 99.32677369238736
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.999944806098938,
+          "sobre_theta": false,
+          "percentil": 98.6017607457276
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9993701577186584,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791697502,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8087965250015259,
+          "sobre_theta": false,
+          "percentil": 79.07819782496117
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9955431818962097,
+          "sobre_theta": false,
+          "percentil": 95.1838425686173
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 95.93474883480062
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999921321868896,
+          "sobre_theta": false,
+          "percentil": 99.43034697048162
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997630715370178,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791697802,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.839652955532074,
+          "sobre_theta": false,
+          "percentil": 82.13360952874157
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9942612648010254,
+          "sobre_theta": false,
+          "percentil": 94.04453650958052
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999997615814209,
+          "sobre_theta": false,
+          "percentil": 99.63749352667011
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999806880950928,
+          "sobre_theta": false,
+          "percentil": 99.27498705334024
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9986080527305603,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791698102,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8434718251228333,
+          "sobre_theta": false,
+          "percentil": 82.54790264111858
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9978722333908081,
+          "sobre_theta": false,
+          "percentil": 96.84101501812532
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999996423721313,
+          "sobre_theta": false,
+          "percentil": 99.5080269290523
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999805688858032,
+          "sobre_theta": false,
+          "percentil": 99.27498705334024
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9998235106468201,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791698402,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8786070346832275,
+          "sobre_theta": false,
+          "percentil": 84.25686172967374
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9902974963188171,
+          "sobre_theta": false,
+          "percentil": 90.73019161056448
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999996423721313,
+          "sobre_theta": false,
+          "percentil": 99.5080269290523
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.999970555305481,
+          "sobre_theta": false,
+          "percentil": 99.06784049715174
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.999508261680603,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791698702,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8643651008605957,
+          "sobre_theta": false,
+          "percentil": 83.3764888658726
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9986979961395264,
+          "sobre_theta": false,
+          "percentil": 98.29104091144485
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999939203262329,
+          "sobre_theta": false,
+          "percentil": 99.53392024857587
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9998782873153687,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791699002,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.7565258145332336,
+          "sobre_theta": false,
+          "percentil": 74.9352667011911
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9949110150337219,
+          "sobre_theta": false,
+          "percentil": 94.45882962195753
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999992847442627,
+          "sobre_theta": false,
+          "percentil": 99.32677369238736
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999229907989502,
+          "sobre_theta": false,
+          "percentil": 98.23925427239773
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9993184804916382,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791699302,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8343390226364136,
+          "sobre_theta": false,
+          "percentil": 81.66752977731745
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.997599184513092,
+          "sobre_theta": false,
+          "percentil": 96.5820818228897
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999821186065674,
+          "sobre_theta": false,
+          "percentil": 99.27498705334024
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997497200965881,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791699602,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.9173771142959595,
+          "sobre_theta": false,
+          "percentil": 86.53547384774728
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.996236264705658,
+          "sobre_theta": false,
+          "percentil": 95.49456240290006
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999997615814209,
+          "sobre_theta": false,
+          "percentil": 99.63749352667011
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999563694000244,
+          "sobre_theta": false,
+          "percentil": 98.70533402382186
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9903414249420166,
+          "sobre_theta": false,
+          "percentil": 99.63749352667011
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791699902,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8600794672966003,
+          "sobre_theta": false,
+          "percentil": 83.27291558777836
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.973919689655304,
+          "sobre_theta": false,
+          "percentil": 87.05334023821854
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999991655349731,
+          "sobre_theta": false,
+          "percentil": 99.3008803728638
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999428987503052,
+          "sobre_theta": false,
+          "percentil": 98.6017607457276
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9904414415359497,
+          "sobre_theta": false,
+          "percentil": 99.63749352667011
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791700202,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 21
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8742634654045105,
+          "sobre_theta": false,
+          "percentil": 84.15328845157948
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9552867412567139,
+          "sobre_theta": false,
+          "percentil": 85.39616778871051
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999996423721313,
+          "sobre_theta": false,
+          "percentil": 99.5080269290523
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999580383300781,
+          "sobre_theta": false,
+          "percentil": 98.80890730191611
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.996349573135376,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791700502,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 18
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.9028114676475525,
+          "sobre_theta": false,
+          "percentil": 85.29259451061625
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9954501986503601,
+          "sobre_theta": false,
+          "percentil": 95.13205592957017
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999903440475464,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9996167421340942,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791700802,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8828976154327393,
+          "sobre_theta": false,
+          "percentil": 84.46400828586225
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.996801495552063,
+          "sobre_theta": false,
+          "percentil": 95.90885551527705
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999847412109375,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997140765190125,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791701102,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.9999520778656006,
+          "sobre_theta": false,
+          "percentil": 94.87312273433453
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9986138343811035,
+          "sobre_theta": false,
+          "percentil": 98.1874676333506
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999991655349731,
+          "sobre_theta": false,
+          "percentil": 99.3008803728638
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999481439590454,
+          "sobre_theta": false,
+          "percentil": 98.65354738477473
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9950307607650757,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791701402,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8791195750236511,
+          "sobre_theta": false,
+          "percentil": 84.25686172967374
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9961179494857788,
+          "sobre_theta": false,
+          "percentil": 95.44277576385292
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999895095825195,
+          "sobre_theta": false,
+          "percentil": 99.37856033143449
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997817873954773,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791701702,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 19
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.9119142293930054,
+          "sobre_theta": false,
+          "percentil": 85.9658208182289
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9995442032814026,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999634027481079,
+          "sobre_theta": false,
+          "percentil": 98.91248058001035
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9998595714569092,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791702002,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8478915095329285,
+          "sobre_theta": false,
+          "percentil": 82.70326255825996
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9964385032653809,
+          "sobre_theta": false,
+          "percentil": 95.70170895908856
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 99.76696012428793
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999806880950928,
+          "sobre_theta": false,
+          "percentil": 99.27498705334024
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9997342228889465,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791702302,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.9104299545288086,
+          "sobre_theta": false,
+          "percentil": 85.75867426204039
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.985211968421936,
+          "sobre_theta": false,
+          "percentil": 88.65872604867944
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 99.89642672190575
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999771118164062,
+          "sobre_theta": false,
+          "percentil": 99.17141377524598
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9986422657966614,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791702602,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 20
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.8082378506660461,
+          "sobre_theta": false,
+          "percentil": 78.9746245468669
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.8862069249153137,
+          "sobre_theta": false,
+          "percentil": 83.73899533920249
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 0.9999980926513672,
+          "sobre_theta": false,
+          "percentil": 93.3713102019679
+        },
+        "stgcn-aitc-s11": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 91.19627136198861
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9998683929443359,
+          "sobre_theta": false,
+          "percentil": 93.11237700673226
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.998177170753479,
+          "sobre_theta": false,
+          "percentil": 93.26773692387364
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.8111079335212708,
+          "sobre_theta": false,
+          "percentil": 94.5624029000518
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:internal_share",
+      "inicio": 1791702902,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dnsteal+dnsteal-received",
+          "clase": "estructural",
+          "lineas": 4
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.9331557154655457,
+          "sobre_theta": false,
+          "percentil": 87.83013982392542
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9948126077651978,
+          "sobre_theta": false,
+          "percentil": 94.40704298291041
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 0.9999995231628418,
+          "sobre_theta": false,
+          "percentil": 94.79544277576385
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999001026153564,
+          "sobre_theta": false,
+          "percentil": 93.42309684101502
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.998542308807373,
+          "sobre_theta": false,
+          "percentil": 93.68203003625065
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.9980314373970032,
+          "sobre_theta": true,
+          "percentil": 100.0
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:vpn",
+      "inicio": 1791803702,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "network_scan",
+          "clase": "estructural",
+          "lineas": 14
+        },
+        {
+          "fuente": "dns",
+          "familia": "traceroute",
+          "clase": "estructural",
+          "lineas": 2
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.9936147928237915,
+          "sobre_theta": false,
+          "percentil": 91.19627136198861
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9570705890655518,
+          "sobre_theta": false,
+          "percentil": 85.49974106680477
+        },
+        "stgcn-aitc-s7": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 94.48472294148111
+        },
+        "stgcn-aitc-s9": {
+          "score": 0.9999392032623291,
+          "sobre_theta": false,
+          "percentil": 88.91765924391507
+        },
+        "stgcn-aitc-s11": {
+          "score": 0.9999998807907104,
+          "sobre_theta": false,
+          "percentil": 91.19627136198861
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9987624883651733,
+          "sobre_theta": false,
+          "percentil": 89.12480580010357
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9873828291893005,
+          "sobre_theta": false,
+          "percentil": 86.1729673744174
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.5356540679931641,
+          "sobre_theta": false,
+          "percentil": 88.34800621439669
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:intranet_server",
+      "inicio": 1791804002,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "webshell_cmd",
+          "clase": "estructural",
+          "lineas": 4
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.9969047904014587,
+          "sobre_theta": false,
+          "percentil": 92.180217503884
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9791649580001831,
+          "sobre_theta": false,
+          "percentil": 87.62299326773693
+        },
+        "stgcn-aitc-s7": {
+          "score": 0.9999949932098389,
+          "sobre_theta": false,
+          "percentil": 90.80787156913517
+        },
+        "stgcn-aitc-s9": {
+          "score": 0.9995160102844238,
+          "sobre_theta": false,
+          "percentil": 84.41222164681513
+        },
+        "stgcn-aitc-s11": {
+          "score": 0.9999929666519165,
+          "sobre_theta": false,
+          "percentil": 82.72915587778354
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.992328941822052,
+          "sobre_theta": false,
+          "percentil": 85.13723459347489
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9530876874923706,
+          "sobre_theta": false,
+          "percentil": 78.40497151734851
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.6531823873519897,
+          "sobre_theta": false,
+          "percentil": 91.55877783531848
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:mail",
+      "inicio": 1791804002,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "service_scan",
+          "clase": "volumetrica",
+          "lineas": 70
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 0.7221885919570923,
+          "sobre_theta": false,
+          "percentil": 71.31020196789228
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.24332356452941895,
+          "sobre_theta": false,
+          "percentil": 66.18332470222683
+        },
+        "stgcn-aitc-s7": {
+          "score": 0.5376650094985962,
+          "sobre_theta": false,
+          "percentil": 20.378042465044018
+        },
+        "stgcn-aitc-s9": {
+          "score": 0.891880214214325,
+          "sobre_theta": false,
+          "percentil": 64.62972553081305
+        },
+        "stgcn-aitc-s11": {
+          "score": 0.9982635378837585,
+          "sobre_theta": false,
+          "percentil": 50.958052822371826
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.3424443304538727,
+          "sobre_theta": false,
+          "percentil": 49.766960124287934
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.7628912329673767,
+          "sobre_theta": false,
+          "percentil": 48.00621439668566
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.18201439082622528,
+          "sobre_theta": false,
+          "percentil": 67.01191092698085
+        }
+      }
+    },
+    {
+      "nodo": "host:ait-santos:vpn",
+      "inicio": 1791804002,
+      "evidencia": [
+        {
+          "fuente": "dns",
+          "familia": "dns_scan",
+          "clase": "estructural",
+          "lineas": 1
+        },
+        {
+          "fuente": "dns",
+          "familia": "dns_scan",
+          "clase": "volumetrica",
+          "lineas": 134
+        },
+        {
+          "fuente": "dns",
+          "familia": "network_scan",
+          "clase": "estructural",
+          "lineas": 14
+        },
+        {
+          "fuente": "dns",
+          "familia": "service_scan",
+          "clase": "estructural",
+          "lineas": 3
+        },
+        {
+          "fuente": "dns",
+          "familia": "wpscan",
+          "clase": "estructural",
+          "lineas": 2
+        },
+        {
+          "fuente": "http",
+          "familia": "dirb",
+          "clase": "estructural",
+          "lineas": 6
+        },
+        {
+          "fuente": "http",
+          "familia": "dirb",
+          "clase": "solo_payload",
+          "lineas": 1
+        },
+        {
+          "fuente": "http",
+          "familia": "dirb",
+          "clase": "volumetrica",
+          "lineas": 4455
+        },
+        {
+          "fuente": "http",
+          "familia": "service_scan",
+          "clase": "volumetrica",
+          "lineas": 12
+        },
+        {
+          "fuente": "http",
+          "familia": "webshell_cmd",
+          "clase": "estructural",
+          "lineas": 32
+        },
+        {
+          "fuente": "http",
+          "familia": "webshell_upload",
+          "clase": "solo_payload",
+          "lineas": 1
+        },
+        {
+          "fuente": "http",
+          "familia": "webshell_upload",
+          "clase": "volumetrica",
+          "lineas": 2
+        },
+        {
+          "fuente": "http",
+          "familia": "wpscan",
+          "clase": "estructural",
+          "lineas": 14
+        },
+        {
+          "fuente": "http",
+          "familia": "wpscan",
+          "clase": "solo_payload",
+          "lineas": 2
+        },
+        {
+          "fuente": "http",
+          "familia": "wpscan",
+          "clase": "volumetrica",
+          "lineas": 3269
+        }
+      ],
+      "evaluadores": {
+        "baseline": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.36872087001554
+        },
+        "stgcn-t37s-s11": {
+          "score": 0.9954997897148132,
+          "sobre_theta": false,
+          "percentil": 95.1838425686173
+        },
+        "stgcn-aitc-s7": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 97.35888140859659
+        },
+        "stgcn-aitc-s9": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 98.08389435525633
+        },
+        "stgcn-aitc-s11": {
+          "score": 1.0,
+          "sobre_theta": false,
+          "percentil": 95.96064215432418
+        },
+        "stgcn-ait00-s7": {
+          "score": 0.9999996423721313,
+          "sobre_theta": false,
+          "percentil": 99.5080269290523
+        },
+        "stgcn-ait00-s9": {
+          "score": 0.9999427795410156,
+          "sobre_theta": false,
+          "percentil": 98.57586742620404
+        },
+        "stgcn-ait00-s11": {
+          "score": 0.8107860088348389,
+          "sobre_theta": false,
+          "percentil": 94.5624029000518
+        }
+      }
+    }
+  ],
+  "por_familia": {
+    "dns · dnsteal+dnsteal-received": {
+      "fuente": "dns",
+      "familia": "dnsteal+dnsteal-received",
+      "lineas": {
+        "estructural": 1701
+      },
+      "nodos_ventana": 88,
+      "detectados": {
+        "baseline": 0,
+        "stgcn-t37s-s11": 0,
+        "stgcn-aitc-s7": 0,
+        "stgcn-aitc-s9": 0,
+        "stgcn-aitc-s11": 0,
+        "stgcn-ait00-s7": 0,
+        "stgcn-ait00-s9": 0,
+        "stgcn-ait00-s11": 75
+      },
+      "percentil_mediano": {
+        "baseline": 83.01398239254272,
+        "stgcn-t37s-s11": 94.92490937338167,
+        "stgcn-aitc-s7": 97.35888140859659,
+        "stgcn-aitc-s9": 98.08389435525633,
+        "stgcn-aitc-s11": 95.96064215432418,
+        "stgcn-ait00-s7": 99.63749352667011,
+        "stgcn-ait00-s9": 99.19730709476954,
+        "stgcn-ait00-s11": 100.0
+      }
+    },
+    "dns · network_scan": {
+      "fuente": "dns",
+      "familia": "network_scan",
+      "lineas": {
+        "estructural": 28
+      },
+      "nodos_ventana": 2,
+      "detectados": {
+        "baseline": 0,
+        "stgcn-t37s-s11": 0,
+        "stgcn-aitc-s7": 0,
+        "stgcn-aitc-s9": 0,
+        "stgcn-aitc-s11": 0,
+        "stgcn-ait00-s7": 0,
+        "stgcn-ait00-s9": 0,
+        "stgcn-ait00-s11": 0
+      },
+      "percentil_mediano": {
+        "baseline": 94.78249611600208,
+        "stgcn-t37s-s11": 90.34179181771103,
+        "stgcn-aitc-s7": 95.92180217503885,
+        "stgcn-aitc-s9": 93.50077679958571,
+        "stgcn-aitc-s11": 93.57845675815639,
+        "stgcn-ait00-s7": 94.31641636457795,
+        "stgcn-ait00-s9": 92.37441740031072,
+        "stgcn-ait00-s11": 91.45520455722425
+      }
+    },
+    "dns · traceroute": {
+      "fuente": "dns",
+      "familia": "traceroute",
+      "lineas": {
+        "estructural": 2
+      },
+      "nodos_ventana": 1,
+      "detectados": {
+        "baseline": 0,
+        "stgcn-t37s-s11": 0,
+        "stgcn-aitc-s7": 0,
+        "stgcn-aitc-s9": 0,
+        "stgcn-aitc-s11": 0,
+        "stgcn-ait00-s7": 0,
+        "stgcn-ait00-s9": 0,
+        "stgcn-ait00-s11": 0
+      },
+      "percentil_mediano": {
+        "baseline": 91.19627136198861,
+        "stgcn-t37s-s11": 85.49974106680477,
+        "stgcn-aitc-s7": 94.48472294148111,
+        "stgcn-aitc-s9": 88.91765924391507,
+        "stgcn-aitc-s11": 91.19627136198861,
+        "stgcn-ait00-s7": 89.12480580010357,
+        "stgcn-ait00-s9": 86.1729673744174,
+        "stgcn-ait00-s11": 88.34800621439669
+      }
+    },
+    "dns · webshell_cmd": {
+      "fuente": "dns",
+      "familia": "webshell_cmd",
+      "lineas": {
+        "estructural": 4
+      },
+      "nodos_ventana": 1,
+      "detectados": {
+        "baseline": 0,
+        "stgcn-t37s-s11": 0,
+        "stgcn-aitc-s7": 0,
+        "stgcn-aitc-s9": 0,
+        "stgcn-aitc-s11": 0,
+        "stgcn-ait00-s7": 0,
+        "stgcn-ait00-s9": 0,
+        "stgcn-ait00-s11": 0
+      },
+      "percentil_mediano": {
+        "baseline": 92.180217503884,
+        "stgcn-t37s-s11": 87.62299326773693,
+        "stgcn-aitc-s7": 90.80787156913517,
+        "stgcn-aitc-s9": 84.41222164681513,
+        "stgcn-aitc-s11": 82.72915587778354,
+        "stgcn-ait00-s7": 85.13723459347489,
+        "stgcn-ait00-s9": 78.40497151734851,
+        "stgcn-ait00-s11": 91.55877783531848
+      }
+    },
+    "dns · service_scan": {
+      "fuente": "dns",
+      "familia": "service_scan",
+      "lineas": {
+        "volumetrica": 70,
+        "estructural": 3
+      },
+      "nodos_ventana": 2,
+      "detectados": {
+        "baseline": 0,
+        "stgcn-t37s-s11": 0,
+        "stgcn-aitc-s7": 0,
+        "stgcn-aitc-s9": 0,
+        "stgcn-aitc-s11": 0,
+        "stgcn-ait00-s7": 0,
+        "stgcn-ait00-s9": 0,
+        "stgcn-ait00-s11": 0
+      },
+      "percentil_mediano": {
+        "baseline": 84.8394614189539,
+        "stgcn-t37s-s11": 80.68358363542205,
+        "stgcn-aitc-s7": 58.8684619368203,
+        "stgcn-aitc-s9": 81.35680994303469,
+        "stgcn-aitc-s11": 73.459347488348,
+        "stgcn-ait00-s7": 74.63749352667011,
+        "stgcn-ait00-s9": 73.29104091144485,
+        "stgcn-ait00-s11": 80.78715691351633
+      }
+    },
+    "http · service_scan": {
+      "fuente": "http",
+      "familia": "service_scan",
+      "lineas": {
+        "volumetrica": 12
+      },
+      "nodos_ventana": 1,
+      "detectados": {
+        "baseline": 0,
+        "stgcn-t37s-s11": 0,
+        "stgcn-aitc-s7": 0,
+        "stgcn-aitc-s9": 0,
+        "stgcn-aitc-s11": 0,
+        "stgcn-ait00-s7": 0,
+        "stgcn-ait00-s9": 0,
+        "stgcn-ait00-s11": 0
+      },
+      "percentil_mediano": {
+        "baseline": 98.36872087001554,
+        "stgcn-t37s-s11": 95.1838425686173,
+        "stgcn-aitc-s7": 97.35888140859659,
+        "stgcn-aitc-s9": 98.08389435525633,
+        "stgcn-aitc-s11": 95.96064215432418,
+        "stgcn-ait00-s7": 99.5080269290523,
+        "stgcn-ait00-s9": 98.57586742620404,
+        "stgcn-ait00-s11": 94.5624029000518
+      }
+    },
+    "http · webshell_upload": {
+      "fuente": "http",
+      "familia": "webshell_upload",
+      "lineas": {
+        "solo_payload": 1,
+        "volumetrica": 2
+      },
+      "nodos_ventana": 1,
+      "detectados": {
+        "baseline": 0,
+        "stgcn-t37s-s11": 0,
+        "stgcn-aitc-s7": 0,
+        "stgcn-aitc-s9": 0,
+        "stgcn-aitc-s11": 0,
+        "stgcn-ait00-s7": 0,
+        "stgcn-ait00-s9": 0,
+        "stgcn-ait00-s11": 0
+      },
+      "percentil_mediano": {
+        "baseline": 98.36872087001554,
+        "stgcn-t37s-s11": 95.1838425686173,
+        "stgcn-aitc-s7": 97.35888140859659,
+        "stgcn-aitc-s9": 98.08389435525633,
+        "stgcn-aitc-s11": 95.96064215432418,
+        "stgcn-ait00-s7": 99.5080269290523,
+        "stgcn-ait00-s9": 98.57586742620404,
+        "stgcn-ait00-s11": 94.5624029000518
+      }
+    },
+    "http · wpscan": {
+      "fuente": "http",
+      "familia": "wpscan",
+      "lineas": {
+        "estructural": 14,
+        "solo_payload": 2,
+        "volumetrica": 3269
+      },
+      "nodos_ventana": 1,
+      "detectados": {
+        "baseline": 0,
+        "stgcn-t37s-s11": 0,
+        "stgcn-aitc-s7": 0,
+        "stgcn-aitc-s9": 0,
+        "stgcn-aitc-s11": 0,
+        "stgcn-ait00-s7": 0,
+        "stgcn-ait00-s9": 0,
+        "stgcn-ait00-s11": 0
+      },
+      "percentil_mediano": {
+        "baseline": 98.36872087001554,
+        "stgcn-t37s-s11": 95.1838425686173,
+        "stgcn-aitc-s7": 97.35888140859659,
+        "stgcn-aitc-s9": 98.08389435525633,
+        "stgcn-aitc-s11": 95.96064215432418,
+        "stgcn-ait00-s7": 99.5080269290523,
+        "stgcn-ait00-s9": 98.57586742620404,
+        "stgcn-ait00-s11": 94.5624029000518
+      }
+    },
+    "dns · dns_scan": {
+      "fuente": "dns",
+      "familia": "dns_scan",
+      "lineas": {
+        "estructural": 1,
+        "volumetrica": 134
+      },
+      "nodos_ventana": 1,
+      "detectados": {
+        "baseline": 0,
+        "stgcn-t37s-s11": 0,
+        "stgcn-aitc-s7": 0,
+        "stgcn-aitc-s9": 0,
+        "stgcn-aitc-s11": 0,
+        "stgcn-ait00-s7": 0,
+        "stgcn-ait00-s9": 0,
+        "stgcn-ait00-s11": 0
+      },
+      "percentil_mediano": {
+        "baseline": 98.36872087001554,
+        "stgcn-t37s-s11": 95.1838425686173,
+        "stgcn-aitc-s7": 97.35888140859659,
+        "stgcn-aitc-s9": 98.08389435525633,
+        "stgcn-aitc-s11": 95.96064215432418,
+        "stgcn-ait00-s7": 99.5080269290523,
+        "stgcn-ait00-s9": 98.57586742620404,
+        "stgcn-ait00-s11": 94.5624029000518
+      }
+    },
+    "http · dirb": {
+      "fuente": "http",
+      "familia": "dirb",
+      "lineas": {
+        "estructural": 6,
+        "solo_payload": 1,
+        "volumetrica": 4455
+      },
+      "nodos_ventana": 1,
+      "detectados": {
+        "baseline": 0,
+        "stgcn-t37s-s11": 0,
+        "stgcn-aitc-s7": 0,
+        "stgcn-aitc-s9": 0,
+        "stgcn-aitc-s11": 0,
+        "stgcn-ait00-s7": 0,
+        "stgcn-ait00-s9": 0,
+        "stgcn-ait00-s11": 0
+      },
+      "percentil_mediano": {
+        "baseline": 98.36872087001554,
+        "stgcn-t37s-s11": 95.1838425686173,
+        "stgcn-aitc-s7": 97.35888140859659,
+        "stgcn-aitc-s9": 98.08389435525633,
+        "stgcn-aitc-s11": 95.96064215432418,
+        "stgcn-ait00-s7": 99.5080269290523,
+        "stgcn-ait00-s9": 98.57586742620404,
+        "stgcn-ait00-s11": 94.5624029000518
+      }
+    },
+    "http · webshell_cmd": {
+      "fuente": "http",
+      "familia": "webshell_cmd",
+      "lineas": {
+        "estructural": 32
+      },
+      "nodos_ventana": 1,
+      "detectados": {
+        "baseline": 0,
+        "stgcn-t37s-s11": 0,
+        "stgcn-aitc-s7": 0,
+        "stgcn-aitc-s9": 0,
+        "stgcn-aitc-s11": 0,
+        "stgcn-ait00-s7": 0,
+        "stgcn-ait00-s9": 0,
+        "stgcn-ait00-s11": 0
+      },
+      "percentil_mediano": {
+        "baseline": 98.36872087001554,
+        "stgcn-t37s-s11": 95.1838425686173,
+        "stgcn-aitc-s7": 97.35888140859659,
+        "stgcn-aitc-s9": 98.08389435525633,
+        "stgcn-aitc-s11": 95.96064215432418,
+        "stgcn-ait00-s7": 99.5080269290523,
+        "stgcn-ait00-s9": 98.57586742620404,
+        "stgcn-ait00-s11": 94.5624029000518
+      }
+    },
+    "dns · wpscan": {
+      "fuente": "dns",
+      "familia": "wpscan",
+      "lineas": {
+        "estructural": 2
+      },
+      "nodos_ventana": 1,
+      "detectados": {
+        "baseline": 0,
+        "stgcn-t37s-s11": 0,
+        "stgcn-aitc-s7": 0,
+        "stgcn-aitc-s9": 0,
+        "stgcn-aitc-s11": 0,
+        "stgcn-ait00-s7": 0,
+        "stgcn-ait00-s9": 0,
+        "stgcn-ait00-s11": 0
+      },
+      "percentil_mediano": {
+        "baseline": 98.36872087001554,
+        "stgcn-t37s-s11": 95.1838425686173,
+        "stgcn-aitc-s7": 97.35888140859659,
+        "stgcn-aitc-s9": 98.08389435525633,
+        "stgcn-aitc-s11": 95.96064215432418,
+        "stgcn-ait00-s7": 99.5080269290523,
+        "stgcn-ait00-s9": 98.57586742620404,
+        "stgcn-ait00-s11": 94.5624029000518
+      }
+    }
+  },
+  "sin_evidencia_p4": 0,
+  "theta": {
+    "baseline": 1.0000000000000002,
+    "stgcn-t37s-s11": 0.9996957778930665,
+    "stgcn-aitc-s7": 1.0000000000000002,
+    "stgcn-aitc-s9": 1.0000000000000002,
+    "stgcn-aitc-s11": 1.0000000000000002,
+    "stgcn-ait00-s7": 1.0000000000000002,
+    "stgcn-ait00-s9": 0.999998688697815,
+    "stgcn-ait00-s11": 0.9962523579597474
+  },
+  "celda": "ait-santos · appdb"
+}

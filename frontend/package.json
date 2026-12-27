@@ -1,0 +1,33 @@
+{
+  "name": "metriage-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "METRIAGE — frontend del SOC (SIEM Cognitivo). React + Cytoscape.js.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "tsc --noEmit",
+    "check:graph": "node scripts/check-graph.mjs"
+  },
+  "dependencies": {
+    "cytoscape": "^3.30.2",
+    "react": "^18.3.1",
+    "react-cytoscapejs": "^2.0.0",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2",
+    "recharts": "^2.12.7"
+  },
+  "devDependencies": {
+    "@types/cytoscape": "^3.21.8",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.2",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.13",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.8"
+  }
+}

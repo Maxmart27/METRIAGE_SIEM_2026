@@ -1,0 +1,87 @@
+{
+  "checkpoint": "models/checkpoints/stgcn-t37s-s11.pt",
+  "version": "t37s-s11",
+  "escena": [
+    "2026-10-04T04:11:39+00:00",
+    "2026-10-04T04:11:39+00:00"
+  ],
+  "corte_de_ingesta": "2026-10-04T04:12:39+00:00",
+  "inyecciones": 2,
+  "generado": "2026-10-04T04:14:25+00:00",
+  "umbral": 0.8,
+  "mascaras_abladas": [
+    "mask_identity",
+    "mask_host",
+    "mask_appdb"
+  ],
+  "atacantes": {
+    "usuario:demo:u.soporte": {
+      "ventanas": 5,
+      "tal_cual": {
+        "score": 0.9606049656867981,
+        "ventana": "2026-10-04T04:07:00+00:00",
+        "rank": 3,
+        "sujetos": 24
+      },
+      "mascaras_0_todos": {
+        "score": 0.9681629538536072,
+        "ventana": "2026-10-04T04:07:00+00:00",
+        "rank": 3,
+        "sujetos": 24
+      },
+      "mascaras_0_vecinos": {
+        "score": 0.9607955813407898,
+        "ventana": "2026-10-04T04:07:00+00:00",
+        "rank": 3,
+        "sujetos": 24
+      }
+    },
+    "10.20.1.17": {
+      "ventanas": 5,
+      "tal_cual": {
+        "score": 0.9935581088066101,
+        "ventana": "2026-10-04T04:07:00+00:00",
+        "rank": 2,
+        "sujetos": 24
+      },
+      "mascaras_0_todos": {
+        "score": 0.9964653253555298,
+        "ventana": "2026-10-04T04:07:00+00:00",
+        "rank": 2,
+        "sujetos": 24
+      },
+      "mascaras_0_vecinos": {
+        "score": 0.9954460859298706,
+        "ventana": "2026-10-04T04:07:00+00:00",
+        "rank": 2,
+        "sujetos": 24
+      }
+    },
+    "10.20.1.12": {
+      "ventanas": 5,
+      "tal_cual": {
+        "score": 0.9991518259048462,
+        "ventana": "2026-10-04T04:07:00+00:00",
+        "rank": 1,
+        "sujetos": 24
+      },
+      "mascaras_0_todos": {
+        "score": 0.9992375373840332,
+        "ventana": "2026-10-04T04:07:00+00:00",
+        "rank": 1,
+        "sujetos": 24
+      },
+      "mascaras_0_vecinos": {
+        "score": 0.9990737438201904,
+        "ventana": "2026-10-04T04:07:00+00:00",
+        "rank": 1,
+        "sujetos": 24
+      }
+    }
+  },
+  "criterio_adr23": {
+    "dispara_a": false,
+    "motivos": [],
+    "regla": "(a) si algún atacante queda bajo el umbral tal cual y lo cruza con las máscaras de P1/P2/P4 en 0 en todos los nodos"
+  }
+}

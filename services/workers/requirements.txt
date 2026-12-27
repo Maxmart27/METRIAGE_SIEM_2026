@@ -1,0 +1,2 @@
+# Worker de normalización.
+drain3>=0.9               # extrae la plantilla (log key) de cada línea

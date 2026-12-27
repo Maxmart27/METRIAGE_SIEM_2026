@@ -1,0 +1,1283 @@
+{
+  "meta": 25.0,
+  "calibracion": {
+    "identity": "lanl-val · identity",
+    "network": "ait-santos · network",
+    "appdb": "ait-santos · appdb",
+    "host": "ait-santos · host"
+  },
+  "evaluadores": {
+    "baseline": {
+      "theta": {
+        "identity": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 2215,
+          "presupuesto": 390,
+          "celda": "lanl-val · identity"
+        },
+        "network": {
+          "theta": 0.999999761581421,
+          "alcanzable": true,
+          "negativos_en_1": 104,
+          "presupuesto": 111,
+          "celda": "ait-santos · network"
+        },
+        "appdb": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 63,
+          "presupuesto": 0,
+          "celda": "ait-santos · appdb"
+        },
+        "host": {
+          "theta": 0.9999520778656007,
+          "alcanzable": true,
+          "negativos_en_1": 0,
+          "presupuesto": 0,
+          "celda": "ait-santos · host"
+        }
+      },
+      "celdas": {
+        "cse-cic-val · network": {
+          "positivos": 14,
+          "tp": 4,
+          "fp": 691,
+          "recall": 0.2857142857142857,
+          "falsas_dia_1000": 2176.9493305329484,
+          "theta": 0.999999761581421
+        },
+        "ton-iot-val · network": {
+          "positivos": 18,
+          "tp": 2,
+          "fp": 1,
+          "recall": 0.1111111111111111,
+          "falsas_dia_1000": 1411.7647058823527,
+          "theta": 0.999999761581421
+        },
+        "lanl-val · identity": {
+          "positivos": 269,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "lanl-val · host": {
+          "positivos": 0,
+          "tp": 0,
+          "fp": 893,
+          "recall": NaN,
+          "falsas_dia_1000": 242.94728887209524,
+          "theta": 0.9999520778656007
+        },
+        "lanl-val · network": {
+          "positivos": 0,
+          "tp": 0,
+          "fp": 2331,
+          "recall": NaN,
+          "falsas_dia_1000": 695.2415275827358,
+          "theta": 0.999999761581421
+        },
+        "ait-santos · network": {
+          "positivos": 222,
+          "tp": 5,
+          "fp": 107,
+          "recall": 0.02252252252252252,
+          "falsas_dia_1000": 23.926654740608228,
+          "theta": 0.999999761581421
+        },
+        "ait-santos · appdb": {
+          "positivos": 92,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "ait-santos · identity": {
+          "positivos": 5,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002,
+          "deteccion": [
+            {
+              "nodo": "host:ait-santos:vpn",
+              "inicio": 1791803402,
+              "score": 0.7214615345001221,
+              "sobre_theta": false,
+              "percentil": 94.05940594059405
+            },
+            {
+              "nodo": "usuario:ait-santos:gmorgan",
+              "inicio": 1791803402,
+              "score": 0.2689414322376251,
+              "sobre_theta": false,
+              "percentil": 34.45544554455445
+            },
+            {
+              "nodo": "host:ait-santos:intranet_server",
+              "inicio": 1791806102,
+              "score": 0.9999984502792358,
+              "sobre_theta": false,
+              "percentil": 97.82178217821782
+            },
+            {
+              "nodo": "usuario:ait-santos:gmorgan",
+              "inicio": 1791806102,
+              "score": 0.8175744414329529,
+              "sobre_theta": false,
+              "percentil": 94.65346534653465
+            },
+            {
+              "nodo": "usuario:ait-santos:www-data@intranet_server",
+              "inicio": 1791806102,
+              "score": 0.8175744414329529,
+              "sobre_theta": false,
+              "percentil": 94.65346534653465
+            }
+          ]
+        },
+        "ait-santos · host": {
+          "positivos": 2,
+          "tp": 1,
+          "fp": 0,
+          "recall": 0.5,
+          "falsas_dia_1000": 0.0,
+          "theta": 0.9999520778656007,
+          "deteccion": [
+            {
+              "nodo": "host:ait-santos:internal_share",
+              "inicio": 1791702902,
+              "score": 0.9331557154655457,
+              "sobre_theta": false,
+              "percentil": 99.56140350877193
+            },
+            {
+              "nodo": "host:ait-santos:intranet_server",
+              "inicio": 1791806102,
+              "score": 0.9999984502792358,
+              "sobre_theta": true,
+              "percentil": 100.0
+            }
+          ]
+        }
+      }
+    },
+    "stgcn-t37s-s11": {
+      "theta": {
+        "identity": {
+          "theta": 0.9871463775634767,
+          "alcanzable": true,
+          "negativos_en_1": 0,
+          "presupuesto": 390,
+          "celda": "lanl-val · identity"
+        },
+        "network": {
+          "theta": 0.9953364729881288,
+          "alcanzable": true,
+          "negativos_en_1": 0,
+          "presupuesto": 111,
+          "celda": "ait-santos · network"
+        },
+        "appdb": {
+          "theta": 0.9996957778930665,
+          "alcanzable": true,
+          "negativos_en_1": 0,
+          "presupuesto": 0,
+          "celda": "ait-santos · appdb"
+        },
+        "host": {
+          "theta": 0.9995442032814027,
+          "alcanzable": true,
+          "negativos_en_1": 0,
+          "presupuesto": 0,
+          "celda": "ait-santos · host"
+        }
+      },
+      "celdas": {
+        "cse-cic-val · network": {
+          "positivos": 14,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 0.9953364729881288
+        },
+        "ton-iot-val · network": {
+          "positivos": 18,
+          "tp": 1,
+          "fp": 0,
+          "recall": 0.05555555555555555,
+          "falsas_dia_1000": 0.0,
+          "theta": 0.9953364729881288
+        },
+        "lanl-val · identity": {
+          "positivos": 269,
+          "tp": 13,
+          "fp": 390,
+          "recall": 0.048327137546468404,
+          "falsas_dia_1000": 24.951893407075303,
+          "theta": 0.9871463775634767
+        },
+        "lanl-val · host": {
+          "positivos": 0,
+          "tp": 0,
+          "fp": 10,
+          "recall": NaN,
+          "falsas_dia_1000": 2.720574343472511,
+          "theta": 0.9995442032814027
+        },
+        "lanl-val · network": {
+          "positivos": 0,
+          "tp": 0,
+          "fp": 82,
+          "recall": NaN,
+          "falsas_dia_1000": 24.457230914536396,
+          "theta": 0.9953364729881288
+        },
+        "ait-santos · network": {
+          "positivos": 222,
+          "tp": 4,
+          "fp": 111,
+          "recall": 0.018018018018018018,
+          "falsas_dia_1000": 24.821109123434706,
+          "theta": 0.9953364729881288
+        },
+        "ait-santos · appdb": {
+          "positivos": 92,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 0.9996957778930665
+        },
+        "ait-santos · identity": {
+          "positivos": 5,
+          "tp": 1,
+          "fp": 15,
+          "recall": 0.2,
+          "falsas_dia_1000": 1071.4285714285713,
+          "theta": 0.9871463775634767,
+          "deteccion": [
+            {
+              "nodo": "host:ait-santos:vpn",
+              "inicio": 1791803402,
+              "score": 0.9690611362457275,
+              "sobre_theta": false,
+              "percentil": 96.83168316831683
+            },
+            {
+              "nodo": "usuario:ait-santos:gmorgan",
+              "inicio": 1791803402,
+              "score": 8.445424464298412e-05,
+              "sobre_theta": false,
+              "percentil": 10.495049504950495
+            },
+            {
+              "nodo": "host:ait-santos:intranet_server",
+              "inicio": 1791806102,
+              "score": 0.9993273019790649,
+              "sobre_theta": true,
+              "percentil": 100.0
+            },
+            {
+              "nodo": "usuario:ait-santos:gmorgan",
+              "inicio": 1791806102,
+              "score": 0.4248935878276825,
+              "sobre_theta": false,
+              "percentil": 94.25742574257426
+            },
+            {
+              "nodo": "usuario:ait-santos:www-data@intranet_server",
+              "inicio": 1791806102,
+              "score": 0.04074025899171829,
+              "sobre_theta": false,
+              "percentil": 79.20792079207921
+            }
+          ]
+        },
+        "ait-santos · host": {
+          "positivos": 2,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 0.9995442032814027,
+          "deteccion": [
+            {
+              "nodo": "host:ait-santos:internal_share",
+              "inicio": 1791702902,
+              "score": 0.9948126077651978,
+              "sobre_theta": false,
+              "percentil": 95.17543859649122
+            },
+            {
+              "nodo": "host:ait-santos:intranet_server",
+              "inicio": 1791806102,
+              "score": 0.9993273019790649,
+              "sobre_theta": false,
+              "percentil": 99.56140350877193
+            }
+          ]
+        }
+      }
+    },
+    "stgcn-aitc-s7": {
+      "theta": {
+        "identity": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 3478,
+          "presupuesto": 390,
+          "celda": "lanl-val · identity"
+        },
+        "network": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 310,
+          "presupuesto": 111,
+          "celda": "ait-santos · network"
+        },
+        "appdb": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 102,
+          "presupuesto": 0,
+          "celda": "ait-santos · appdb"
+        },
+        "host": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 14,
+          "presupuesto": 0,
+          "celda": "ait-santos · host"
+        }
+      },
+      "celdas": {
+        "cse-cic-val · network": {
+          "positivos": 14,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "ton-iot-val · network": {
+          "positivos": 18,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "lanl-val · identity": {
+          "positivos": 269,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "lanl-val · host": {
+          "positivos": 0,
+          "tp": 0,
+          "fp": 0,
+          "recall": NaN,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "lanl-val · network": {
+          "positivos": 0,
+          "tp": 0,
+          "fp": 0,
+          "recall": NaN,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "ait-santos · network": {
+          "positivos": 222,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "ait-santos · appdb": {
+          "positivos": 92,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "ait-santos · identity": {
+          "positivos": 5,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002,
+          "deteccion": [
+            {
+              "nodo": "host:ait-santos:vpn",
+              "inicio": 1791803402,
+              "score": 1.0,
+              "sobre_theta": false,
+              "percentil": 98.7128712871287
+            },
+            {
+              "nodo": "usuario:ait-santos:gmorgan",
+              "inicio": 1791803402,
+              "score": 0.5376650094985962,
+              "sobre_theta": false,
+              "percentil": 30.297029702970296
+            },
+            {
+              "nodo": "host:ait-santos:intranet_server",
+              "inicio": 1791806102,
+              "score": 1.0,
+              "sobre_theta": false,
+              "percentil": 98.7128712871287
+            },
+            {
+              "nodo": "usuario:ait-santos:gmorgan",
+              "inicio": 1791806102,
+              "score": 0.9977455735206604,
+              "sobre_theta": false,
+              "percentil": 90.2970297029703
+            },
+            {
+              "nodo": "usuario:ait-santos:www-data@intranet_server",
+              "inicio": 1791806102,
+              "score": 0.863073468208313,
+              "sobre_theta": false,
+              "percentil": 73.66336633663366
+            }
+          ]
+        },
+        "ait-santos · host": {
+          "positivos": 2,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002,
+          "deteccion": [
+            {
+              "nodo": "host:ait-santos:internal_share",
+              "inicio": 1791702902,
+              "score": 1.0,
+              "sobre_theta": false,
+              "percentil": 96.9298245614035
+            },
+            {
+              "nodo": "host:ait-santos:intranet_server",
+              "inicio": 1791806102,
+              "score": 1.0,
+              "sobre_theta": false,
+              "percentil": 96.9298245614035
+            }
+          ]
+        }
+      }
+    },
+    "stgcn-aitc-s9": {
+      "theta": {
+        "identity": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 1296,
+          "presupuesto": 390,
+          "celda": "lanl-val · identity"
+        },
+        "network": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 145,
+          "presupuesto": 111,
+          "celda": "ait-santos · network"
+        },
+        "appdb": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 74,
+          "presupuesto": 0,
+          "celda": "ait-santos · appdb"
+        },
+        "host": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 14,
+          "presupuesto": 0,
+          "celda": "ait-santos · host"
+        }
+      },
+      "celdas": {
+        "cse-cic-val · network": {
+          "positivos": 14,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "ton-iot-val · network": {
+          "positivos": 18,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "lanl-val · identity": {
+          "positivos": 269,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "lanl-val · host": {
+          "positivos": 0,
+          "tp": 0,
+          "fp": 0,
+          "recall": NaN,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "lanl-val · network": {
+          "positivos": 0,
+          "tp": 0,
+          "fp": 0,
+          "recall": NaN,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "ait-santos · network": {
+          "positivos": 222,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "ait-santos · appdb": {
+          "positivos": 92,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "ait-santos · identity": {
+          "positivos": 5,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002,
+          "deteccion": [
+            {
+              "nodo": "host:ait-santos:vpn",
+              "inicio": 1791803402,
+              "score": 0.9997888207435608,
+              "sobre_theta": false,
+              "percentil": 91.48514851485149
+            },
+            {
+              "nodo": "usuario:ait-santos:gmorgan",
+              "inicio": 1791803402,
+              "score": 0.1941375881433487,
+              "sobre_theta": false,
+              "percentil": 14.455445544554454
+            },
+            {
+              "nodo": "host:ait-santos:intranet_server",
+              "inicio": 1791806102,
+              "score": 1.0,
+              "sobre_theta": false,
+              "percentil": 98.51485148514851
+            },
+            {
+              "nodo": "usuario:ait-santos:gmorgan",
+              "inicio": 1791806102,
+              "score": 0.465471476316452,
+              "sobre_theta": false,
+              "percentil": 60.79207920792079
+            },
+            {
+              "nodo": "usuario:ait-santos:www-data@intranet_server",
+              "inicio": 1791806102,
+              "score": 0.38455432653427124,
+              "sobre_theta": false,
+              "percentil": 55.44554455445545
+            }
+          ]
+        },
+        "ait-santos · host": {
+          "positivos": 2,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002,
+          "deteccion": [
+            {
+              "nodo": "host:ait-santos:internal_share",
+              "inicio": 1791702902,
+              "score": 0.9999995231628418,
+              "sobre_theta": false,
+              "percentil": 93.85964912280701
+            },
+            {
+              "nodo": "host:ait-santos:intranet_server",
+              "inicio": 1791806102,
+              "score": 1.0,
+              "sobre_theta": false,
+              "percentil": 96.9298245614035
+            }
+          ]
+        }
+      }
+    },
+    "stgcn-aitc-s11": {
+      "theta": {
+        "identity": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 5067,
+          "presupuesto": 390,
+          "celda": "lanl-val · identity"
+        },
+        "network": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 307,
+          "presupuesto": 111,
+          "celda": "ait-santos · network"
+        },
+        "appdb": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 156,
+          "presupuesto": 0,
+          "celda": "ait-santos · appdb"
+        },
+        "host": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 15,
+          "presupuesto": 0,
+          "celda": "ait-santos · host"
+        }
+      },
+      "celdas": {
+        "cse-cic-val · network": {
+          "positivos": 14,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "ton-iot-val · network": {
+          "positivos": 18,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "lanl-val · identity": {
+          "positivos": 269,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "lanl-val · host": {
+          "positivos": 0,
+          "tp": 0,
+          "fp": 0,
+          "recall": NaN,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "lanl-val · network": {
+          "positivos": 0,
+          "tp": 0,
+          "fp": 0,
+          "recall": NaN,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "ait-santos · network": {
+          "positivos": 222,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "ait-santos · appdb": {
+          "positivos": 92,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "ait-santos · identity": {
+          "positivos": 5,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002,
+          "deteccion": [
+            {
+              "nodo": "host:ait-santos:vpn",
+              "inicio": 1791803402,
+              "score": 0.9999974966049194,
+              "sobre_theta": false,
+              "percentil": 90.2970297029703
+            },
+            {
+              "nodo": "usuario:ait-santos:gmorgan",
+              "inicio": 1791803402,
+              "score": 0.17811843752861023,
+              "sobre_theta": false,
+              "percentil": 2.7722772277227725
+            },
+            {
+              "nodo": "host:ait-santos:intranet_server",
+              "inicio": 1791806102,
+              "score": 1.0,
+              "sobre_theta": false,
+              "percentil": 97.02970297029702
+            },
+            {
+              "nodo": "usuario:ait-santos:gmorgan",
+              "inicio": 1791806102,
+              "score": 0.9996170997619629,
+              "sobre_theta": false,
+              "percentil": 73.46534653465346
+            },
+            {
+              "nodo": "usuario:ait-santos:www-data@intranet_server",
+              "inicio": 1791806102,
+              "score": 0.99895179271698,
+              "sobre_theta": false,
+              "percentil": 67.92079207920793
+            }
+          ]
+        },
+        "ait-santos · host": {
+          "positivos": 2,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002,
+          "deteccion": [
+            {
+              "nodo": "host:ait-santos:internal_share",
+              "inicio": 1791702902,
+              "score": 1.0,
+              "sobre_theta": false,
+              "percentil": 96.71052631578947
+            },
+            {
+              "nodo": "host:ait-santos:intranet_server",
+              "inicio": 1791806102,
+              "score": 1.0,
+              "sobre_theta": false,
+              "percentil": 96.71052631578947
+            }
+          ]
+        }
+      }
+    },
+    "stgcn-ait00-s7": {
+      "theta": {
+        "identity": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 2261,
+          "presupuesto": 390,
+          "celda": "lanl-val · identity"
+        },
+        "network": {
+          "theta": 0.9999908208847047,
+          "alcanzable": true,
+          "negativos_en_1": 16,
+          "presupuesto": 111,
+          "celda": "ait-santos · network"
+        },
+        "appdb": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 4,
+          "presupuesto": 0,
+          "celda": "ait-santos · appdb"
+        },
+        "host": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 3,
+          "presupuesto": 0,
+          "celda": "ait-santos · host"
+        }
+      },
+      "celdas": {
+        "cse-cic-val · network": {
+          "positivos": 14,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 0.9999908208847047
+        },
+        "ton-iot-val · network": {
+          "positivos": 18,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 0.9999908208847047
+        },
+        "lanl-val · identity": {
+          "positivos": 269,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "lanl-val · host": {
+          "positivos": 0,
+          "tp": 0,
+          "fp": 0,
+          "recall": NaN,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "lanl-val · network": {
+          "positivos": 0,
+          "tp": 0,
+          "fp": 2722,
+          "recall": NaN,
+          "falsas_dia_1000": 811.8607627971716,
+          "theta": 0.9999908208847047
+        },
+        "ait-santos · network": {
+          "positivos": 222,
+          "tp": 2,
+          "fp": 111,
+          "recall": 0.009009009009009009,
+          "falsas_dia_1000": 24.821109123434706,
+          "theta": 0.9999908208847047
+        },
+        "ait-santos · appdb": {
+          "positivos": 92,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "ait-santos · identity": {
+          "positivos": 5,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002,
+          "deteccion": [
+            {
+              "nodo": "host:ait-santos:vpn",
+              "inicio": 1791803402,
+              "score": 0.9983962178230286,
+              "sobre_theta": false,
+              "percentil": 95.24752475247524
+            },
+            {
+              "nodo": "usuario:ait-santos:gmorgan",
+              "inicio": 1791803402,
+              "score": 0.3833054006099701,
+              "sobre_theta": false,
+              "percentil": 28.613861386138613
+            },
+            {
+              "nodo": "host:ait-santos:intranet_server",
+              "inicio": 1791806102,
+              "score": 0.9999947547912598,
+              "sobre_theta": false,
+              "percentil": 98.61386138613861
+            },
+            {
+              "nodo": "usuario:ait-santos:gmorgan",
+              "inicio": 1791806102,
+              "score": 0.9899590611457825,
+              "sobre_theta": false,
+              "percentil": 92.47524752475248
+            },
+            {
+              "nodo": "usuario:ait-santos:www-data@intranet_server",
+              "inicio": 1791806102,
+              "score": 0.9472066760063171,
+              "sobre_theta": false,
+              "percentil": 77.02970297029704
+            }
+          ]
+        },
+        "ait-santos · host": {
+          "positivos": 2,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002,
+          "deteccion": [
+            {
+              "nodo": "host:ait-santos:internal_share",
+              "inicio": 1791702902,
+              "score": 0.9999001026153564,
+              "sobre_theta": false,
+              "percentil": 93.85964912280701
+            },
+            {
+              "nodo": "host:ait-santos:intranet_server",
+              "inicio": 1791806102,
+              "score": 0.9999947547912598,
+              "sobre_theta": false,
+              "percentil": 93.85964912280701
+            }
+          ]
+        }
+      }
+    },
+    "stgcn-ait00-s9": {
+      "theta": {
+        "identity": {
+          "theta": 1.0000000000000002,
+          "alcanzable": false,
+          "negativos_en_1": 1004,
+          "presupuesto": 390,
+          "celda": "lanl-val · identity"
+        },
+        "network": {
+          "theta": 0.9998472929000856,
+          "alcanzable": true,
+          "negativos_en_1": 0,
+          "presupuesto": 111,
+          "celda": "ait-santos · network"
+        },
+        "appdb": {
+          "theta": 0.999998688697815,
+          "alcanzable": true,
+          "negativos_en_1": 0,
+          "presupuesto": 0,
+          "celda": "ait-santos · appdb"
+        },
+        "host": {
+          "theta": 0.9999821186065675,
+          "alcanzable": true,
+          "negativos_en_1": 0,
+          "presupuesto": 0,
+          "celda": "ait-santos · host"
+        }
+      },
+      "celdas": {
+        "cse-cic-val · network": {
+          "positivos": 14,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 0.9998472929000856
+        },
+        "ton-iot-val · network": {
+          "positivos": 18,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 0.9998472929000856
+        },
+        "lanl-val · identity": {
+          "positivos": 269,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002
+        },
+        "lanl-val · host": {
+          "positivos": 0,
+          "tp": 0,
+          "fp": 140,
+          "recall": NaN,
+          "falsas_dia_1000": 38.08804080861515,
+          "theta": 0.9999821186065675
+        },
+        "lanl-val · network": {
+          "positivos": 0,
+          "tp": 0,
+          "fp": 2081,
+          "recall": NaN,
+          "falsas_dia_1000": 620.676799184759,
+          "theta": 0.9998472929000856
+        },
+        "ait-santos · network": {
+          "positivos": 222,
+          "tp": 3,
+          "fp": 111,
+          "recall": 0.013513513513513514,
+          "falsas_dia_1000": 24.821109123434706,
+          "theta": 0.9998472929000856
+        },
+        "ait-santos · appdb": {
+          "positivos": 92,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 0.999998688697815
+        },
+        "ait-santos · identity": {
+          "positivos": 5,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 1.0000000000000002,
+          "deteccion": [
+            {
+              "nodo": "host:ait-santos:vpn",
+              "inicio": 1791803402,
+              "score": 0.9746448993682861,
+              "sobre_theta": false,
+              "percentil": 91.68316831683168
+            },
+            {
+              "nodo": "usuario:ait-santos:gmorgan",
+              "inicio": 1791803402,
+              "score": 0.7682636976242065,
+              "sobre_theta": false,
+              "percentil": 43.76237623762376
+            },
+            {
+              "nodo": "host:ait-santos:intranet_server",
+              "inicio": 1791806102,
+              "score": 0.999496340751648,
+              "sobre_theta": false,
+              "percentil": 97.22772277227722
+            },
+            {
+              "nodo": "usuario:ait-santos:gmorgan",
+              "inicio": 1791806102,
+              "score": 0.9576075077056885,
+              "sobre_theta": false,
+              "percentil": 87.72277227722772
+            },
+            {
+              "nodo": "usuario:ait-santos:www-data@intranet_server",
+              "inicio": 1791806102,
+              "score": 0.9171545505523682,
+              "sobre_theta": false,
+              "percentil": 69.9009900990099
+            }
+          ]
+        },
+        "ait-santos · host": {
+          "positivos": 2,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 0.9999821186065675,
+          "deteccion": [
+            {
+              "nodo": "host:ait-santos:internal_share",
+              "inicio": 1791702902,
+              "score": 0.998542308807373,
+              "sobre_theta": false,
+              "percentil": 93.85964912280701
+            },
+            {
+              "nodo": "host:ait-santos:intranet_server",
+              "inicio": 1791806102,
+              "score": 0.999496340751648,
+              "sobre_theta": false,
+              "percentil": 93.85964912280701
+            }
+          ]
+        }
+      }
+    },
+    "stgcn-ait00-s11": {
+      "theta": {
+        "identity": {
+          "theta": 0.9965733289718629,
+          "alcanzable": true,
+          "negativos_en_1": 3,
+          "presupuesto": 390,
+          "celda": "lanl-val · identity"
+        },
+        "network": {
+          "theta": 0.9118103981018068,
+          "alcanzable": true,
+          "negativos_en_1": 0,
+          "presupuesto": 111,
+          "celda": "ait-santos · network"
+        },
+        "appdb": {
+          "theta": 0.9962523579597474,
+          "alcanzable": true,
+          "negativos_en_1": 0,
+          "presupuesto": 0,
+          "celda": "ait-santos · appdb"
+        },
+        "host": {
+          "theta": 0.9998595714569093,
+          "alcanzable": true,
+          "negativos_en_1": 0,
+          "presupuesto": 0,
+          "celda": "ait-santos · host"
+        }
+      },
+      "celdas": {
+        "cse-cic-val · network": {
+          "positivos": 14,
+          "tp": 0,
+          "fp": 8,
+          "recall": 0.0,
+          "falsas_dia_1000": 25.20346547650302,
+          "theta": 0.9118103981018068
+        },
+        "ton-iot-val · network": {
+          "positivos": 18,
+          "tp": 1,
+          "fp": 0,
+          "recall": 0.05555555555555555,
+          "falsas_dia_1000": 0.0,
+          "theta": 0.9118103981018068
+        },
+        "lanl-val · identity": {
+          "positivos": 269,
+          "tp": 4,
+          "fp": 390,
+          "recall": 0.01486988847583643,
+          "falsas_dia_1000": 24.951893407075303,
+          "theta": 0.9965733289718629
+        },
+        "lanl-val · host": {
+          "positivos": 0,
+          "tp": 0,
+          "fp": 59,
+          "recall": NaN,
+          "falsas_dia_1000": 16.051388626487817,
+          "theta": 0.9998595714569093
+        },
+        "lanl-val · network": {
+          "positivos": 0,
+          "tp": 0,
+          "fp": 1287,
+          "recall": NaN,
+          "falsas_dia_1000": 383.85922179278464,
+          "theta": 0.9118103981018068
+        },
+        "ait-santos · network": {
+          "positivos": 222,
+          "tp": 4,
+          "fp": 111,
+          "recall": 0.018018018018018018,
+          "falsas_dia_1000": 24.821109123434706,
+          "theta": 0.9118103981018068
+        },
+        "ait-santos · appdb": {
+          "positivos": 92,
+          "tp": 75,
+          "fp": 0,
+          "recall": 0.8152173913043478,
+          "falsas_dia_1000": 0.0,
+          "theta": 0.9962523579597474
+        },
+        "ait-santos · identity": {
+          "positivos": 5,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 0.9965733289718629,
+          "deteccion": [
+            {
+              "nodo": "host:ait-santos:vpn",
+              "inicio": 1791803402,
+              "score": 0.5070449113845825,
+              "sobre_theta": false,
+              "percentil": 87.32673267326733
+            },
+            {
+              "nodo": "usuario:ait-santos:gmorgan",
+              "inicio": 1791803402,
+              "score": 0.4127078950405121,
+              "sobre_theta": false,
+              "percentil": 66.53465346534654
+            },
+            {
+              "nodo": "host:ait-santos:intranet_server",
+              "inicio": 1791806102,
+              "score": 0.8601232171058655,
+              "sobre_theta": false,
+              "percentil": 99.00990099009901
+            },
+            {
+              "nodo": "usuario:ait-santos:gmorgan",
+              "inicio": 1791806102,
+              "score": 0.6637595295906067,
+              "sobre_theta": false,
+              "percentil": 98.21782178217822
+            },
+            {
+              "nodo": "usuario:ait-santos:www-data@intranet_server",
+              "inicio": 1791806102,
+              "score": 0.8465341925621033,
+              "sobre_theta": false,
+              "percentil": 99.00990099009901
+            }
+          ]
+        },
+        "ait-santos · host": {
+          "positivos": 2,
+          "tp": 0,
+          "fp": 0,
+          "recall": 0.0,
+          "falsas_dia_1000": 0.0,
+          "theta": 0.9998595714569093,
+          "deteccion": [
+            {
+              "nodo": "host:ait-santos:internal_share",
+              "inicio": 1791702902,
+              "score": 0.9980314373970032,
+              "sobre_theta": false,
+              "percentil": 96.49122807017544
+            },
+            {
+              "nodo": "host:ait-santos:intranet_server",
+              "inicio": 1791806102,
+              "score": 0.8601232171058655,
+              "sobre_theta": false,
+              "percentil": 93.85964912280701
+            }
+          ]
+        }
+      }
+    }
+  }
+}

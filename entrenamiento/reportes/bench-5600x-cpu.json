@@ -1,0 +1,184 @@
+{
+  "maquina": {
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor",
+    "sistema": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "torch": "2.14.0+cpu",
+    "capacidad_cpu": "AVX2",
+    "hilos": 6,
+    "hilos_interop": 6,
+    "entorno": {
+      "ATEN_CPU_CAPABILITY": null,
+      "MKL_CBWR": null,
+      "ONEDNN_MAX_CPU_ISA": null,
+      "OMP_NUM_THREADS": "6",
+      "MKL_NUM_THREADS": null
+    }
+  },
+  "config": {
+    "nodos": 4000,
+    "ventanas": 4,
+    "pasos": 20,
+    "calentamiento": 2,
+    "semilla": 11,
+    "device": "cpu",
+    "submuestreo": false,
+    "buckets": 5,
+    "canales_poblados": [
+      "CONECTO",
+      "AUTENTICO_EN",
+      "EJECUTO",
+      "BACKBONE"
+    ],
+    "receta": {
+      "hidden": 64,
+      "lr": 0.001,
+      "conv": "gcn",
+      "prior": "ninguno",
+      "inject_lateral": 0.5,
+      "inject_pillar_novelty": 0.5,
+      "pillar_dropout": 0.2,
+      "mono_weight": 1.0,
+      "mono_margin": 0.05,
+      "subsample_min": 10,
+      "pos_weight": "organizacion",
+      "ema_epocas": 1.0
+    }
+  },
+  "hash": {
+    "ventanas": "fe63e111d8817ce7f61ba58ff21757e9edf45e8c0c7008ca2268589ceff735b0",
+    "pesos_iniciales": "1504458bb123a70cbddab9b234d3e36f95f9e52a1ea32d35b05da0107faad3dd",
+    "pesos_finales": "c9271743421bad7d5c035017c2630cbb7b54e02228eef1eed4723bdfc01ef537",
+    "pesos_ema": "e99848716b640ff0d50c7bd8c334c6f64b44e8277ded0e5a6ecba8b88010cc77"
+  },
+  "tiempo": {
+    "seg_por_paso_media": 1.1777265444448455,
+    "seg_por_paso_mediana": 1.1440301499987982,
+    "seg_por_paso_min": 1.0178798000015377,
+    "seg_cpu_media": 0.07067120555540088,
+    "seg_modelo_media": 1.1070553388894444,
+    "seg_total": 23.60729760000686
+  },
+  "pasos": [
+    {
+      "nodos": 4000,
+      "perdida": 2.0044264793395996,
+      "seg_cpu": 0.09852549999777693,
+      "seg_modelo": 1.2031970999996702
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.7362498044967651,
+      "seg_cpu": 0.03287050000290037,
+      "seg_modelo": 1.073626699999295
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.8652698993682861,
+      "seg_cpu": 0.0673588000026939,
+      "seg_modelo": 1.1683319999974628
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.8616905212402344,
+      "seg_cpu": 0.07361369999853196,
+      "seg_modelo": 1.1002267000003485
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.7340061664581299,
+      "seg_cpu": 0.03501300000061747,
+      "seg_modelo": 1.0663735000016459
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.7364983558654785,
+      "seg_cpu": 0.032320899998012464,
+      "seg_modelo": 1.1010373999997682
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.9796146154403687,
+      "seg_cpu": 0.09930739999981597,
+      "seg_modelo": 1.215406900002563
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.9734458923339844,
+      "seg_cpu": 0.1195369999986724,
+      "seg_modelo": 1.2403025000021444
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.8456034660339355,
+      "seg_cpu": 0.06774999999834108,
+      "seg_modelo": 1.023710099998425
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.8485455513000488,
+      "seg_cpu": 0.0664838000011514,
+      "seg_modelo": 0.9861907000013161
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.8316795825958252,
+      "seg_cpu": 0.0671148000001267,
+      "seg_modelo": 1.0264041000009456
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.80731201171875,
+      "seg_cpu": 0.06650929999887012,
+      "seg_modelo": 1.0881927000009455
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.7992665767669678,
+      "seg_cpu": 0.0764640999987023,
+      "seg_modelo": 1.2295802000007825
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.8012508153915405,
+      "seg_cpu": 0.06885830000101123,
+      "seg_modelo": 1.1074025000016263
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.6785091161727905,
+      "seg_cpu": 0.03966959999888786,
+      "seg_modelo": 0.9782102000026498
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.7723956108093262,
+      "seg_cpu": 0.10353989999930491,
+      "seg_modelo": 1.2481613000018115
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.6549402475357056,
+      "seg_cpu": 0.06626220000180183,
+      "seg_modelo": 1.2335710999977891
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.6916791200637817,
+      "seg_cpu": 0.06629590000011376,
+      "seg_modelo": 1.025712200000271
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.5986723899841309,
+      "seg_cpu": 0.08381640000152402,
+      "seg_modelo": 1.040263999999297
+    },
+    {
+      "nodos": 4000,
+      "perdida": 1.5920642614364624,
+      "seg_cpu": 0.07216659999903641,
+      "seg_modelo": 1.0479180000002088
+    }
+  ]
+}

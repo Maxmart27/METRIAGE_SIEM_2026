@@ -1,0 +1,2 @@
+# Demo de defensa. Requiere además services/common/requirements.txt.
+httpx>=0.27

@@ -1,0 +1,4205 @@
+{
+  "manifiesto": {
+    "version": "split-v2",
+    "sha256": "e1b95b9ddc6ceaede93aac89aefe954110fc15b24a78d1551690134be1b9ec43",
+    "path": "D:/Github/SIEM_PFI_2026/SIEM_XAI-PFI-2026/models/splits/split-v2.json",
+    "partitions": {
+      "train": [
+        "unsw",
+        "cse-cic",
+        "ton-iot",
+        "lanl-auth",
+        "lanl-proc",
+        "lanl-flows",
+        "lanl-auth-t2",
+        "lanl-proc-t2",
+        "lanl-flows-t2",
+        "csic",
+        "csic-t2"
+      ],
+      "val": [
+        "cse-cic-val",
+        "ton-iot-val",
+        "lanl-auth-val",
+        "lanl-proc-val",
+        "lanl-flows-val",
+        "csic-val"
+      ],
+      "test": [
+        "cse-cic-test2",
+        "ton-iot-test2",
+        "lanl-auth-test2",
+        "lanl-proc-test2",
+        "lanl-flows-test2"
+      ]
+    },
+    "ventanas_conjuntas": {
+      "lanl": [
+        "lanl-auth",
+        "lanl-proc",
+        "lanl-flows"
+      ],
+      "lanl-t2": [
+        "lanl-auth-t2",
+        "lanl-proc-t2",
+        "lanl-flows-t2"
+      ],
+      "lanl-val": [
+        "lanl-auth-val",
+        "lanl-proc-val",
+        "lanl-flows-val"
+      ],
+      "lanl-test2": [
+        "lanl-auth-test2",
+        "lanl-proc-test2",
+        "lanl-flows-test2"
+      ]
+    },
+    "perfiles_semanticos": {
+      "lanl": [
+        "lanl-auth-baseline",
+        "lanl-proc-baseline",
+        "lanl-flows-baseline"
+      ],
+      "csic": [
+        "csic-baseline"
+      ],
+      "unsw": [
+        "unsw-baseline"
+      ],
+      "cse-cic": [
+        "cse-cic-baseline"
+      ],
+      "ton-iot": [
+        "ton-iot-baseline"
+      ]
+    },
+    "retirados": [
+      "cse-cic-test",
+      "csic-test",
+      "lanl-auth-test",
+      "lanl-flows-test",
+      "lanl-proc-test",
+      "ton-iot-test"
+    ]
+  },
+  "tramo": "val",
+  "generado": "2026-10-04T02:09:57+00:00",
+  "umbral": 0.8,
+  "ventana": "5m",
+  "bootstrap": {
+    "repeticiones": 200,
+    "semilla": 0,
+    "unidad": "ventana"
+  },
+  "evaluadores": {
+    "stgcn-t37r-s7": {
+      "tipo": "checkpoint",
+      "path": "models/checkpoints/stgcn-t37r-s7.pt",
+      "sha256": "06aa99110e5619fce69044927421a368fd7c2ee6fbafd2ec41d8806776a8165e",
+      "version": "t37r-s7",
+      "split": {
+        "version": "split-v2",
+        "sha256": "e1b95b9ddc6ceaede93aac89aefe954110fc15b24a78d1551690134be1b9ec43",
+        "path": "D:/Github/SIEM_PFI_2026/SIEM_XAI-PFI-2026/models/splits/split-v2.json",
+        "partitions": {
+          "train": [
+            "unsw",
+            "cse-cic",
+            "ton-iot",
+            "lanl-auth",
+            "lanl-proc",
+            "lanl-flows",
+            "lanl-auth-t2",
+            "lanl-proc-t2",
+            "lanl-flows-t2",
+            "csic",
+            "csic-t2"
+          ],
+          "val": [
+            "cse-cic-val",
+            "ton-iot-val",
+            "lanl-auth-val",
+            "lanl-proc-val",
+            "lanl-flows-val",
+            "csic-val"
+          ],
+          "test": [
+            "cse-cic-test2",
+            "ton-iot-test2",
+            "lanl-auth-test2",
+            "lanl-proc-test2",
+            "lanl-flows-test2"
+          ]
+        },
+        "ventanas_conjuntas": {
+          "lanl": [
+            "lanl-auth",
+            "lanl-proc",
+            "lanl-flows"
+          ],
+          "lanl-t2": [
+            "lanl-auth-t2",
+            "lanl-proc-t2",
+            "lanl-flows-t2"
+          ],
+          "lanl-val": [
+            "lanl-auth-val",
+            "lanl-proc-val",
+            "lanl-flows-val"
+          ],
+          "lanl-test2": [
+            "lanl-auth-test2",
+            "lanl-proc-test2",
+            "lanl-flows-test2"
+          ]
+        },
+        "perfiles_semanticos": {
+          "lanl": [
+            "lanl-auth-baseline",
+            "lanl-proc-baseline",
+            "lanl-flows-baseline"
+          ],
+          "csic": [
+            "csic-baseline"
+          ],
+          "unsw": [
+            "unsw-baseline"
+          ],
+          "cse-cic": [
+            "cse-cic-baseline"
+          ],
+          "ton-iot": [
+            "ton-iot-baseline"
+          ]
+        },
+        "retirados": [
+          "cse-cic-test",
+          "csic-test",
+          "lanl-auth-test",
+          "lanl-flows-test",
+          "lanl-proc-test",
+          "ton-iot-test"
+        ]
+      },
+      "proyeccion": null
+    },
+    "stgcn-t37s-s7": {
+      "tipo": "checkpoint",
+      "path": "models/checkpoints/stgcn-t37s-s7.pt",
+      "sha256": "cc2556338a916a426e6cd5575b503ff185a56dbd814825bf5ae1890a1e4702ad",
+      "version": "t37s-s7",
+      "split": {
+        "version": "split-v2",
+        "sha256": "e1b95b9ddc6ceaede93aac89aefe954110fc15b24a78d1551690134be1b9ec43",
+        "path": "D:/Github/SIEM_PFI_2026/SIEM_XAI-PFI-2026/models/splits/split-v2.json",
+        "partitions": {
+          "train": [
+            "unsw",
+            "cse-cic",
+            "ton-iot",
+            "lanl-auth",
+            "lanl-proc",
+            "lanl-flows",
+            "lanl-auth-t2",
+            "lanl-proc-t2",
+            "lanl-flows-t2",
+            "csic",
+            "csic-t2"
+          ],
+          "val": [
+            "cse-cic-val",
+            "ton-iot-val",
+            "lanl-auth-val",
+            "lanl-proc-val",
+            "lanl-flows-val",
+            "csic-val"
+          ],
+          "test": [
+            "cse-cic-test2",
+            "ton-iot-test2",
+            "lanl-auth-test2",
+            "lanl-proc-test2",
+            "lanl-flows-test2"
+          ]
+        },
+        "ventanas_conjuntas": {
+          "lanl": [
+            "lanl-auth",
+            "lanl-proc",
+            "lanl-flows"
+          ],
+          "lanl-t2": [
+            "lanl-auth-t2",
+            "lanl-proc-t2",
+            "lanl-flows-t2"
+          ],
+          "lanl-val": [
+            "lanl-auth-val",
+            "lanl-proc-val",
+            "lanl-flows-val"
+          ],
+          "lanl-test2": [
+            "lanl-auth-test2",
+            "lanl-proc-test2",
+            "lanl-flows-test2"
+          ]
+        },
+        "perfiles_semanticos": {
+          "lanl": [
+            "lanl-auth-baseline",
+            "lanl-proc-baseline",
+            "lanl-flows-baseline"
+          ],
+          "csic": [
+            "csic-baseline"
+          ],
+          "unsw": [
+            "unsw-baseline"
+          ],
+          "cse-cic": [
+            "cse-cic-baseline"
+          ],
+          "ton-iot": [
+            "ton-iot-baseline"
+          ]
+        },
+        "retirados": [
+          "cse-cic-test",
+          "csic-test",
+          "lanl-auth-test",
+          "lanl-flows-test",
+          "lanl-proc-test",
+          "ton-iot-test"
+        ]
+      },
+      "proyeccion": null
+    },
+    "stgcn-t37r-s9": {
+      "tipo": "checkpoint",
+      "path": "models/checkpoints/stgcn-t37r-s9.pt",
+      "sha256": "961c702c81591c2f4299228d81aab1a6f9d80bc295fbf5adb17108109da60e7f",
+      "version": "t37r-s9",
+      "split": {
+        "version": "split-v2",
+        "sha256": "e1b95b9ddc6ceaede93aac89aefe954110fc15b24a78d1551690134be1b9ec43",
+        "path": "D:/Github/SIEM_PFI_2026/SIEM_XAI-PFI-2026/models/splits/split-v2.json",
+        "partitions": {
+          "train": [
+            "unsw",
+            "cse-cic",
+            "ton-iot",
+            "lanl-auth",
+            "lanl-proc",
+            "lanl-flows",
+            "lanl-auth-t2",
+            "lanl-proc-t2",
+            "lanl-flows-t2",
+            "csic",
+            "csic-t2"
+          ],
+          "val": [
+            "cse-cic-val",
+            "ton-iot-val",
+            "lanl-auth-val",
+            "lanl-proc-val",
+            "lanl-flows-val",
+            "csic-val"
+          ],
+          "test": [
+            "cse-cic-test2",
+            "ton-iot-test2",
+            "lanl-auth-test2",
+            "lanl-proc-test2",
+            "lanl-flows-test2"
+          ]
+        },
+        "ventanas_conjuntas": {
+          "lanl": [
+            "lanl-auth",
+            "lanl-proc",
+            "lanl-flows"
+          ],
+          "lanl-t2": [
+            "lanl-auth-t2",
+            "lanl-proc-t2",
+            "lanl-flows-t2"
+          ],
+          "lanl-val": [
+            "lanl-auth-val",
+            "lanl-proc-val",
+            "lanl-flows-val"
+          ],
+          "lanl-test2": [
+            "lanl-auth-test2",
+            "lanl-proc-test2",
+            "lanl-flows-test2"
+          ]
+        },
+        "perfiles_semanticos": {
+          "lanl": [
+            "lanl-auth-baseline",
+            "lanl-proc-baseline",
+            "lanl-flows-baseline"
+          ],
+          "csic": [
+            "csic-baseline"
+          ],
+          "unsw": [
+            "unsw-baseline"
+          ],
+          "cse-cic": [
+            "cse-cic-baseline"
+          ],
+          "ton-iot": [
+            "ton-iot-baseline"
+          ]
+        },
+        "retirados": [
+          "cse-cic-test",
+          "csic-test",
+          "lanl-auth-test",
+          "lanl-flows-test",
+          "lanl-proc-test",
+          "ton-iot-test"
+        ]
+      },
+      "proyeccion": null
+    },
+    "stgcn-t37s-s9": {
+      "tipo": "checkpoint",
+      "path": "models/checkpoints/stgcn-t37s-s9.pt",
+      "sha256": "ae241f663fb1a5a463cd52c8ec97dc98ec27171f0e66678d99ca25318c4089c7",
+      "version": "t37s-s9",
+      "split": {
+        "version": "split-v2",
+        "sha256": "e1b95b9ddc6ceaede93aac89aefe954110fc15b24a78d1551690134be1b9ec43",
+        "path": "D:/Github/SIEM_PFI_2026/SIEM_XAI-PFI-2026/models/splits/split-v2.json",
+        "partitions": {
+          "train": [
+            "unsw",
+            "cse-cic",
+            "ton-iot",
+            "lanl-auth",
+            "lanl-proc",
+            "lanl-flows",
+            "lanl-auth-t2",
+            "lanl-proc-t2",
+            "lanl-flows-t2",
+            "csic",
+            "csic-t2"
+          ],
+          "val": [
+            "cse-cic-val",
+            "ton-iot-val",
+            "lanl-auth-val",
+            "lanl-proc-val",
+            "lanl-flows-val",
+            "csic-val"
+          ],
+          "test": [
+            "cse-cic-test2",
+            "ton-iot-test2",
+            "lanl-auth-test2",
+            "lanl-proc-test2",
+            "lanl-flows-test2"
+          ]
+        },
+        "ventanas_conjuntas": {
+          "lanl": [
+            "lanl-auth",
+            "lanl-proc",
+            "lanl-flows"
+          ],
+          "lanl-t2": [
+            "lanl-auth-t2",
+            "lanl-proc-t2",
+            "lanl-flows-t2"
+          ],
+          "lanl-val": [
+            "lanl-auth-val",
+            "lanl-proc-val",
+            "lanl-flows-val"
+          ],
+          "lanl-test2": [
+            "lanl-auth-test2",
+            "lanl-proc-test2",
+            "lanl-flows-test2"
+          ]
+        },
+        "perfiles_semanticos": {
+          "lanl": [
+            "lanl-auth-baseline",
+            "lanl-proc-baseline",
+            "lanl-flows-baseline"
+          ],
+          "csic": [
+            "csic-baseline"
+          ],
+          "unsw": [
+            "unsw-baseline"
+          ],
+          "cse-cic": [
+            "cse-cic-baseline"
+          ],
+          "ton-iot": [
+            "ton-iot-baseline"
+          ]
+        },
+        "retirados": [
+          "cse-cic-test",
+          "csic-test",
+          "lanl-auth-test",
+          "lanl-flows-test",
+          "lanl-proc-test",
+          "ton-iot-test"
+        ]
+      },
+      "proyeccion": null
+    },
+    "stgcn-t37r-s11": {
+      "tipo": "checkpoint",
+      "path": "models/checkpoints/stgcn-t37r-s11.pt",
+      "sha256": "1b9c42cab6984a10a088f024790c9e283077d81c50a54064d1312235dea218fc",
+      "version": "t37r-s11",
+      "split": {
+        "version": "split-v2",
+        "sha256": "e1b95b9ddc6ceaede93aac89aefe954110fc15b24a78d1551690134be1b9ec43",
+        "path": "D:/Github/SIEM_PFI_2026/SIEM_XAI-PFI-2026/models/splits/split-v2.json",
+        "partitions": {
+          "train": [
+            "unsw",
+            "cse-cic",
+            "ton-iot",
+            "lanl-auth",
+            "lanl-proc",
+            "lanl-flows",
+            "lanl-auth-t2",
+            "lanl-proc-t2",
+            "lanl-flows-t2",
+            "csic",
+            "csic-t2"
+          ],
+          "val": [
+            "cse-cic-val",
+            "ton-iot-val",
+            "lanl-auth-val",
+            "lanl-proc-val",
+            "lanl-flows-val",
+            "csic-val"
+          ],
+          "test": [
+            "cse-cic-test2",
+            "ton-iot-test2",
+            "lanl-auth-test2",
+            "lanl-proc-test2",
+            "lanl-flows-test2"
+          ]
+        },
+        "ventanas_conjuntas": {
+          "lanl": [
+            "lanl-auth",
+            "lanl-proc",
+            "lanl-flows"
+          ],
+          "lanl-t2": [
+            "lanl-auth-t2",
+            "lanl-proc-t2",
+            "lanl-flows-t2"
+          ],
+          "lanl-val": [
+            "lanl-auth-val",
+            "lanl-proc-val",
+            "lanl-flows-val"
+          ],
+          "lanl-test2": [
+            "lanl-auth-test2",
+            "lanl-proc-test2",
+            "lanl-flows-test2"
+          ]
+        },
+        "perfiles_semanticos": {
+          "lanl": [
+            "lanl-auth-baseline",
+            "lanl-proc-baseline",
+            "lanl-flows-baseline"
+          ],
+          "csic": [
+            "csic-baseline"
+          ],
+          "unsw": [
+            "unsw-baseline"
+          ],
+          "cse-cic": [
+            "cse-cic-baseline"
+          ],
+          "ton-iot": [
+            "ton-iot-baseline"
+          ]
+        },
+        "retirados": [
+          "cse-cic-test",
+          "csic-test",
+          "lanl-auth-test",
+          "lanl-flows-test",
+          "lanl-proc-test",
+          "ton-iot-test"
+        ]
+      },
+      "proyeccion": null
+    },
+    "stgcn-t37s-s11": {
+      "tipo": "checkpoint",
+      "path": "models/checkpoints/stgcn-t37s-s11.pt",
+      "sha256": "34af31863c5fecf40f188c99744a587100efbdb8ad46a6a05a713163716f59b8",
+      "version": "t37s-s11",
+      "split": {
+        "version": "split-v2",
+        "sha256": "e1b95b9ddc6ceaede93aac89aefe954110fc15b24a78d1551690134be1b9ec43",
+        "path": "D:/Github/SIEM_PFI_2026/SIEM_XAI-PFI-2026/models/splits/split-v2.json",
+        "partitions": {
+          "train": [
+            "unsw",
+            "cse-cic",
+            "ton-iot",
+            "lanl-auth",
+            "lanl-proc",
+            "lanl-flows",
+            "lanl-auth-t2",
+            "lanl-proc-t2",
+            "lanl-flows-t2",
+            "csic",
+            "csic-t2"
+          ],
+          "val": [
+            "cse-cic-val",
+            "ton-iot-val",
+            "lanl-auth-val",
+            "lanl-proc-val",
+            "lanl-flows-val",
+            "csic-val"
+          ],
+          "test": [
+            "cse-cic-test2",
+            "ton-iot-test2",
+            "lanl-auth-test2",
+            "lanl-proc-test2",
+            "lanl-flows-test2"
+          ]
+        },
+        "ventanas_conjuntas": {
+          "lanl": [
+            "lanl-auth",
+            "lanl-proc",
+            "lanl-flows"
+          ],
+          "lanl-t2": [
+            "lanl-auth-t2",
+            "lanl-proc-t2",
+            "lanl-flows-t2"
+          ],
+          "lanl-val": [
+            "lanl-auth-val",
+            "lanl-proc-val",
+            "lanl-flows-val"
+          ],
+          "lanl-test2": [
+            "lanl-auth-test2",
+            "lanl-proc-test2",
+            "lanl-flows-test2"
+          ]
+        },
+        "perfiles_semanticos": {
+          "lanl": [
+            "lanl-auth-baseline",
+            "lanl-proc-baseline",
+            "lanl-flows-baseline"
+          ],
+          "csic": [
+            "csic-baseline"
+          ],
+          "unsw": [
+            "unsw-baseline"
+          ],
+          "cse-cic": [
+            "cse-cic-baseline"
+          ],
+          "ton-iot": [
+            "ton-iot-baseline"
+          ]
+        },
+        "retirados": [
+          "cse-cic-test",
+          "csic-test",
+          "lanl-auth-test",
+          "lanl-flows-test",
+          "lanl-proc-test",
+          "ton-iot-test"
+        ]
+      },
+      "proyeccion": null
+    },
+    "stgcn-t32c-s9": {
+      "tipo": "checkpoint",
+      "path": "models/checkpoints/stgcn-t32c-s9.pt",
+      "sha256": "14891185cb6138f3438114383506b1e76bf702da8397a8b8e924367aa7bd234c",
+      "version": "t32c-s9",
+      "split": {
+        "version": "split-v1",
+        "sha256": "92e2366d18ee78f54f656103a25ad3a3e0ff389b1be90fb521d9a3c0c55c5e2c",
+        "path": "D:/Github/SIEM_PFI_2026/SIEM_XAI-PFI-2026/models/splits/split-v1.json",
+        "partitions": {
+          "train": [
+            "unsw",
+            "cse-cic",
+            "ton-iot",
+            "lanl-auth",
+            "lanl-proc",
+            "lanl-flows",
+            "lanl-auth-t2",
+            "lanl-proc-t2",
+            "lanl-flows-t2",
+            "csic",
+            "csic-t2"
+          ],
+          "val": [
+            "cse-cic-val",
+            "ton-iot-val",
+            "lanl-auth-val",
+            "lanl-proc-val",
+            "lanl-flows-val",
+            "csic-val"
+          ],
+          "test": [
+            "cse-cic-test",
+            "ton-iot-test",
+            "lanl-auth-test",
+            "lanl-proc-test",
+            "lanl-flows-test",
+            "csic-test"
+          ]
+        },
+        "ventanas_conjuntas": {
+          "lanl": [
+            "lanl-auth",
+            "lanl-proc",
+            "lanl-flows"
+          ],
+          "lanl-t2": [
+            "lanl-auth-t2",
+            "lanl-proc-t2",
+            "lanl-flows-t2"
+          ],
+          "lanl-val": [
+            "lanl-auth-val",
+            "lanl-proc-val",
+            "lanl-flows-val"
+          ],
+          "lanl-test": [
+            "lanl-auth-test",
+            "lanl-proc-test",
+            "lanl-flows-test"
+          ]
+        },
+        "perfiles_semanticos": {
+          "lanl": [
+            "lanl-auth-baseline",
+            "lanl-proc-baseline",
+            "lanl-flows-baseline"
+          ],
+          "csic": [
+            "csic-baseline"
+          ],
+          "unsw": [
+            "unsw-baseline"
+          ],
+          "cse-cic": [
+            "cse-cic-baseline"
+          ],
+          "ton-iot": [
+            "ton-iot-baseline"
+          ]
+        }
+      },
+      "proyeccion": null
+    },
+    "baseline": {
+      "tipo": "cold-start",
+      "funcion": "scoring.heuristic_scores"
+    }
+  },
+  "unidades": {
+    "cse-cic-val": {
+      "datasets": [
+        "cse-cic-val"
+      ],
+      "pilar": "network",
+      "resultados": {
+        "stgcn-t37r-s7": {
+          "sujetos": {
+            "nodos": 18285,
+            "positivos": 14,
+            "prevalencia": 0.0007656549083948592,
+            "roc_auc": 0.7616793200778752,
+            "pr_auc": 0.0016372111320397237,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1612,
+            "fn": 14,
+            "alertas": 1612,
+            "ventanas": 12,
+            "ic95": {
+              "roc_auc": [
+                0.7531764622373651,
+                0.7699450685286686
+              ],
+              "pr_auc": [
+                0.0010833498893805097,
+                0.002354939919540334
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 7618,
+            "activo_dias": 317.4166666666667,
+            "alertas_dia_1000_activos": 5078.4982935153585
+          },
+          "todos": {
+            "nodos": 18285,
+            "positivos": 14,
+            "prevalencia": 0.0007656549083948592,
+            "roc_auc": 0.7616793200778752,
+            "pr_auc": 0.0016372111320397237,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1612,
+            "fn": 14,
+            "alertas": 1612,
+            "ventanas": 12,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 7618,
+            "activo_dias": 317.4166666666667,
+            "alertas_dia_1000_activos": 5078.4982935153585
+          }
+        },
+        "stgcn-t37s-s7": {
+          "sujetos": {
+            "nodos": 18285,
+            "positivos": 14,
+            "prevalencia": 0.0007656549083948592,
+            "roc_auc": 0.8174390329718445,
+            "pr_auc": 0.0023500810320084063,
+            "precision": 0.003908794788273616,
+            "recall": 0.42857142857142855,
+            "f1": 0.0077469335054874125,
+            "tp": 6,
+            "fp": 1529,
+            "fn": 8,
+            "alertas": 1535,
+            "ventanas": 12,
+            "ic95": {
+              "roc_auc": [
+                0.8039106145251396,
+                0.8256216416273715
+              ],
+              "pr_auc": [
+                0.0014930069514955864,
+                0.0034344730916829147
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 7618,
+            "activo_dias": 317.4166666666667,
+            "alertas_dia_1000_activos": 4835.914938304017
+          },
+          "todos": {
+            "nodos": 18285,
+            "positivos": 14,
+            "prevalencia": 0.0007656549083948592,
+            "roc_auc": 0.8174390329718445,
+            "pr_auc": 0.0023500810320084063,
+            "precision": 0.003908794788273616,
+            "recall": 0.42857142857142855,
+            "f1": 0.0077469335054874125,
+            "tp": 6,
+            "fp": 1529,
+            "fn": 8,
+            "alertas": 1535,
+            "ventanas": 12,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 7618,
+            "activo_dias": 317.4166666666667,
+            "alertas_dia_1000_activos": 4835.914938304017
+          }
+        },
+        "stgcn-t37r-s9": {
+          "sujetos": {
+            "nodos": 18285,
+            "positivos": 14,
+            "prevalencia": 0.0007656549083948592,
+            "roc_auc": 0.7558895048359227,
+            "pr_auc": 0.0015499298572862414,
+            "precision": 0.0005377789728421619,
+            "recall": 0.14285714285714285,
+            "f1": 0.0010715242432360033,
+            "tp": 2,
+            "fp": 3717,
+            "fn": 12,
+            "alertas": 3719,
+            "ventanas": 12,
+            "ic95": {
+              "roc_auc": [
+                0.7273447820343462,
+                0.8058053729966563
+              ],
+              "pr_auc": [
+                0.0009568363409651637,
+                0.0024027515651524425
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 7618,
+            "activo_dias": 317.4166666666667,
+            "alertas_dia_1000_activos": 11716.46101338934
+          },
+          "todos": {
+            "nodos": 18285,
+            "positivos": 14,
+            "prevalencia": 0.0007656549083948592,
+            "roc_auc": 0.7558895048359227,
+            "pr_auc": 0.0015499298572862414,
+            "precision": 0.0005377789728421619,
+            "recall": 0.14285714285714285,
+            "f1": 0.0010715242432360033,
+            "tp": 2,
+            "fp": 3717,
+            "fn": 12,
+            "alertas": 3719,
+            "ventanas": 12,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 7618,
+            "activo_dias": 317.4166666666667,
+            "alertas_dia_1000_activos": 11716.46101338934
+          }
+        },
+        "stgcn-t37s-s9": {
+          "sujetos": {
+            "nodos": 18285,
+            "positivos": 14,
+            "prevalencia": 0.0007656549083948592,
+            "roc_auc": 0.7155054457884078,
+            "pr_auc": 0.0019594326438255776,
+            "precision": 0.002776492364645997,
+            "recall": 0.42857142857142855,
+            "f1": 0.005517241379310344,
+            "tp": 6,
+            "fp": 2155,
+            "fn": 8,
+            "alertas": 2161,
+            "ventanas": 12,
+            "ic95": {
+              "roc_auc": [
+                0.45268226304495734,
+                0.8248085916648741
+              ],
+              "pr_auc": [
+                0.0007063309967042715,
+                0.003207454466027809
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 7618,
+            "activo_dias": 317.4166666666667,
+            "alertas_dia_1000_activos": 6808.086111840377
+          },
+          "todos": {
+            "nodos": 18285,
+            "positivos": 14,
+            "prevalencia": 0.0007656549083948592,
+            "roc_auc": 0.7155054457884078,
+            "pr_auc": 0.0019594326438255776,
+            "precision": 0.002776492364645997,
+            "recall": 0.42857142857142855,
+            "f1": 0.005517241379310344,
+            "tp": 6,
+            "fp": 2155,
+            "fn": 8,
+            "alertas": 2161,
+            "ventanas": 12,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 7618,
+            "activo_dias": 317.4166666666667,
+            "alertas_dia_1000_activos": 6808.086111840377
+          }
+        },
+        "stgcn-t37r-s11": {
+          "sujetos": {
+            "nodos": 18285,
+            "positivos": 14,
+            "prevalencia": 0.0007656549083948592,
+            "roc_auc": 0.8083262312642204,
+            "pr_auc": 0.00220340916442003,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1704,
+            "fn": 14,
+            "alertas": 1704,
+            "ventanas": 12,
+            "ic95": {
+              "roc_auc": [
+                0.6969147432878002,
+                0.8565009469696969
+              ],
+              "pr_auc": [
+                0.001012242933140483,
+                0.003418353199950208
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 7618,
+            "activo_dias": 317.4166666666667,
+            "alertas_dia_1000_activos": 5368.338146495143
+          },
+          "todos": {
+            "nodos": 18285,
+            "positivos": 14,
+            "prevalencia": 0.0007656549083948592,
+            "roc_auc": 0.8083262312642204,
+            "pr_auc": 0.00220340916442003,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1704,
+            "fn": 14,
+            "alertas": 1704,
+            "ventanas": 12,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 7618,
+            "activo_dias": 317.4166666666667,
+            "alertas_dia_1000_activos": 5368.338146495143
+          }
+        },
+        "stgcn-t37s-s11": {
+          "sujetos": {
+            "nodos": 18285,
+            "positivos": 14,
+            "prevalencia": 0.0007656549083948592,
+            "roc_auc": 0.7426288341399719,
+            "pr_auc": 0.0016014187271351382,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 889,
+            "fn": 14,
+            "alertas": 889,
+            "ventanas": 12,
+            "ic95": {
+              "roc_auc": [
+                0.5991887789815251,
+                0.8090693936946804
+              ],
+              "pr_auc": [
+                0.0007753377204504749,
+                0.002506300423664771
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 7618,
+            "activo_dias": 317.4166666666667,
+            "alertas_dia_1000_activos": 2800.7351010763978
+          },
+          "todos": {
+            "nodos": 18285,
+            "positivos": 14,
+            "prevalencia": 0.0007656549083948592,
+            "roc_auc": 0.7426288341399719,
+            "pr_auc": 0.0016014187271351382,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 889,
+            "fn": 14,
+            "alertas": 889,
+            "ventanas": 12,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 7618,
+            "activo_dias": 317.4166666666667,
+            "alertas_dia_1000_activos": 2800.7351010763978
+          }
+        },
+        "stgcn-t32c-s9": {
+          "sujetos": {
+            "nodos": 18285,
+            "positivos": 14,
+            "prevalencia": 0.0007656549083948592,
+            "roc_auc": 0.7155054457884078,
+            "pr_auc": 0.0019594326438255776,
+            "precision": 0.002776492364645997,
+            "recall": 0.42857142857142855,
+            "f1": 0.005517241379310344,
+            "tp": 6,
+            "fp": 2155,
+            "fn": 8,
+            "alertas": 2161,
+            "ventanas": 12,
+            "ic95": {
+              "roc_auc": [
+                0.45268226304495734,
+                0.8248085916648741
+              ],
+              "pr_auc": [
+                0.0007063309967042715,
+                0.003207454466027809
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 7618,
+            "activo_dias": 317.4166666666667,
+            "alertas_dia_1000_activos": 6808.086111840377
+          },
+          "todos": {
+            "nodos": 18285,
+            "positivos": 14,
+            "prevalencia": 0.0007656549083948592,
+            "roc_auc": 0.7155054457884078,
+            "pr_auc": 0.0019594326438255776,
+            "precision": 0.002776492364645997,
+            "recall": 0.42857142857142855,
+            "f1": 0.005517241379310344,
+            "tp": 6,
+            "fp": 2155,
+            "fn": 8,
+            "alertas": 2161,
+            "ventanas": 12,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 7618,
+            "activo_dias": 317.4166666666667,
+            "alertas_dia_1000_activos": 6808.086111840377
+          }
+        },
+        "baseline": {
+          "sujetos": {
+            "nodos": 18285,
+            "positivos": 14,
+            "prevalencia": 0.0007656549083948592,
+            "roc_auc": 0.9572663940514633,
+            "pr_auc": 0.011428821215701363,
+            "precision": 0.0009496032015193651,
+            "recall": 1.0,
+            "f1": 0.0018974046215355428,
+            "tp": 14,
+            "fp": 14729,
+            "fn": 0,
+            "alertas": 14743,
+            "ventanas": 12,
+            "ic95": {
+              "roc_auc": [
+                0.9435220415849955,
+                0.9659990530303031
+              ],
+              "pr_auc": [
+                0.007237952313895478,
+                0.016408533765449835
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 7618,
+            "activo_dias": 317.4166666666667,
+            "alertas_dia_1000_activos": 46446.8364400105
+          },
+          "todos": {
+            "nodos": 18285,
+            "positivos": 14,
+            "prevalencia": 0.0007656549083948592,
+            "roc_auc": 0.9572663940514633,
+            "pr_auc": 0.011428821215701363,
+            "precision": 0.0009496032015193651,
+            "recall": 1.0,
+            "f1": 0.0018974046215355428,
+            "tp": 14,
+            "fp": 14729,
+            "fn": 0,
+            "alertas": 14743,
+            "ventanas": 12,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 7618,
+            "activo_dias": 317.4166666666667,
+            "alertas_dia_1000_activos": 46446.8364400105
+          }
+        }
+      }
+    },
+    "ton-iot-val": {
+      "datasets": [
+        "ton-iot-val"
+      ],
+      "pilar": "network",
+      "resultados": {
+        "stgcn-t37r-s7": {
+          "sujetos": {
+            "nodos": 137,
+            "positivos": 18,
+            "prevalencia": 0.13138686131386862,
+            "roc_auc": 0.8015873015873016,
+            "pr_auc": 0.5781161558914676,
+            "precision": 0.6666666666666666,
+            "recall": 0.2222222222222222,
+            "f1": 0.3333333333333333,
+            "tp": 4,
+            "fp": 2,
+            "fn": 14,
+            "alertas": 6,
+            "ventanas": 2,
+            "ic95": {
+              "roc_auc": [
+                0.7443037974683544,
+                0.85
+              ],
+              "pr_auc": [
+                0.5120249487354751,
+                0.6668819405232449
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 102,
+            "activo_dias": 0.7083333333333334,
+            "alertas_dia_1000_activos": 8470.588235294117
+          },
+          "todos": {
+            "nodos": 137,
+            "positivos": 18,
+            "prevalencia": 0.13138686131386862,
+            "roc_auc": 0.8015873015873016,
+            "pr_auc": 0.5781161558914676,
+            "precision": 0.6666666666666666,
+            "recall": 0.2222222222222222,
+            "f1": 0.3333333333333333,
+            "tp": 4,
+            "fp": 2,
+            "fn": 14,
+            "alertas": 6,
+            "ventanas": 2,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 102,
+            "activo_dias": 0.7083333333333334,
+            "alertas_dia_1000_activos": 8470.588235294117
+          }
+        },
+        "stgcn-t37s-s7": {
+          "sujetos": {
+            "nodos": 137,
+            "positivos": 18,
+            "prevalencia": 0.13138686131386862,
+            "roc_auc": 0.9654528478057889,
+            "pr_auc": 0.8160183032729436,
+            "precision": 0.8181818181818182,
+            "recall": 0.5,
+            "f1": 0.6206896551724137,
+            "tp": 9,
+            "fp": 2,
+            "fn": 9,
+            "alertas": 11,
+            "ventanas": 2,
+            "ic95": {
+              "roc_auc": [
+                0.9620253164556961,
+                0.975
+              ],
+              "pr_auc": [
+                0.7605860805860807,
+                0.8993055555555556
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 102,
+            "activo_dias": 0.7083333333333334,
+            "alertas_dia_1000_activos": 15529.411764705883
+          },
+          "todos": {
+            "nodos": 137,
+            "positivos": 18,
+            "prevalencia": 0.13138686131386862,
+            "roc_auc": 0.9654528478057889,
+            "pr_auc": 0.8160183032729436,
+            "precision": 0.8181818181818182,
+            "recall": 0.5,
+            "f1": 0.6206896551724137,
+            "tp": 9,
+            "fp": 2,
+            "fn": 9,
+            "alertas": 11,
+            "ventanas": 2,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 102,
+            "activo_dias": 0.7083333333333334,
+            "alertas_dia_1000_activos": 15529.411764705883
+          }
+        },
+        "stgcn-t37r-s9": {
+          "sujetos": {
+            "nodos": 137,
+            "positivos": 18,
+            "prevalencia": 0.13138686131386862,
+            "roc_auc": 0.6111111111111112,
+            "pr_auc": 0.4303648678108887,
+            "precision": 0.12962962962962962,
+            "recall": 0.3888888888888889,
+            "f1": 0.19444444444444445,
+            "tp": 7,
+            "fp": 47,
+            "fn": 11,
+            "alertas": 54,
+            "ventanas": 2,
+            "ic95": {
+              "roc_auc": [
+                0.4708860759493671,
+                0.8281250000000001
+              ],
+              "pr_auc": [
+                0.31394430804554263,
+                0.734472049689441
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 102,
+            "activo_dias": 0.7083333333333334,
+            "alertas_dia_1000_activos": 76235.29411764706
+          },
+          "todos": {
+            "nodos": 137,
+            "positivos": 18,
+            "prevalencia": 0.13138686131386862,
+            "roc_auc": 0.6111111111111112,
+            "pr_auc": 0.4303648678108887,
+            "precision": 0.12962962962962962,
+            "recall": 0.3888888888888889,
+            "f1": 0.19444444444444445,
+            "tp": 7,
+            "fp": 47,
+            "fn": 11,
+            "alertas": 54,
+            "ventanas": 2,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 102,
+            "activo_dias": 0.7083333333333334,
+            "alertas_dia_1000_activos": 76235.29411764706
+          }
+        },
+        "stgcn-t37s-s9": {
+          "sujetos": {
+            "nodos": 137,
+            "positivos": 18,
+            "prevalencia": 0.13138686131386862,
+            "roc_auc": 0.7268907563025211,
+            "pr_auc": 0.6015530880457416,
+            "precision": 0.7272727272727273,
+            "recall": 0.4444444444444444,
+            "f1": 0.5517241379310345,
+            "tp": 8,
+            "fp": 3,
+            "fn": 10,
+            "alertas": 11,
+            "ventanas": 2,
+            "ic95": {
+              "roc_auc": [
+                0.6746835443037974,
+                0.884375
+              ],
+              "pr_auc": [
+                0.5791027581538031,
+                0.7125446428571429
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 102,
+            "activo_dias": 0.7083333333333334,
+            "alertas_dia_1000_activos": 15529.411764705883
+          },
+          "todos": {
+            "nodos": 137,
+            "positivos": 18,
+            "prevalencia": 0.13138686131386862,
+            "roc_auc": 0.7268907563025211,
+            "pr_auc": 0.6015530880457416,
+            "precision": 0.7272727272727273,
+            "recall": 0.4444444444444444,
+            "f1": 0.5517241379310345,
+            "tp": 8,
+            "fp": 3,
+            "fn": 10,
+            "alertas": 11,
+            "ventanas": 2,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 102,
+            "activo_dias": 0.7083333333333334,
+            "alertas_dia_1000_activos": 15529.411764705883
+          }
+        },
+        "stgcn-t37r-s11": {
+          "sujetos": {
+            "nodos": 137,
+            "positivos": 18,
+            "prevalencia": 0.13138686131386862,
+            "roc_auc": 0.9472455648926237,
+            "pr_auc": 0.7442900365267463,
+            "precision": 0.8571428571428571,
+            "recall": 0.3333333333333333,
+            "f1": 0.48,
+            "tp": 6,
+            "fp": 1,
+            "fn": 12,
+            "alertas": 7,
+            "ventanas": 2,
+            "ic95": {
+              "roc_auc": [
+                0.929113924050633,
+                0.953125
+              ],
+              "pr_auc": [
+                0.6635496867473611,
+                0.7938311688311688
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 102,
+            "activo_dias": 0.7083333333333334,
+            "alertas_dia_1000_activos": 9882.352941176468
+          },
+          "todos": {
+            "nodos": 137,
+            "positivos": 18,
+            "prevalencia": 0.13138686131386862,
+            "roc_auc": 0.9472455648926237,
+            "pr_auc": 0.7442900365267463,
+            "precision": 0.8571428571428571,
+            "recall": 0.3333333333333333,
+            "f1": 0.48,
+            "tp": 6,
+            "fp": 1,
+            "fn": 12,
+            "alertas": 7,
+            "ventanas": 2,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 102,
+            "activo_dias": 0.7083333333333334,
+            "alertas_dia_1000_activos": 9882.352941176468
+          }
+        },
+        "stgcn-t37s-s11": {
+          "sujetos": {
+            "nodos": 137,
+            "positivos": 18,
+            "prevalencia": 0.13138686131386862,
+            "roc_auc": 0.700280112044818,
+            "pr_auc": 0.4368623905721105,
+            "precision": 0.75,
+            "recall": 0.16666666666666666,
+            "f1": 0.27272727272727276,
+            "tp": 3,
+            "fp": 1,
+            "fn": 15,
+            "alertas": 4,
+            "ventanas": 2,
+            "ic95": {
+              "roc_auc": [
+                0.5734177215189873,
+                0.8687499999999999
+              ],
+              "pr_auc": [
+                0.29123371252403507,
+                0.6654220779220779
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 102,
+            "activo_dias": 0.7083333333333334,
+            "alertas_dia_1000_activos": 5647.058823529411
+          },
+          "todos": {
+            "nodos": 137,
+            "positivos": 18,
+            "prevalencia": 0.13138686131386862,
+            "roc_auc": 0.700280112044818,
+            "pr_auc": 0.4368623905721105,
+            "precision": 0.75,
+            "recall": 0.16666666666666666,
+            "f1": 0.27272727272727276,
+            "tp": 3,
+            "fp": 1,
+            "fn": 15,
+            "alertas": 4,
+            "ventanas": 2,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 102,
+            "activo_dias": 0.7083333333333334,
+            "alertas_dia_1000_activos": 5647.058823529411
+          }
+        },
+        "stgcn-t32c-s9": {
+          "sujetos": {
+            "nodos": 137,
+            "positivos": 18,
+            "prevalencia": 0.13138686131386862,
+            "roc_auc": 0.7268907563025211,
+            "pr_auc": 0.6015530880457416,
+            "precision": 0.7272727272727273,
+            "recall": 0.4444444444444444,
+            "f1": 0.5517241379310345,
+            "tp": 8,
+            "fp": 3,
+            "fn": 10,
+            "alertas": 11,
+            "ventanas": 2,
+            "ic95": {
+              "roc_auc": [
+                0.6746835443037974,
+                0.884375
+              ],
+              "pr_auc": [
+                0.5791027581538031,
+                0.7125446428571429
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 102,
+            "activo_dias": 0.7083333333333334,
+            "alertas_dia_1000_activos": 15529.411764705883
+          },
+          "todos": {
+            "nodos": 137,
+            "positivos": 18,
+            "prevalencia": 0.13138686131386862,
+            "roc_auc": 0.7268907563025211,
+            "pr_auc": 0.6015530880457416,
+            "precision": 0.7272727272727273,
+            "recall": 0.4444444444444444,
+            "f1": 0.5517241379310345,
+            "tp": 8,
+            "fp": 3,
+            "fn": 10,
+            "alertas": 11,
+            "ventanas": 2,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 102,
+            "activo_dias": 0.7083333333333334,
+            "alertas_dia_1000_activos": 15529.411764705883
+          }
+        },
+        "baseline": {
+          "sujetos": {
+            "nodos": 137,
+            "positivos": 18,
+            "prevalencia": 0.13138686131386862,
+            "roc_auc": 0.619281045751634,
+            "pr_auc": 0.35773096742967675,
+            "precision": 0.1111111111111111,
+            "recall": 0.4444444444444444,
+            "f1": 0.17777777777777776,
+            "tp": 8,
+            "fp": 64,
+            "fn": 10,
+            "alertas": 72,
+            "ventanas": 2,
+            "ic95": {
+              "roc_auc": [
+                0.5284810126582278,
+                0.8031250000000001
+              ],
+              "pr_auc": [
+                0.32027162114667906,
+                0.5601674641148325
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 102,
+            "activo_dias": 0.7083333333333334,
+            "alertas_dia_1000_activos": 101647.05882352941
+          },
+          "todos": {
+            "nodos": 137,
+            "positivos": 18,
+            "prevalencia": 0.13138686131386862,
+            "roc_auc": 0.619281045751634,
+            "pr_auc": 0.35773096742967675,
+            "precision": 0.1111111111111111,
+            "recall": 0.4444444444444444,
+            "f1": 0.17777777777777776,
+            "tp": 8,
+            "fp": 64,
+            "fn": 10,
+            "alertas": 72,
+            "ventanas": 2,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 102,
+            "activo_dias": 0.7083333333333334,
+            "alertas_dia_1000_activos": 101647.05882352941
+          }
+        }
+      }
+    },
+    "lanl-val": {
+      "datasets": [
+        "lanl-auth-val",
+        "lanl-proc-val",
+        "lanl-flows-val"
+      ],
+      "pilar": "identity",
+      "resultados": {
+        "stgcn-t37r-s7": {
+          "sujetos": {
+            "nodos": 667274,
+            "positivos": 269,
+            "prevalencia": 0.00040313274606833174,
+            "roc_auc": 0.8937205957196053,
+            "pr_auc": 0.003146213123206621,
+            "precision": 0.003340936844773162,
+            "recall": 0.5390334572490706,
+            "f1": 0.006640714449278681,
+            "tp": 145,
+            "fp": 43256,
+            "fn": 124,
+            "alertas": 43401,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": [
+                0.8764455633293341,
+                0.9100402146913529
+              ],
+              "pr_auc": [
+                0.002429193812126089,
+                0.004156663113168657
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 34983,
+            "activo_dias": 16276.8125,
+            "alertas_dia_1000_activos": 2666.4311578203656
+          },
+          "todos": {
+            "nodos": 695556,
+            "positivos": 269,
+            "prevalencia": 0.0003867409669386793,
+            "roc_auc": 0.884939742168358,
+            "pr_auc": 0.0025732361842399016,
+            "precision": 0.0027321374736207415,
+            "recall": 0.5390334572490706,
+            "f1": 0.0054367184717196895,
+            "tp": 145,
+            "fp": 52927,
+            "fn": 124,
+            "alertas": 53072,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 37068,
+            "activo_dias": 17246.916666666668,
+            "alertas_dia_1000_activos": 3077.18770988051
+          }
+        },
+        "stgcn-t37s-s7": {
+          "sujetos": {
+            "nodos": 667274,
+            "positivos": 269,
+            "prevalencia": 0.00040313274606833174,
+            "roc_auc": 0.8748572775896158,
+            "pr_auc": 0.0043003134133886576,
+            "precision": 0.0041674611173153926,
+            "recall": 0.5687732342007435,
+            "f1": 0.008274295603266455,
+            "tp": 153,
+            "fp": 36560,
+            "fn": 116,
+            "alertas": 36713,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": [
+                0.8562589344729147,
+                0.8905822206877443
+              ],
+              "pr_auc": [
+                0.003471520489805857,
+                0.005419373165144925
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 34983,
+            "activo_dias": 16276.8125,
+            "alertas_dia_1000_activos": 2255.539897630448
+          },
+          "todos": {
+            "nodos": 695556,
+            "positivos": 269,
+            "prevalencia": 0.0003867409669386793,
+            "roc_auc": 0.8689492685919975,
+            "pr_auc": 0.003934353329856672,
+            "precision": 0.0034085592710584355,
+            "recall": 0.5687732342007435,
+            "f1": 0.006776508105235185,
+            "tp": 153,
+            "fp": 44734,
+            "fn": 116,
+            "alertas": 44887,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 37068,
+            "activo_dias": 17246.916666666668,
+            "alertas_dia_1000_activos": 2602.610128380435
+          }
+        },
+        "stgcn-t37r-s9": {
+          "sujetos": {
+            "nodos": 667274,
+            "positivos": 269,
+            "prevalencia": 0.00040313274606833174,
+            "roc_auc": 0.9242756828790429,
+            "pr_auc": 0.004589344376759943,
+            "precision": 0.005513116171807437,
+            "recall": 0.5687732342007435,
+            "f1": 0.010920381142714394,
+            "tp": 153,
+            "fp": 27599,
+            "fn": 116,
+            "alertas": 27752,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": [
+                0.9075231208309863,
+                0.9391958777518264
+              ],
+              "pr_auc": [
+                0.003537363940310694,
+                0.005805781158546335
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 34983,
+            "activo_dias": 16276.8125,
+            "alertas_dia_1000_activos": 1705.002131099071
+          },
+          "todos": {
+            "nodos": 695556,
+            "positivos": 269,
+            "prevalencia": 0.0003867409669386793,
+            "roc_auc": 0.923682490121768,
+            "pr_auc": 0.004460461352764903,
+            "precision": 0.005360896986685354,
+            "recall": 0.5687732342007435,
+            "f1": 0.010621680724773506,
+            "tp": 153,
+            "fp": 28387,
+            "fn": 116,
+            "alertas": 28540,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 37068,
+            "activo_dias": 17246.916666666668,
+            "alertas_dia_1000_activos": 1654.7885370815072
+          }
+        },
+        "stgcn-t37s-s9": {
+          "sujetos": {
+            "nodos": 667274,
+            "positivos": 269,
+            "prevalencia": 0.00040313274606833174,
+            "roc_auc": 0.833613819239524,
+            "pr_auc": 0.005092290479803173,
+            "precision": 0.0034890880481630976,
+            "recall": 0.379182156133829,
+            "f1": 0.006914551062603803,
+            "tp": 102,
+            "fp": 29132,
+            "fn": 167,
+            "alertas": 29234,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": [
+                0.7981304564624078,
+                0.8589872536897133
+              ],
+              "pr_auc": [
+                0.0038904782420468025,
+                0.0065653007224991435
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 34983,
+            "activo_dias": 16276.8125,
+            "alertas_dia_1000_activos": 1796.0518989820641
+          },
+          "todos": {
+            "nodos": 695556,
+            "positivos": 269,
+            "prevalencia": 0.0003867409669386793,
+            "roc_auc": 0.835821703388694,
+            "pr_auc": 0.005062620587149704,
+            "precision": 0.0034658511722731908,
+            "recall": 0.379182156133829,
+            "f1": 0.0068689181453921,
+            "tp": 102,
+            "fp": 29328,
+            "fn": 167,
+            "alertas": 29430,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 37068,
+            "activo_dias": 17246.916666666668,
+            "alertas_dia_1000_activos": 1706.3919637809654
+          }
+        },
+        "stgcn-t37r-s11": {
+          "sujetos": {
+            "nodos": 667274,
+            "positivos": 269,
+            "prevalencia": 0.00040313274606833174,
+            "roc_auc": 0.8957199509353093,
+            "pr_auc": 0.003617879448899178,
+            "precision": 0.004209994527007115,
+            "recall": 0.37174721189591076,
+            "f1": 0.00832570144034635,
+            "tp": 100,
+            "fp": 23653,
+            "fn": 169,
+            "alertas": 23753,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": [
+                0.8807812422767735,
+                0.90967448254958
+              ],
+              "pr_auc": [
+                0.0028850190103932513,
+                0.004558524468974253
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 34983,
+            "activo_dias": 16276.8125,
+            "alertas_dia_1000_activos": 1459.3152068318045
+          },
+          "todos": {
+            "nodos": 695556,
+            "positivos": 269,
+            "prevalencia": 0.0003867409669386793,
+            "roc_auc": 0.8854639593802999,
+            "pr_auc": 0.002862845543240769,
+            "precision": 0.0030428432327166506,
+            "recall": 0.37174721189591076,
+            "f1": 0.006036278030966106,
+            "tp": 100,
+            "fp": 32764,
+            "fn": 169,
+            "alertas": 32864,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 37068,
+            "activo_dias": 17246.916666666668,
+            "alertas_dia_1000_activos": 1905.5000169112352
+          }
+        },
+        "stgcn-t37s-s11": {
+          "sujetos": {
+            "nodos": 667274,
+            "positivos": 269,
+            "prevalencia": 0.00040313274606833174,
+            "roc_auc": 0.8797035959640818,
+            "pr_auc": 0.008638690326012647,
+            "precision": 0.009754936949797764,
+            "recall": 0.3048327137546468,
+            "f1": 0.018904899135446684,
+            "tp": 82,
+            "fp": 8324,
+            "fn": 187,
+            "alertas": 8406,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": [
+                0.8514647364140541,
+                0.9020213308440961
+              ],
+              "pr_auc": [
+                0.006211219626006475,
+                0.012166710092195134
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 34983,
+            "activo_dias": 16276.8125,
+            "alertas_dia_1000_activos": 516.4401813930092
+          },
+          "todos": {
+            "nodos": 695556,
+            "positivos": 269,
+            "prevalencia": 0.0003867409669386793,
+            "roc_auc": 0.8801463163004073,
+            "pr_auc": 0.008505029848349626,
+            "precision": 0.009552656104380242,
+            "recall": 0.3048327137546468,
+            "f1": 0.018524793855190333,
+            "tp": 82,
+            "fp": 8502,
+            "fn": 187,
+            "alertas": 8584,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 37068,
+            "activo_dias": 17246.916666666668,
+            "alertas_dia_1000_activos": 497.71215144736016
+          }
+        },
+        "stgcn-t32c-s9": {
+          "sujetos": {
+            "nodos": 667274,
+            "positivos": 269,
+            "prevalencia": 0.00040313274606833174,
+            "roc_auc": 0.833613819239524,
+            "pr_auc": 0.005092290479803173,
+            "precision": 0.0034890880481630976,
+            "recall": 0.379182156133829,
+            "f1": 0.006914551062603803,
+            "tp": 102,
+            "fp": 29132,
+            "fn": 167,
+            "alertas": 29234,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": [
+                0.7981304564624078,
+                0.8589872536897133
+              ],
+              "pr_auc": [
+                0.0038904782420468025,
+                0.0065653007224991435
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 34983,
+            "activo_dias": 16276.8125,
+            "alertas_dia_1000_activos": 1796.0518989820641
+          },
+          "todos": {
+            "nodos": 695556,
+            "positivos": 269,
+            "prevalencia": 0.0003867409669386793,
+            "roc_auc": 0.835821703388694,
+            "pr_auc": 0.005062620587149704,
+            "precision": 0.0034658511722731908,
+            "recall": 0.379182156133829,
+            "f1": 0.0068689181453921,
+            "tp": 102,
+            "fp": 29328,
+            "fn": 167,
+            "alertas": 29430,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 37068,
+            "activo_dias": 17246.916666666668,
+            "alertas_dia_1000_activos": 1706.3919637809654
+          }
+        },
+        "baseline": {
+          "sujetos": {
+            "nodos": 667274,
+            "positivos": 269,
+            "prevalencia": 0.00040313274606833174,
+            "roc_auc": 0.8209896878820987,
+            "pr_auc": 0.0015900896010040675,
+            "precision": 0.001177902292679435,
+            "recall": 0.6728624535315985,
+            "f1": 0.002351687758230907,
+            "tp": 181,
+            "fp": 153482,
+            "fn": 88,
+            "alertas": 153663,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": [
+                0.796806120066531,
+                0.8424565648636051
+              ],
+              "pr_auc": [
+                0.0011673447020322152,
+                0.0021349837424098394
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 34983,
+            "activo_dias": 16276.8125,
+            "alertas_dia_1000_activos": 9440.607612823456
+          },
+          "todos": {
+            "nodos": 695556,
+            "positivos": 269,
+            "prevalencia": 0.0003867409669386793,
+            "roc_auc": 0.8146589333602621,
+            "pr_auc": 0.0013806182654623423,
+            "precision": 0.0010937084572063907,
+            "recall": 0.6728624535315985,
+            "f1": 0.0021838671340061898,
+            "tp": 181,
+            "fp": 165311,
+            "fn": 88,
+            "alertas": 165492,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 37068,
+            "activo_dias": 17246.916666666668,
+            "alertas_dia_1000_activos": 9595.454259940181
+          }
+        }
+      }
+    },
+    "csic-val": {
+      "datasets": [
+        "csic-val"
+      ],
+      "pilar": "appdb",
+      "resultados": {
+        "stgcn-t37r-s7": {
+          "sujetos": {
+            "nodos": 96,
+            "positivos": 12,
+            "prevalencia": 0.125,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "pr_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 16,
+            "activo_dias": 0.3333333333333333,
+            "alertas_dia_1000_activos": 36000.0
+          },
+          "todos": {
+            "nodos": 1404,
+            "positivos": 12,
+            "prevalencia": 0.008547008547008548,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 809,
+            "activo_dias": 16.854166666666668,
+            "alertas_dia_1000_activos": 711.9901112484548
+          }
+        },
+        "stgcn-t37s-s7": {
+          "sujetos": {
+            "nodos": 96,
+            "positivos": 12,
+            "prevalencia": 0.125,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 0.15584415584415584,
+            "recall": 1.0,
+            "f1": 0.2696629213483146,
+            "tp": 12,
+            "fp": 65,
+            "fn": 0,
+            "alertas": 77,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "pr_auc": [
+                1.0,
+                1.0
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 16,
+            "activo_dias": 0.3333333333333333,
+            "alertas_dia_1000_activos": 231000.0
+          },
+          "todos": {
+            "nodos": 1404,
+            "positivos": 12,
+            "prevalencia": 0.008547008547008548,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 0.15584415584415584,
+            "recall": 1.0,
+            "f1": 0.2696629213483146,
+            "tp": 12,
+            "fp": 65,
+            "fn": 0,
+            "alertas": 77,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 809,
+            "activo_dias": 16.854166666666668,
+            "alertas_dia_1000_activos": 4568.603213844252
+          }
+        },
+        "stgcn-t37r-s9": {
+          "sujetos": {
+            "nodos": 96,
+            "positivos": 12,
+            "prevalencia": 0.125,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "pr_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 16,
+            "activo_dias": 0.3333333333333333,
+            "alertas_dia_1000_activos": 36000.0
+          },
+          "todos": {
+            "nodos": 1404,
+            "positivos": 12,
+            "prevalencia": 0.008547008547008548,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 809,
+            "activo_dias": 16.854166666666668,
+            "alertas_dia_1000_activos": 711.9901112484548
+          }
+        },
+        "stgcn-t37s-s9": {
+          "sujetos": {
+            "nodos": 96,
+            "positivos": 12,
+            "prevalencia": 0.125,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "pr_auc": [
+                1.0,
+                1.0
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 16,
+            "activo_dias": 0.3333333333333333,
+            "alertas_dia_1000_activos": 36000.0
+          },
+          "todos": {
+            "nodos": 1404,
+            "positivos": 12,
+            "prevalencia": 0.008547008547008548,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 809,
+            "activo_dias": 16.854166666666668,
+            "alertas_dia_1000_activos": 711.9901112484548
+          }
+        },
+        "stgcn-t37r-s11": {
+          "sujetos": {
+            "nodos": 96,
+            "positivos": 12,
+            "prevalencia": 0.125,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "pr_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 16,
+            "activo_dias": 0.3333333333333333,
+            "alertas_dia_1000_activos": 36000.0
+          },
+          "todos": {
+            "nodos": 1404,
+            "positivos": 12,
+            "prevalencia": 0.008547008547008548,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 809,
+            "activo_dias": 16.854166666666668,
+            "alertas_dia_1000_activos": 711.9901112484548
+          }
+        },
+        "stgcn-t37s-s11": {
+          "sujetos": {
+            "nodos": 96,
+            "positivos": 12,
+            "prevalencia": 0.125,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "pr_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 16,
+            "activo_dias": 0.3333333333333333,
+            "alertas_dia_1000_activos": 36000.0
+          },
+          "todos": {
+            "nodos": 1404,
+            "positivos": 12,
+            "prevalencia": 0.008547008547008548,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 809,
+            "activo_dias": 16.854166666666668,
+            "alertas_dia_1000_activos": 711.9901112484548
+          }
+        },
+        "stgcn-t32c-s9": {
+          "sujetos": {
+            "nodos": 96,
+            "positivos": 12,
+            "prevalencia": 0.125,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "pr_auc": [
+                1.0,
+                1.0
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 16,
+            "activo_dias": 0.3333333333333333,
+            "alertas_dia_1000_activos": 36000.0
+          },
+          "todos": {
+            "nodos": 1404,
+            "positivos": 12,
+            "prevalencia": 0.008547008547008548,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 809,
+            "activo_dias": 16.854166666666668,
+            "alertas_dia_1000_activos": 711.9901112484548
+          }
+        },
+        "baseline": {
+          "sujetos": {
+            "nodos": 96,
+            "positivos": 12,
+            "prevalencia": 0.125,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "pr_auc": [
+                1.0,
+                1.0
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 16,
+            "activo_dias": 0.3333333333333333,
+            "alertas_dia_1000_activos": 36000.0
+          },
+          "todos": {
+            "nodos": 1404,
+            "positivos": 12,
+            "prevalencia": 0.008547008547008548,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 0.010416666666666666,
+            "recall": 1.0,
+            "f1": 0.020618556701030924,
+            "tp": 12,
+            "fp": 1140,
+            "fn": 0,
+            "alertas": 1152,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 809,
+            "activo_dias": 16.854166666666668,
+            "alertas_dia_1000_activos": 68351.05067985167
+          }
+        }
+      }
+    }
+  },
+  "por_pilar": {
+    "appdb": {
+      "unidades": [
+        "csic-val"
+      ],
+      "resultados": {
+        "stgcn-t37r-s7": {
+          "sujetos": {
+            "nodos": 96,
+            "positivos": 12,
+            "prevalencia": 0.125,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "pr_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 16,
+            "activo_dias": 0.3333333333333333,
+            "alertas_dia_1000_activos": 36000.0
+          },
+          "todos": {
+            "nodos": 1404,
+            "positivos": 12,
+            "prevalencia": 0.008547008547008548,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 809,
+            "activo_dias": 16.854166666666668,
+            "alertas_dia_1000_activos": 711.9901112484548
+          }
+        },
+        "stgcn-t37s-s7": {
+          "sujetos": {
+            "nodos": 96,
+            "positivos": 12,
+            "prevalencia": 0.125,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 0.15584415584415584,
+            "recall": 1.0,
+            "f1": 0.2696629213483146,
+            "tp": 12,
+            "fp": 65,
+            "fn": 0,
+            "alertas": 77,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "pr_auc": [
+                1.0,
+                1.0
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 16,
+            "activo_dias": 0.3333333333333333,
+            "alertas_dia_1000_activos": 231000.0
+          },
+          "todos": {
+            "nodos": 1404,
+            "positivos": 12,
+            "prevalencia": 0.008547008547008548,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 0.15584415584415584,
+            "recall": 1.0,
+            "f1": 0.2696629213483146,
+            "tp": 12,
+            "fp": 65,
+            "fn": 0,
+            "alertas": 77,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 809,
+            "activo_dias": 16.854166666666668,
+            "alertas_dia_1000_activos": 4568.603213844252
+          }
+        },
+        "stgcn-t37r-s9": {
+          "sujetos": {
+            "nodos": 96,
+            "positivos": 12,
+            "prevalencia": 0.125,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "pr_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 16,
+            "activo_dias": 0.3333333333333333,
+            "alertas_dia_1000_activos": 36000.0
+          },
+          "todos": {
+            "nodos": 1404,
+            "positivos": 12,
+            "prevalencia": 0.008547008547008548,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 809,
+            "activo_dias": 16.854166666666668,
+            "alertas_dia_1000_activos": 711.9901112484548
+          }
+        },
+        "stgcn-t37s-s9": {
+          "sujetos": {
+            "nodos": 96,
+            "positivos": 12,
+            "prevalencia": 0.125,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "pr_auc": [
+                1.0,
+                1.0
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 16,
+            "activo_dias": 0.3333333333333333,
+            "alertas_dia_1000_activos": 36000.0
+          },
+          "todos": {
+            "nodos": 1404,
+            "positivos": 12,
+            "prevalencia": 0.008547008547008548,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 809,
+            "activo_dias": 16.854166666666668,
+            "alertas_dia_1000_activos": 711.9901112484548
+          }
+        },
+        "stgcn-t37r-s11": {
+          "sujetos": {
+            "nodos": 96,
+            "positivos": 12,
+            "prevalencia": 0.125,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "pr_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 16,
+            "activo_dias": 0.3333333333333333,
+            "alertas_dia_1000_activos": 36000.0
+          },
+          "todos": {
+            "nodos": 1404,
+            "positivos": 12,
+            "prevalencia": 0.008547008547008548,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 809,
+            "activo_dias": 16.854166666666668,
+            "alertas_dia_1000_activos": 711.9901112484548
+          }
+        },
+        "stgcn-t37s-s11": {
+          "sujetos": {
+            "nodos": 96,
+            "positivos": 12,
+            "prevalencia": 0.125,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "pr_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 16,
+            "activo_dias": 0.3333333333333333,
+            "alertas_dia_1000_activos": 36000.0
+          },
+          "todos": {
+            "nodos": 1404,
+            "positivos": 12,
+            "prevalencia": 0.008547008547008548,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 809,
+            "activo_dias": 16.854166666666668,
+            "alertas_dia_1000_activos": 711.9901112484548
+          }
+        },
+        "stgcn-t32c-s9": {
+          "sujetos": {
+            "nodos": 96,
+            "positivos": 12,
+            "prevalencia": 0.125,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "pr_auc": [
+                1.0,
+                1.0
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 16,
+            "activo_dias": 0.3333333333333333,
+            "alertas_dia_1000_activos": 36000.0
+          },
+          "todos": {
+            "nodos": 1404,
+            "positivos": 12,
+            "prevalencia": 0.008547008547008548,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 809,
+            "activo_dias": 16.854166666666668,
+            "alertas_dia_1000_activos": 711.9901112484548
+          }
+        },
+        "baseline": {
+          "sujetos": {
+            "nodos": 96,
+            "positivos": 12,
+            "prevalencia": 0.125,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 12,
+            "fp": 0,
+            "fn": 0,
+            "alertas": 12,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": [
+                0.9999999999999999,
+                1.0
+              ],
+              "pr_auc": [
+                1.0,
+                1.0
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 16,
+            "activo_dias": 0.3333333333333333,
+            "alertas_dia_1000_activos": 36000.0
+          },
+          "todos": {
+            "nodos": 1404,
+            "positivos": 12,
+            "prevalencia": 0.008547008547008548,
+            "roc_auc": 1.0,
+            "pr_auc": 1.0,
+            "precision": 0.010416666666666666,
+            "recall": 1.0,
+            "f1": 0.020618556701030924,
+            "tp": 12,
+            "fp": 1140,
+            "fn": 0,
+            "alertas": 1152,
+            "ventanas": 6,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 809,
+            "activo_dias": 16.854166666666668,
+            "alertas_dia_1000_activos": 68351.05067985167
+          }
+        }
+      }
+    },
+    "identity": {
+      "unidades": [
+        "lanl-val"
+      ],
+      "resultados": {
+        "stgcn-t37r-s7": {
+          "sujetos": {
+            "nodos": 667274,
+            "positivos": 269,
+            "prevalencia": 0.00040313274606833174,
+            "roc_auc": 0.8937205957196053,
+            "pr_auc": 0.003146213123206621,
+            "precision": 0.003340936844773162,
+            "recall": 0.5390334572490706,
+            "f1": 0.006640714449278681,
+            "tp": 145,
+            "fp": 43256,
+            "fn": 124,
+            "alertas": 43401,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": [
+                0.8764455633293341,
+                0.9100402146913529
+              ],
+              "pr_auc": [
+                0.002429193812126089,
+                0.004156663113168657
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 34983,
+            "activo_dias": 16276.8125,
+            "alertas_dia_1000_activos": 2666.4311578203656
+          },
+          "todos": {
+            "nodos": 695556,
+            "positivos": 269,
+            "prevalencia": 0.0003867409669386793,
+            "roc_auc": 0.884939742168358,
+            "pr_auc": 0.0025732361842399016,
+            "precision": 0.0027321374736207415,
+            "recall": 0.5390334572490706,
+            "f1": 0.0054367184717196895,
+            "tp": 145,
+            "fp": 52927,
+            "fn": 124,
+            "alertas": 53072,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 37068,
+            "activo_dias": 17246.916666666668,
+            "alertas_dia_1000_activos": 3077.18770988051
+          }
+        },
+        "stgcn-t37s-s7": {
+          "sujetos": {
+            "nodos": 667274,
+            "positivos": 269,
+            "prevalencia": 0.00040313274606833174,
+            "roc_auc": 0.8748572775896158,
+            "pr_auc": 0.0043003134133886576,
+            "precision": 0.0041674611173153926,
+            "recall": 0.5687732342007435,
+            "f1": 0.008274295603266455,
+            "tp": 153,
+            "fp": 36560,
+            "fn": 116,
+            "alertas": 36713,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": [
+                0.8562589344729147,
+                0.8905822206877443
+              ],
+              "pr_auc": [
+                0.003471520489805857,
+                0.005419373165144925
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 34983,
+            "activo_dias": 16276.8125,
+            "alertas_dia_1000_activos": 2255.539897630448
+          },
+          "todos": {
+            "nodos": 695556,
+            "positivos": 269,
+            "prevalencia": 0.0003867409669386793,
+            "roc_auc": 0.8689492685919975,
+            "pr_auc": 0.003934353329856672,
+            "precision": 0.0034085592710584355,
+            "recall": 0.5687732342007435,
+            "f1": 0.006776508105235185,
+            "tp": 153,
+            "fp": 44734,
+            "fn": 116,
+            "alertas": 44887,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 37068,
+            "activo_dias": 17246.916666666668,
+            "alertas_dia_1000_activos": 2602.610128380435
+          }
+        },
+        "stgcn-t37r-s9": {
+          "sujetos": {
+            "nodos": 667274,
+            "positivos": 269,
+            "prevalencia": 0.00040313274606833174,
+            "roc_auc": 0.9242756828790429,
+            "pr_auc": 0.004589344376759943,
+            "precision": 0.005513116171807437,
+            "recall": 0.5687732342007435,
+            "f1": 0.010920381142714394,
+            "tp": 153,
+            "fp": 27599,
+            "fn": 116,
+            "alertas": 27752,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": [
+                0.9075231208309863,
+                0.9391958777518264
+              ],
+              "pr_auc": [
+                0.003537363940310694,
+                0.005805781158546335
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 34983,
+            "activo_dias": 16276.8125,
+            "alertas_dia_1000_activos": 1705.002131099071
+          },
+          "todos": {
+            "nodos": 695556,
+            "positivos": 269,
+            "prevalencia": 0.0003867409669386793,
+            "roc_auc": 0.923682490121768,
+            "pr_auc": 0.004460461352764903,
+            "precision": 0.005360896986685354,
+            "recall": 0.5687732342007435,
+            "f1": 0.010621680724773506,
+            "tp": 153,
+            "fp": 28387,
+            "fn": 116,
+            "alertas": 28540,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 37068,
+            "activo_dias": 17246.916666666668,
+            "alertas_dia_1000_activos": 1654.7885370815072
+          }
+        },
+        "stgcn-t37s-s9": {
+          "sujetos": {
+            "nodos": 667274,
+            "positivos": 269,
+            "prevalencia": 0.00040313274606833174,
+            "roc_auc": 0.833613819239524,
+            "pr_auc": 0.005092290479803173,
+            "precision": 0.0034890880481630976,
+            "recall": 0.379182156133829,
+            "f1": 0.006914551062603803,
+            "tp": 102,
+            "fp": 29132,
+            "fn": 167,
+            "alertas": 29234,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": [
+                0.7981304564624078,
+                0.8589872536897133
+              ],
+              "pr_auc": [
+                0.0038904782420468025,
+                0.0065653007224991435
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 34983,
+            "activo_dias": 16276.8125,
+            "alertas_dia_1000_activos": 1796.0518989820641
+          },
+          "todos": {
+            "nodos": 695556,
+            "positivos": 269,
+            "prevalencia": 0.0003867409669386793,
+            "roc_auc": 0.835821703388694,
+            "pr_auc": 0.005062620587149704,
+            "precision": 0.0034658511722731908,
+            "recall": 0.379182156133829,
+            "f1": 0.0068689181453921,
+            "tp": 102,
+            "fp": 29328,
+            "fn": 167,
+            "alertas": 29430,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 37068,
+            "activo_dias": 17246.916666666668,
+            "alertas_dia_1000_activos": 1706.3919637809654
+          }
+        },
+        "stgcn-t37r-s11": {
+          "sujetos": {
+            "nodos": 667274,
+            "positivos": 269,
+            "prevalencia": 0.00040313274606833174,
+            "roc_auc": 0.8957199509353093,
+            "pr_auc": 0.003617879448899178,
+            "precision": 0.004209994527007115,
+            "recall": 0.37174721189591076,
+            "f1": 0.00832570144034635,
+            "tp": 100,
+            "fp": 23653,
+            "fn": 169,
+            "alertas": 23753,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": [
+                0.8807812422767735,
+                0.90967448254958
+              ],
+              "pr_auc": [
+                0.0028850190103932513,
+                0.004558524468974253
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 34983,
+            "activo_dias": 16276.8125,
+            "alertas_dia_1000_activos": 1459.3152068318045
+          },
+          "todos": {
+            "nodos": 695556,
+            "positivos": 269,
+            "prevalencia": 0.0003867409669386793,
+            "roc_auc": 0.8854639593802999,
+            "pr_auc": 0.002862845543240769,
+            "precision": 0.0030428432327166506,
+            "recall": 0.37174721189591076,
+            "f1": 0.006036278030966106,
+            "tp": 100,
+            "fp": 32764,
+            "fn": 169,
+            "alertas": 32864,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 37068,
+            "activo_dias": 17246.916666666668,
+            "alertas_dia_1000_activos": 1905.5000169112352
+          }
+        },
+        "stgcn-t37s-s11": {
+          "sujetos": {
+            "nodos": 667274,
+            "positivos": 269,
+            "prevalencia": 0.00040313274606833174,
+            "roc_auc": 0.8797035959640818,
+            "pr_auc": 0.008638690326012647,
+            "precision": 0.009754936949797764,
+            "recall": 0.3048327137546468,
+            "f1": 0.018904899135446684,
+            "tp": 82,
+            "fp": 8324,
+            "fn": 187,
+            "alertas": 8406,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": [
+                0.8514647364140541,
+                0.9020213308440961
+              ],
+              "pr_auc": [
+                0.006211219626006475,
+                0.012166710092195134
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 34983,
+            "activo_dias": 16276.8125,
+            "alertas_dia_1000_activos": 516.4401813930092
+          },
+          "todos": {
+            "nodos": 695556,
+            "positivos": 269,
+            "prevalencia": 0.0003867409669386793,
+            "roc_auc": 0.8801463163004073,
+            "pr_auc": 0.008505029848349626,
+            "precision": 0.009552656104380242,
+            "recall": 0.3048327137546468,
+            "f1": 0.018524793855190333,
+            "tp": 82,
+            "fp": 8502,
+            "fn": 187,
+            "alertas": 8584,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 37068,
+            "activo_dias": 17246.916666666668,
+            "alertas_dia_1000_activos": 497.71215144736016
+          }
+        },
+        "stgcn-t32c-s9": {
+          "sujetos": {
+            "nodos": 667274,
+            "positivos": 269,
+            "prevalencia": 0.00040313274606833174,
+            "roc_auc": 0.833613819239524,
+            "pr_auc": 0.005092290479803173,
+            "precision": 0.0034890880481630976,
+            "recall": 0.379182156133829,
+            "f1": 0.006914551062603803,
+            "tp": 102,
+            "fp": 29132,
+            "fn": 167,
+            "alertas": 29234,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": [
+                0.7981304564624078,
+                0.8589872536897133
+              ],
+              "pr_auc": [
+                0.0038904782420468025,
+                0.0065653007224991435
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 34983,
+            "activo_dias": 16276.8125,
+            "alertas_dia_1000_activos": 1796.0518989820641
+          },
+          "todos": {
+            "nodos": 695556,
+            "positivos": 269,
+            "prevalencia": 0.0003867409669386793,
+            "roc_auc": 0.835821703388694,
+            "pr_auc": 0.005062620587149704,
+            "precision": 0.0034658511722731908,
+            "recall": 0.379182156133829,
+            "f1": 0.0068689181453921,
+            "tp": 102,
+            "fp": 29328,
+            "fn": 167,
+            "alertas": 29430,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 37068,
+            "activo_dias": 17246.916666666668,
+            "alertas_dia_1000_activos": 1706.3919637809654
+          }
+        },
+        "baseline": {
+          "sujetos": {
+            "nodos": 667274,
+            "positivos": 269,
+            "prevalencia": 0.00040313274606833174,
+            "roc_auc": 0.8209896878820987,
+            "pr_auc": 0.0015900896010040675,
+            "precision": 0.001177902292679435,
+            "recall": 0.6728624535315985,
+            "f1": 0.002351687758230907,
+            "tp": 181,
+            "fp": 153482,
+            "fn": 88,
+            "alertas": 153663,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": [
+                0.796806120066531,
+                0.8424565648636051
+              ],
+              "pr_auc": [
+                0.0011673447020322152,
+                0.0021349837424098394
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 34983,
+            "activo_dias": 16276.8125,
+            "alertas_dia_1000_activos": 9440.607612823456
+          },
+          "todos": {
+            "nodos": 695556,
+            "positivos": 269,
+            "prevalencia": 0.0003867409669386793,
+            "roc_auc": 0.8146589333602621,
+            "pr_auc": 0.0013806182654623423,
+            "precision": 0.0010937084572063907,
+            "recall": 0.6728624535315985,
+            "f1": 0.0021838671340061898,
+            "tp": 181,
+            "fp": 165311,
+            "fn": 88,
+            "alertas": 165492,
+            "ventanas": 134,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 37068,
+            "activo_dias": 17246.916666666668,
+            "alertas_dia_1000_activos": 9595.454259940181
+          }
+        }
+      }
+    },
+    "network": {
+      "unidades": [
+        "cse-cic-val",
+        "ton-iot-val"
+      ],
+      "resultados": {
+        "stgcn-t37r-s7": {
+          "sujetos": {
+            "nodos": 18422,
+            "positivos": 32,
+            "prevalencia": 0.0017370535229616763,
+            "roc_auc": 0.7719769575856444,
+            "pr_auc": 0.0040522458252292325,
+            "precision": 0.002472187886279357,
+            "recall": 0.125,
+            "f1": 0.004848484848484848,
+            "tp": 4,
+            "fp": 1614,
+            "fn": 28,
+            "alertas": 1618,
+            "ventanas": 14,
+            "ic95": {
+              "roc_auc": [
+                0.7516735173223723,
+                0.7984633169318847
+              ],
+              "pr_auc": [
+                0.0014621254612660053,
+                0.010360777832804686
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 7720,
+            "activo_dias": 318.125,
+            "alertas_dia_1000_activos": 5086.051080550098
+          },
+          "todos": {
+            "nodos": 18422,
+            "positivos": 32,
+            "prevalencia": 0.0017370535229616763,
+            "roc_auc": 0.7719769575856444,
+            "pr_auc": 0.0040522458252292325,
+            "precision": 0.002472187886279357,
+            "recall": 0.125,
+            "f1": 0.004848484848484848,
+            "tp": 4,
+            "fp": 1614,
+            "fn": 28,
+            "alertas": 1618,
+            "ventanas": 14,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 7720,
+            "activo_dias": 318.125,
+            "alertas_dia_1000_activos": 5086.051080550098
+          }
+        },
+        "stgcn-t37s-s7": {
+          "sujetos": {
+            "nodos": 18422,
+            "positivos": 32,
+            "prevalencia": 0.0017370535229616763,
+            "roc_auc": 0.872899673735726,
+            "pr_auc": 0.008992199982912502,
+            "precision": 0.009702457956015523,
+            "recall": 0.46875,
+            "f1": 0.019011406844106463,
+            "tp": 15,
+            "fp": 1531,
+            "fn": 17,
+            "alertas": 1546,
+            "ventanas": 14,
+            "ic95": {
+              "roc_auc": [
+                0.8134558639828764,
+                0.9020727937043282
+              ],
+              "pr_auc": [
+                0.002105567080732702,
+                0.026609577169347635
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 7720,
+            "activo_dias": 318.125,
+            "alertas_dia_1000_activos": 4859.724950884086
+          },
+          "todos": {
+            "nodos": 18422,
+            "positivos": 32,
+            "prevalencia": 0.0017370535229616763,
+            "roc_auc": 0.872899673735726,
+            "pr_auc": 0.008992199982912502,
+            "precision": 0.009702457956015523,
+            "recall": 0.46875,
+            "f1": 0.019011406844106463,
+            "tp": 15,
+            "fp": 1531,
+            "fn": 17,
+            "alertas": 1546,
+            "ventanas": 14,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 7720,
+            "activo_dias": 318.125,
+            "alertas_dia_1000_activos": 4859.724950884086
+          }
+        },
+        "stgcn-t37r-s9": {
+          "sujetos": {
+            "nodos": 18422,
+            "positivos": 32,
+            "prevalencia": 0.0017370535229616763,
+            "roc_auc": 0.639691238444807,
+            "pr_auc": 0.0034261105403843297,
+            "precision": 0.0023853697323085077,
+            "recall": 0.28125,
+            "f1": 0.004730617608409987,
+            "tp": 9,
+            "fp": 3764,
+            "fn": 23,
+            "alertas": 3773,
+            "ventanas": 14,
+            "ic95": {
+              "roc_auc": [
+                0.5540310021513662,
+                0.7632951838136312
+              ],
+              "pr_auc": [
+                0.0013618629116873336,
+                0.009538919493100248
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 7720,
+            "activo_dias": 318.125,
+            "alertas_dia_1000_activos": 11860.117878192534
+          },
+          "todos": {
+            "nodos": 18422,
+            "positivos": 32,
+            "prevalencia": 0.0017370535229616763,
+            "roc_auc": 0.639691238444807,
+            "pr_auc": 0.0034261105403843297,
+            "precision": 0.0023853697323085077,
+            "recall": 0.28125,
+            "f1": 0.004730617608409987,
+            "tp": 9,
+            "fp": 3764,
+            "fn": 23,
+            "alertas": 3773,
+            "ventanas": 14,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 7720,
+            "activo_dias": 318.125,
+            "alertas_dia_1000_activos": 11860.117878192534
+          }
+        },
+        "stgcn-t37s-s9": {
+          "sujetos": {
+            "nodos": 18422,
+            "positivos": 32,
+            "prevalencia": 0.0017370535229616763,
+            "roc_auc": 0.6969854540511147,
+            "pr_auc": 0.0043136483633321185,
+            "precision": 0.006445672191528545,
+            "recall": 0.4375,
+            "f1": 0.012704174228675138,
+            "tp": 14,
+            "fp": 2158,
+            "fn": 18,
+            "alertas": 2172,
+            "ventanas": 14,
+            "ic95": {
+              "roc_auc": [
+                0.5820473812196776,
+                0.8055093094488325
+              ],
+              "pr_auc": [
+                0.0018485456851027222,
+                0.010301128966602189
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 7720,
+            "activo_dias": 318.125,
+            "alertas_dia_1000_activos": 6827.504911591355
+          },
+          "todos": {
+            "nodos": 18422,
+            "positivos": 32,
+            "prevalencia": 0.0017370535229616763,
+            "roc_auc": 0.6969854540511147,
+            "pr_auc": 0.0043136483633321185,
+            "precision": 0.006445672191528545,
+            "recall": 0.4375,
+            "f1": 0.012704174228675138,
+            "tp": 14,
+            "fp": 2158,
+            "fn": 18,
+            "alertas": 2172,
+            "ventanas": 14,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 7720,
+            "activo_dias": 318.125,
+            "alertas_dia_1000_activos": 6827.504911591355
+          }
+        },
+        "stgcn-t37r-s11": {
+          "sujetos": {
+            "nodos": 18422,
+            "positivos": 32,
+            "prevalencia": 0.0017370535229616763,
+            "roc_auc": 0.8269185019032083,
+            "pr_auc": 0.006928597981330757,
+            "precision": 0.0035067212156633548,
+            "recall": 0.1875,
+            "f1": 0.0068846815834767644,
+            "tp": 6,
+            "fp": 1705,
+            "fn": 26,
+            "alertas": 1711,
+            "ventanas": 14,
+            "ic95": {
+              "roc_auc": [
+                0.7734227800754591,
+                0.8589863565917734
+              ],
+              "pr_auc": [
+                0.0021143600183176864,
+                0.0239819368185121
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 7720,
+            "activo_dias": 318.125,
+            "alertas_dia_1000_activos": 5378.388998035364
+          },
+          "todos": {
+            "nodos": 18422,
+            "positivos": 32,
+            "prevalencia": 0.0017370535229616763,
+            "roc_auc": 0.8269185019032083,
+            "pr_auc": 0.006928597981330757,
+            "precision": 0.0035067212156633548,
+            "recall": 0.1875,
+            "f1": 0.0068846815834767644,
+            "tp": 6,
+            "fp": 1705,
+            "fn": 26,
+            "alertas": 1711,
+            "ventanas": 14,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 7720,
+            "activo_dias": 318.125,
+            "alertas_dia_1000_activos": 5378.388998035364
+          }
+        },
+        "stgcn-t37s-s11": {
+          "sujetos": {
+            "nodos": 18422,
+            "positivos": 32,
+            "prevalencia": 0.0017370535229616763,
+            "roc_auc": 0.670450992387167,
+            "pr_auc": 0.03596870858538181,
+            "precision": 0.0033594624860022394,
+            "recall": 0.09375,
+            "f1": 0.006486486486486486,
+            "tp": 3,
+            "fp": 890,
+            "fn": 29,
+            "alertas": 893,
+            "ventanas": 14,
+            "ic95": {
+              "roc_auc": [
+                0.5826730085720259,
+                0.7788790804123003
+              ],
+              "pr_auc": [
+                0.0015217270768287986,
+                0.07333614656529729
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 7720,
+            "activo_dias": 318.125,
+            "alertas_dia_1000_activos": 2807.072691552063
+          },
+          "todos": {
+            "nodos": 18422,
+            "positivos": 32,
+            "prevalencia": 0.0017370535229616763,
+            "roc_auc": 0.670450992387167,
+            "pr_auc": 0.03596870858538181,
+            "precision": 0.0033594624860022394,
+            "recall": 0.09375,
+            "f1": 0.006486486486486486,
+            "tp": 3,
+            "fp": 890,
+            "fn": 29,
+            "alertas": 893,
+            "ventanas": 14,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 7720,
+            "activo_dias": 318.125,
+            "alertas_dia_1000_activos": 2807.072691552063
+          }
+        },
+        "stgcn-t32c-s9": {
+          "sujetos": {
+            "nodos": 18422,
+            "positivos": 32,
+            "prevalencia": 0.0017370535229616763,
+            "roc_auc": 0.6969854540511147,
+            "pr_auc": 0.0043136483633321185,
+            "precision": 0.006445672191528545,
+            "recall": 0.4375,
+            "f1": 0.012704174228675138,
+            "tp": 14,
+            "fp": 2158,
+            "fn": 18,
+            "alertas": 2172,
+            "ventanas": 14,
+            "ic95": {
+              "roc_auc": [
+                0.5820473812196776,
+                0.8055093094488325
+              ],
+              "pr_auc": [
+                0.0018485456851027222,
+                0.010301128966602189
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 7720,
+            "activo_dias": 318.125,
+            "alertas_dia_1000_activos": 6827.504911591355
+          },
+          "todos": {
+            "nodos": 18422,
+            "positivos": 32,
+            "prevalencia": 0.0017370535229616763,
+            "roc_auc": 0.6969854540511147,
+            "pr_auc": 0.0043136483633321185,
+            "precision": 0.006445672191528545,
+            "recall": 0.4375,
+            "f1": 0.012704174228675138,
+            "tp": 14,
+            "fp": 2158,
+            "fn": 18,
+            "alertas": 2172,
+            "ventanas": 14,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 7720,
+            "activo_dias": 318.125,
+            "alertas_dia_1000_activos": 6827.504911591355
+          }
+        },
+        "baseline": {
+          "sujetos": {
+            "nodos": 18422,
+            "positivos": 32,
+            "prevalencia": 0.0017370535229616763,
+            "roc_auc": 0.6660982531266993,
+            "pr_auc": 0.008282807289656375,
+            "precision": 0.0014849814377320284,
+            "recall": 0.6875,
+            "f1": 0.0029635616622886783,
+            "tp": 22,
+            "fp": 14793,
+            "fn": 10,
+            "alertas": 14815,
+            "ventanas": 14,
+            "ic95": {
+              "roc_auc": [
+                0.526360779026704,
+                0.9586602409638555
+              ],
+              "pr_auc": [
+                0.005406136213204,
+                0.013816303686312342
+              ],
+              "remuestreos_validos": 200
+            },
+            "activos": 7720,
+            "activo_dias": 318.125,
+            "alertas_dia_1000_activos": 46569.74459724951
+          },
+          "todos": {
+            "nodos": 18422,
+            "positivos": 32,
+            "prevalencia": 0.0017370535229616763,
+            "roc_auc": 0.6660982531266993,
+            "pr_auc": 0.008282807289656375,
+            "precision": 0.0014849814377320284,
+            "recall": 0.6875,
+            "f1": 0.0029635616622886783,
+            "tp": 22,
+            "fp": 14793,
+            "fn": 10,
+            "alertas": 14815,
+            "ventanas": 14,
+            "ic95": {
+              "roc_auc": null,
+              "pr_auc": null
+            },
+            "activos": 7720,
+            "activo_dias": 318.125,
+            "alertas_dia_1000_activos": 46569.74459724951
+          }
+        }
+      }
+    }
+  },
+  "global": {
+    "datasets": [
+      "cse-cic-val",
+      "ton-iot-val",
+      "lanl-auth-val",
+      "lanl-proc-val",
+      "lanl-flows-val",
+      "csic-val"
+    ],
+    "resultados": {
+      "stgcn-t37r-s7": {
+        "sujetos": {
+          "nodos": 685792,
+          "positivos": 313,
+          "prevalencia": 0.0004564066072511782,
+          "roc_auc": 0.8856404495432537,
+          "pr_auc": 0.003613116632990312,
+          "precision": 0.003575314783149386,
+          "recall": 0.5143769968051118,
+          "f1": 0.007101270289343683,
+          "tp": 161,
+          "fp": 44870,
+          "fn": 152,
+          "alertas": 45031,
+          "ventanas": 154,
+          "ic95": {
+            "roc_auc": [
+              0.8637435498100297,
+              0.9028887192176505
+            ],
+            "pr_auc": [
+              0.00282067540998431,
+              0.0048112631500318095
+            ],
+            "remuestreos_validos": 200
+          },
+          "activos": 42719,
+          "activo_dias": 16595.270833333332,
+          "alertas_dia_1000_activos": 2713.4838865992197
+        },
+        "todos": {
+          "nodos": 715382,
+          "positivos": 313,
+          "prevalencia": 0.0004375284812869208,
+          "roc_auc": 0.8772776846392674,
+          "pr_auc": 0.0030454145707389797,
+          "precision": 0.0029432196263390734,
+          "recall": 0.5143769968051118,
+          "f1": 0.005852949195673907,
+          "tp": 161,
+          "fp": 54541,
+          "fn": 152,
+          "alertas": 54702,
+          "ventanas": 154,
+          "ic95": {
+            "roc_auc": null,
+            "pr_auc": null
+          },
+          "activos": 45597,
+          "activo_dias": 17581.895833333336,
+          "alertas_dia_1000_activos": 3111.2685752745188
+        }
+      },
+      "stgcn-t37s-s7": {
+        "sujetos": {
+          "nodos": 685792,
+          "positivos": 313,
+          "prevalencia": 0.0004564066072511782,
+          "roc_auc": 0.8721517707211636,
+          "pr_auc": 0.005411389316907803,
+          "precision": 0.004695325542570952,
+          "recall": 0.5750798722044729,
+          "f1": 0.009314600636497711,
+          "tp": 180,
+          "fp": 38156,
+          "fn": 133,
+          "alertas": 38336,
+          "ventanas": 154,
+          "ic95": {
+            "roc_auc": [
+              0.8533383474674641,
+              0.8875673137457518
+            ],
+            "pr_auc": [
+              0.0043464869206737665,
+              0.007112920609236375
+            ],
+            "remuestreos_validos": 200
+          },
+          "activos": 42719,
+          "activo_dias": 16595.270833333332,
+          "alertas_dia_1000_activos": 2310.0557011096284
+        },
+        "todos": {
+          "nodos": 715382,
+          "positivos": 313,
+          "prevalencia": 0.0004375284812869208,
+          "roc_auc": 0.866711423996854,
+          "pr_auc": 0.005038859151810955,
+          "precision": 0.0038701354547409157,
+          "recall": 0.5750798722044729,
+          "f1": 0.007688529141661149,
+          "tp": 180,
+          "fp": 46330,
+          "fn": 133,
+          "alertas": 46510,
+          "ventanas": 154,
+          "ic95": {
+            "roc_auc": null,
+            "pr_auc": null
+          },
+          "activos": 45597,
+          "activo_dias": 17581.895833333336,
+          "alertas_dia_1000_activos": 2645.334748930896
+        }
+      },
+      "stgcn-t37r-s9": {
+        "sujetos": {
+          "nodos": 685792,
+          "positivos": 313,
+          "prevalencia": 0.0004564066072511782,
+          "roc_auc": 0.9170031084860615,
+          "pr_auc": 0.007064682840189482,
+          "precision": 0.005517328851824841,
+          "recall": 0.5559105431309904,
+          "f1": 0.010926216640502355,
+          "tp": 174,
+          "fp": 31363,
+          "fn": 139,
+          "alertas": 31537,
+          "ventanas": 154,
+          "ic95": {
+            "roc_auc": [
+              0.8979448303095263,
+              0.9340316269443456
+            ],
+            "pr_auc": [
+              0.004807224642672399,
+              0.012869088321821213
+            ],
+            "remuestreos_validos": 200
+          },
+          "activos": 42719,
+          "activo_dias": 16595.270833333332,
+          "alertas_dia_1000_activos": 1900.3606700201992
+        },
+        "todos": {
+          "nodos": 715382,
+          "positivos": 313,
+          "prevalencia": 0.0004375284812869208,
+          "roc_auc": 0.9167114269010175,
+          "pr_auc": 0.006949057820196205,
+          "precision": 0.005382830626450116,
+          "recall": 0.5559105431309904,
+          "f1": 0.010662418040321099,
+          "tp": 174,
+          "fp": 32151,
+          "fn": 139,
+          "alertas": 32325,
+          "ventanas": 154,
+          "ic95": {
+            "roc_auc": null,
+            "pr_auc": null
+          },
+          "activos": 45597,
+          "activo_dias": 17581.895833333336,
+          "alertas_dia_1000_activos": 1838.5389326852548
+        }
+      },
+      "stgcn-t37s-s9": {
+        "sujetos": {
+          "nodos": 685792,
+          "positivos": 313,
+          "prevalencia": 0.0004564066072511782,
+          "roc_auc": 0.8383809731854817,
+          "pr_auc": 0.006763550090624569,
+          "precision": 0.004074097651028073,
+          "recall": 0.40894568690095845,
+          "f1": 0.008067820112823422,
+          "tp": 128,
+          "fp": 31290,
+          "fn": 185,
+          "alertas": 31418,
+          "ventanas": 154,
+          "ic95": {
+            "roc_auc": [
+              0.8088140388753638,
+              0.8656648159722506
+            ],
+            "pr_auc": [
+              0.004848760825402163,
+              0.009508728919720861
+            ],
+            "remuestreos_validos": 200
+          },
+          "activos": 42719,
+          "activo_dias": 16595.270833333332,
+          "alertas_dia_1000_activos": 1893.1899524588457
+        },
+        "todos": {
+          "nodos": 715382,
+          "positivos": 313,
+          "prevalencia": 0.0004375284812869208,
+          "roc_auc": 0.840189548141508,
+          "pr_auc": 0.006721986042935516,
+          "precision": 0.004048839121908015,
+          "recall": 0.40894568690095845,
+          "f1": 0.00801829172800451,
+          "tp": 128,
+          "fp": 31486,
+          "fn": 185,
+          "alertas": 31614,
+          "ventanas": 154,
+          "ic95": {
+            "roc_auc": null,
+            "pr_auc": null
+          },
+          "activos": 45597,
+          "activo_dias": 17581.895833333336,
+          "alertas_dia_1000_activos": 1798.0996076693473
+        }
+      },
+      "stgcn-t37r-s11": {
+        "sujetos": {
+          "nodos": 685792,
+          "positivos": 313,
+          "prevalencia": 0.0004564066072511782,
+          "roc_auc": 0.8913624248768708,
+          "pr_auc": 0.004262879981181012,
+          "precision": 0.004631810331292197,
+          "recall": 0.3769968051118211,
+          "f1": 0.009151188491217186,
+          "tp": 118,
+          "fp": 25358,
+          "fn": 195,
+          "alertas": 25476,
+          "ventanas": 154,
+          "ic95": {
+            "roc_auc": [
+              0.872899006197721,
+              0.9074831381153258
+            ],
+            "pr_auc": [
+              0.0034572094432539506,
+              0.0056311049102331446
+            ],
+            "remuestreos_validos": 200
+          },
+          "activos": 42719,
+          "activo_dias": 16595.270833333332,
+          "alertas_dia_1000_activos": 1535.1361394373146
+        },
+        "todos": {
+          "nodos": 715382,
+          "positivos": 313,
+          "prevalencia": 0.0004375284812869208,
+          "roc_auc": 0.8818539471404795,
+          "pr_auc": 0.003538906226949487,
+          "precision": 0.0034116864717957615,
+          "recall": 0.3769968051118211,
+          "f1": 0.0067621776504298,
+          "tp": 118,
+          "fp": 34469,
+          "fn": 195,
+          "alertas": 34587,
+          "ventanas": 154,
+          "ic95": {
+            "roc_auc": null,
+            "pr_auc": null
+          },
+          "activos": 45597,
+          "activo_dias": 17581.895833333336,
+          "alertas_dia_1000_activos": 1967.194000457383
+        }
+      },
+      "stgcn-t37s-s11": {
+        "sujetos": {
+          "nodos": 685792,
+          "positivos": 313,
+          "prevalencia": 0.0004564066072511782,
+          "roc_auc": 0.8718441292191812,
+          "pr_auc": 0.050404460202618066,
+          "precision": 0.010417785415100418,
+          "recall": 0.30990415335463256,
+          "f1": 0.020157938487115543,
+          "tp": 97,
+          "fp": 9214,
+          "fn": 216,
+          "alertas": 9311,
+          "ventanas": 154,
+          "ic95": {
+            "roc_auc": [
+              0.8455599672854516,
+              0.8961349072029253
+            ],
+            "pr_auc": [
+              0.022849758723663783,
+              0.08889608039590269
+            ],
+            "remuestreos_validos": 200
+          },
+          "activos": 42719,
+          "activo_dias": 16595.270833333332,
+          "alertas_dia_1000_activos": 561.0634555778315
+        },
+        "todos": {
+          "nodos": 715382,
+          "positivos": 313,
+          "prevalencia": 0.0004375284812869208,
+          "roc_auc": 0.872303037919927,
+          "pr_auc": 0.050280549816937976,
+          "precision": 0.010222362735799347,
+          "recall": 0.30990415335463256,
+          "f1": 0.019791879208324835,
+          "tp": 97,
+          "fp": 9392,
+          "fn": 216,
+          "alertas": 9489,
+          "ventanas": 154,
+          "ic95": {
+            "roc_auc": null,
+            "pr_auc": null
+          },
+          "activos": 45597,
+          "activo_dias": 17581.895833333336,
+          "alertas_dia_1000_activos": 539.7028904021773
+        }
+      },
+      "stgcn-t32c-s9": {
+        "sujetos": {
+          "nodos": 685792,
+          "positivos": 313,
+          "prevalencia": 0.0004564066072511782,
+          "roc_auc": 0.8383809731854817,
+          "pr_auc": 0.006763550090624569,
+          "precision": 0.004074097651028073,
+          "recall": 0.40894568690095845,
+          "f1": 0.008067820112823422,
+          "tp": 128,
+          "fp": 31290,
+          "fn": 185,
+          "alertas": 31418,
+          "ventanas": 154,
+          "ic95": {
+            "roc_auc": [
+              0.8088140388753638,
+              0.8656648159722506
+            ],
+            "pr_auc": [
+              0.004848760825402163,
+              0.009508728919720861
+            ],
+            "remuestreos_validos": 200
+          },
+          "activos": 42719,
+          "activo_dias": 16595.270833333332,
+          "alertas_dia_1000_activos": 1893.1899524588457
+        },
+        "todos": {
+          "nodos": 715382,
+          "positivos": 313,
+          "prevalencia": 0.0004375284812869208,
+          "roc_auc": 0.840189548141508,
+          "pr_auc": 0.006721986042935516,
+          "precision": 0.004048839121908015,
+          "recall": 0.40894568690095845,
+          "f1": 0.00801829172800451,
+          "tp": 128,
+          "fp": 31486,
+          "fn": 185,
+          "alertas": 31614,
+          "ventanas": 154,
+          "ic95": {
+            "roc_auc": null,
+            "pr_auc": null
+          },
+          "activos": 45597,
+          "activo_dias": 17581.895833333336,
+          "alertas_dia_1000_activos": 1798.0996076693473
+        }
+      },
+      "baseline": {
+        "sujetos": {
+          "nodos": 685792,
+          "positivos": 313,
+          "prevalencia": 0.0004564066072511782,
+          "roc_auc": 0.8266799834431208,
+          "pr_auc": 0.002703501263802935,
+          "precision": 0.0012760401210754348,
+          "recall": 0.6869009584664537,
+          "f1": 0.0025473480921547604,
+          "tp": 215,
+          "fp": 168275,
+          "fn": 98,
+          "alertas": 168490,
+          "ventanas": 154,
+          "ic95": {
+            "roc_auc": [
+              0.8051794199154949,
+              0.8467554883624364
+            ],
+            "pr_auc": [
+              0.0019934630770081863,
+              0.0038728564528606596
+            ],
+            "remuestreos_validos": 200
+          },
+          "activos": 42719,
+          "activo_dias": 16595.270833333332,
+          "alertas_dia_1000_activos": 10152.892453045735
+        },
+        "todos": {
+          "nodos": 715382,
+          "positivos": 313,
+          "prevalencia": 0.0004375284812869208,
+          "roc_auc": 0.8207862015702079,
+          "pr_auc": 0.002315599095200087,
+          "precision": 0.0011848406527094275,
+          "recall": 0.6869009584664537,
+          "f1": 0.0023656008626191053,
+          "tp": 215,
+          "fp": 181244,
+          "fn": 98,
+          "alertas": 181459,
+          "ventanas": 154,
+          "ic95": {
+            "roc_auc": null,
+            "pr_auc": null
+          },
+          "activos": 45597,
+          "activo_dias": 17581.895833333336,
+          "alertas_dia_1000_activos": 10320.78688897552
+        }
+      }
+    }
+  },
+  "vista": {
+    "nombre": "completa",
+    "por_unidad": {}
+  },
+  "perfiles_semanticos": {
+    "cse-cic": "2026-10-03 15:04:10.420",
+    "ton-iot": "2026-10-03 15:04:11.238",
+    "lanl": "2026-10-03 15:04:05.341",
+    "csic": "2026-10-03 15:04:08.886"
+  }
+}

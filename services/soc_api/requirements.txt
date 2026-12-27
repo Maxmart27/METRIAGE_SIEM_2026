@@ -1,0 +1,7 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+# JWT local (HS256)
+pyjwt>=2.8
+# Informes en PDF, con las fuentes estándar del formato (ADR-21). Trae pillow y
+# charset-normalizer.
+reportlab>=4.0

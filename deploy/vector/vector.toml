@@ -1,0 +1,179 @@
+# Agente de recolección de REFERENCIA (Vector) → ingest-gateway.
+#
+# Una fuente por pilar con el formato más común: cada organización ajusta rutas y parsers.
+# No es parte del `docker compose up`.
+#
+# TLS: el gateway sirve HTTP plano. En producción el agente le habla a un proxy inverso que
+# termina TLS (docs/despliegue.md §7): cambiar `uri` a `https://…` y, con una CA propia,
+# completar `tls.ca_file`.
+#
+# Validar sin conectarse a nada:
+#   docker run --rm -e INGEST_API_KEY=x -v <raíz>/deploy/vector:/etc/vector:ro \
+#       timberio/vector:0.46.1-alpine validate --no-environment /etc/vector/vector.toml
+
+data_dir = "/var/lib/vector"
+
+# Fuentes, una por pilar
+
+# P1 identidad: autenticaciones de sshd en Linux.
+[sources.p1_auth_linux]
+type = "file"
+include = ["/var/log/auth.log", "/var/log/secure"]
+read_from = "end"
+
+# P2 host: Sysmon EventID 1 (creación de proceso), un JSON por línea en un archivo.
+[sources.p2_sysmon_json]
+type = "file"
+include = ["/var/log/sysmon/*.json"]
+read_from = "end"
+
+# P3 red: conn.log de Zeek en formato JSON.
+[sources.p3_zeek_conn]
+type = "file"
+include = ["/opt/zeek/logs/current/conn.log"]
+read_from = "end"
+
+# P4 aplicación: access log de nginx (formato combined).
+[sources.p4_nginx_access]
+type = "file"
+include = ["/var/log/nginx/access.log"]
+read_from = "end"
+
+# Normalización al `Event` del gateway
+
+[transforms.p1_a_event]
+type = "remap"
+inputs = ["p1_auth_linux"]
+drop_on_abort = true
+source = '''
+linea = string!(.message)
+auth = parse_linux_authorization(linea) ?? {}
+msg = string(auth.message) ?? linea
+ok = parse_regex(msg, r'Accepted (?P<metodo>\S+) for (?P<usuario>\S+) from (?P<origen>\S+)') ?? null
+mal = parse_regex(msg, r'Failed (?P<metodo>\S+) for (invalid user )?(?P<usuario>\S+) from (?P<origen>\S+)') ?? null
+if ok == null && mal == null { abort }
+m = if ok != null { object!(ok) } else { object!(mal) }
+equipo = string(auth.hostname) ?? get_hostname!()
+usuario = m.usuario
+resultado = if ok != null { "success" } else { "failure" }
+. = {
+  "event_time": format_timestamp!(timestamp(auth.timestamp) ?? now(), "%+"),
+  "host": equipo,
+  "user": usuario,
+  "src_ip": "usuario::" + usuario,
+  "dst_ip": "host::" + equipo,
+  "event_type": "auth",
+  "raw_message": linea,
+  "pillar": "identity",
+  "src_entity": {"type": "usuario", "id": usuario, "namespace": ""},
+  "dst_entity": {"type": "host", "id": equipo, "namespace": ""},
+  "action": "logon",
+  "outcome": resultado
+}
+'''
+
+[transforms.p2_a_event]
+type = "remap"
+inputs = ["p2_sysmon_json"]
+drop_on_abort = true
+source = '''
+linea = string!(.message)
+ev = object(parse_json(linea) ?? {}) ?? {}
+id_evento = to_int(ev.EventID) ?? 0
+if id_evento != 1 { abort }
+equipo = string(ev.Computer) ?? ""
+imagen = string(ev.Image) ?? ""
+if equipo == "" || imagen == "" { abort }
+. = {
+  "event_time": format_timestamp!(parse_timestamp(string(ev.UtcTime) ?? "", "%F %T%.3f") ?? now(), "%+"),
+  "host": equipo,
+  "user": string(ev.User) ?? "",
+  "src_ip": "host::" + equipo,
+  "dst_ip": "proceso::" + imagen,
+  "event_type": "process",
+  "raw_message": linea,
+  "pillar": "host",
+  "src_entity": {"type": "host", "id": equipo, "namespace": ""},
+  "dst_entity": {"type": "proceso", "id": imagen, "namespace": ""},
+  "action": "process_create",
+  "outcome": "success"
+}
+'''
+
+[transforms.p3_a_event]
+type = "remap"
+inputs = ["p3_zeek_conn"]
+drop_on_abort = true
+source = '''
+linea = string!(.message)
+c = object(parse_json(linea) ?? {}) ?? {}
+origen = string(get(c, ["id.orig_h"]) ?? "") ?? ""
+destino = string(get(c, ["id.resp_h"]) ?? "") ?? ""
+if origen == "" || destino == "" { abort }
+segundos = to_float(c.ts) ?? to_float(now())
+. = {
+  "event_time": format_timestamp!(from_unix_timestamp!(to_int(segundos * 1000.0), unit: "milliseconds"), "%+"),
+  "src_ip": origen,
+  "dst_ip": destino,
+  "src_port": to_int(get(c, ["id.orig_p"]) ?? 0) ?? 0,
+  "dst_port": to_int(get(c, ["id.resp_p"]) ?? 0) ?? 0,
+  "proto": upcase(string(c.proto) ?? ""),
+  "out_bytes": to_int(c.orig_bytes) ?? 0,
+  "in_bytes": to_int(c.resp_bytes) ?? 0,
+  "event_type": "flow",
+  "raw_message": linea,
+  "pillar": "network",
+  "action": "flow",
+  "outcome": "unknown"
+}
+'''
+
+[transforms.p4_a_event]
+type = "remap"
+inputs = ["p4_nginx_access"]
+drop_on_abort = true
+source = '''
+linea = string!(.message)
+# Una línea que no es «combined» queda en `{}` y se descarta.
+req = parse_nginx_log(linea, "combined") ?? {}
+if is_empty(req) { abort }
+cliente = string(req.client) ?? ""
+# `combined` trae la línea de pedido entera («GET /ruta?q HTTP/1.1»): el endpoint
+# es el nodo, sin la query; la query viaja en `raw_message`
+pedido = parse_regex(string(req.request) ?? "", r'^\S+ (?P<path>[^ ?]+)') ?? {}
+ruta = string(pedido.path) ?? ""
+if cliente == "" || ruta == "" { abort }
+estado = int(req.status) ?? 0
+resultado = if estado >= 400 { "failure" } else { "success" }
+. = {
+  "event_time": format_timestamp!(timestamp(req.timestamp) ?? now(), "%+"),
+  "src_ip": cliente,
+  "dst_ip": "url::" + ruta,
+  "out_bytes": int(req.size) ?? 0,
+  "event_type": "http",
+  "raw_message": linea,
+  "pillar": "appdb",
+  "src_entity": {"type": "ip", "id": cliente, "namespace": ""},
+  "dst_entity": {"type": "url", "id": ruta, "namespace": ""},
+  "action": "http_request",
+  "outcome": resultado
+}
+'''
+
+# Destino: el gateway de ingesta
+[sinks.ingest_gateway]
+type = "http"
+inputs = ["p1_a_event", "p2_a_event", "p3_a_event", "p4_a_event"]
+uri = "http://ingest-gateway:8000/events"
+method = "post"
+# `POST /events` espera UN objeto `Event`. Para volumen alto, `POST /events/batch` recibe
+# `{"events": [...]}`.
+batch.max_events = 1
+encoding.codec = "json"
+framing.method = "newline_delimited"
+# Una clave PROPIA por agente (`python -m services.common.ingest_auth --nuevo-agente <id>`):
+# lo que envía queda atribuido a él. No repartir la clave compartida del gateway.
+request.headers.X-Ingest-Key = "${INGEST_API_KEY}"
+# Si el gateway no responde, Vector guarda en disco y reintenta.
+buffer.type = "disk"
+buffer.max_size = 268435488

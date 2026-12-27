@@ -1,0 +1,111 @@
+{
+  "herramienta": "entrenamiento.herramientas.medir_observacion",
+  "tarea": "T-38",
+  "fecha": "2026-10-22T05:02:04+00:00",
+  "datasets": [
+    "ait-santos-audit",
+    "ait-santos-auth",
+    "ait-santos-dns",
+    "ait-santos-flows",
+    "ait-santos-http",
+    "ait-santos-vpn"
+  ],
+  "particion": "val",
+  "checkpoint": "models/checkpoints/stgcn-t37s-s11.pt",
+  "periodo": [
+    "2026-10-11T00:00:00+00:00",
+    "2026-10-12T00:00:00+00:00"
+  ],
+  "puntuado": [
+    "2026-10-12T00:00:00+00:00",
+    "2026-10-13T00:00:00+00:00"
+  ],
+  "parametros": {
+    "min_dias": 1,
+    "min_ocurrencias": 1,
+    "zona": "UTC",
+    "ventana_min": 5,
+    "umbral": 0.8
+  },
+  "propuesta": {
+    "pares_que_entran": 1632,
+    "resumen": {
+      "observed": {
+        "entran": 1632,
+        "filtrados": {
+          "externo": 1885,
+          "fallida": 7
+        },
+        "por_clase": {
+          "CONECTO": {
+            "entran": 65,
+            "filtrados": {
+              "externo": 1885
+            }
+          },
+          "PIDIO": {
+            "entran": 1550,
+            "filtrados": {
+              "fallida": 7
+            }
+          },
+          "EJECUTO": {
+            "entran": 13,
+            "filtrados": {}
+          },
+          "AUTENTICO_EN": {
+            "entran": 4,
+            "filtrados": {}
+          }
+        }
+      }
+    },
+    "pares_de_ataque_en_el_periodo": 3,
+    "pares_de_ataque_validados": 3
+  },
+  "ventanas_con_actividad": 288,
+  "positivos_distintos": 25,
+  "resultados": {
+    "observado/baseline": {
+      "sujetos_ventana": 8834,
+      "sobre_umbral": 6286,
+      "pct_sobre_umbral": 71.16,
+      "sujetos_distintos_alertados": 1356,
+      "positivos_ventana_detectados": "33 / 50",
+      "positivos_distintos_alertados": "20 / 25",
+      "percentil_medio_positivos": 0.65,
+      "pct_aristas_novedosas": 53.5
+    },
+    "observado/stgcn": {
+      "sujetos_ventana": 8834,
+      "sobre_umbral": 661,
+      "pct_sobre_umbral": 7.48,
+      "sujetos_distintos_alertados": 22,
+      "positivos_ventana_detectados": "11 / 50",
+      "positivos_distintos_alertados": "4 / 25",
+      "percentil_medio_positivos": 0.581,
+      "pct_aristas_novedosas": 53.5
+    },
+    "vacio/baseline": {
+      "sujetos_ventana": 8834,
+      "sobre_umbral": 8834,
+      "pct_sobre_umbral": 100.0,
+      "sujetos_distintos_alertados": 1360,
+      "positivos_ventana_detectados": "50 / 50",
+      "positivos_distintos_alertados": "25 / 25",
+      "percentil_medio_positivos": 0.835,
+      "pct_aristas_novedosas": 100.0
+    },
+    "vacio/stgcn": {
+      "sujetos_ventana": 8834,
+      "sobre_umbral": 1122,
+      "pct_sobre_umbral": 12.7,
+      "sujetos_distintos_alertados": 22,
+      "positivos_ventana_detectados": "20 / 50",
+      "positivos_distintos_alertados": "8 / 25",
+      "percentil_medio_positivos": 0.826,
+      "pct_aristas_novedosas": 100.0
+    }
+  },
+  "segundos": 24.5
+}
